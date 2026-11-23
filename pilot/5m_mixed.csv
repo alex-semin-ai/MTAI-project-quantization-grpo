@@ -1,0 +1,12 @@
+k_at_8_bits,layers_at_8_bits,ce,d_ce_percent,act_acc,est_size_mb,random_ce,random_d_ce_percent
+0,,0.7828124189681844,1.9740376031330609,0.724,3.389812,,
+1,lm_head,0.7780010959486972,1.3472845999593197,0.713,8.415512,0.7816961199094604,1.828621511828965
+2,"lm_head, wte",0.7755084622389218,1.0225785560944223,0.719,5.802148,0.7812508081152835,1.770612414701489
+3,"lm_head, wte, blocks.0.c_fc",0.7741757838880244,0.8489755460062254,0.719,5.82058,0.7812351709969997,1.76857542595521
+4,"lm_head, wte, blocks.0.c_fc, blocks.0.c_attn",0.773023509098099,0.6988730311382696,0.715,5.834404,0.7802061179440555,1.6345245445769319
+6,"lm_head, wte, blocks.0.c_fc, blocks.0.c_attn, blocks.0.mlp_proj, blocks.2.c_attn",0.7720074189327758,0.5665107765084665,0.715,5.86666,0.7785958222545343,1.4247573650886025
+8,"lm_head, wte, blocks.0.c_fc, blocks.0.c_attn, blocks.0.mlp_proj, blocks.2.c_attn, blocks.5.c_fc, blocks.2.mlp_proj",0.7709621418937352,0.4303464573152338,0.71,5.903524,0.7780988723625648,1.360021566648717
+12,"lm_head, wte, blocks.0.c_fc, blocks.0.c_attn, blocks.0.mlp_proj, blocks.2.c_attn, blocks.5.c_fc, blocks.2.mlp_proj, blocks.2.c_fc, blocks.3.c_fc, blocks.0.attn_proj, blocks.4.c_fc",0.7693226464521656,0.21677553565158103,0.709,5.963428,0.77717519376945,1.2396974209080813
+16,"lm_head, wte, blocks.0.c_fc, blocks.0.c_attn, blocks.0.mlp_proj, blocks.2.c_attn, blocks.5.c_fc, blocks.2.mlp_proj, blocks.2.c_fc, blocks.3.c_fc, blocks.0.attn_proj, blocks.4.c_fc, blocks.5.c_attn, blocks.1.c_attn, blocks.1.c_fc, blocks.3.attn_proj",0.7678756290237871,0.028278002809223324,0.714,6.014116,0.7740655071897491,0.8346102141538081
+20,"lm_head, wte, blocks.0.c_fc, blocks.0.c_attn, blocks.0.mlp_proj, blocks.2.c_attn, blocks.5.c_fc, blocks.2.mlp_proj, blocks.2.c_fc, blocks.3.c_fc, blocks.0.attn_proj, blocks.4.c_fc, blocks.5.c_attn, blocks.1.c_attn, blocks.1.c_fc, blocks.3.attn_proj, blocks.5.mlp_proj, blocks.3.mlp_proj, blocks.4.attn_proj, blocks.1.attn_proj",0.767072473592426,-0.07634604271464784,0.721,6.060196,0.7731136589416309,0.710616513116169
+26,"lm_head, wte, blocks.0.c_fc, blocks.0.c_attn, blocks.0.mlp_proj, blocks.2.c_attn, blocks.5.c_fc, blocks.2.mlp_proj, blocks.2.c_fc, blocks.3.c_fc, blocks.0.attn_proj, blocks.4.c_fc, blocks.5.c_attn, blocks.1.c_attn, blocks.1.c_fc, blocks.3.attn_proj, blocks.5.mlp_proj, blocks.3.mlp_proj, blocks.4.attn_proj, blocks.1.attn_proj, blocks.1.mlp_proj, blocks.2.attn_proj, blocks.5.attn_proj, blocks.4.c_attn, blocks.3.c_attn, blocks.4.mlp_proj",0.7677063076057244,0.006221136778283842,0.717,6.133924,,
