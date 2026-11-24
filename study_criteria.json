@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "note": "Success criteria of the sampler-quantization study, fixed BEFORE the 10 GRPO runs. Do not change this file after the first run has started. analyze_study.py stores its sha256 in the report and warns when the file is newer than the first run.",
+  "plan": {"modes": ["control", "q8", "q4", "gauss", "temp"], "seeds": [0, 1], "updates": 20, "validation_every": 5, "validation_games": 45, "final_validation_games": 135, "validation_maps": 15},
+  "primary_metric": "mean number of stages in the final validation (135 games, 15 maps played 9 times, exact weights), averaged over the two seeds",
+  "ci_level": 0.95,
+  "ci_method": "cluster bootstrap over the 15 validation maps (10000 resamples), per map the games of both seeds are averaged first, the difference to the control is taken per map",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 12345,
+  "min_gain_stages": 0.10,
+  "break_loss_stages": 0.20,
+  "entropy_increase_rel": 0.05,
+  "rules": {
+    "helps": "the lower end of the interval of (mode minus control) is above 0 and the difference is at least min_gain_stages",
+    "breaks": "the upper end of the interval is below 0 and the difference is at most minus break_loss_stages",
+    "hurts_slightly": "the upper end of the interval is below 0 but the loss is smaller than break_loss_stages",
+    "no_clear_effect": "everything else, the interval contains 0 or the gain is below min_gain_stages",
+    "explores_more": "the mean training entropy over the 20 updates is at least entropy_increase_rel (relative) above the control"
+  },
+  "bits_question": "The lowest bit width among q8 and q4 whose verdict is helps is the answer to 'at how many bits does the noise help exploration'. The bit width whose verdict is breaks (or hurts_slightly) is where it breaks the game. gauss and temp are the controls, if gauss or temp gets the same verdict as q4 the effect is not specific to quantization."
+}
