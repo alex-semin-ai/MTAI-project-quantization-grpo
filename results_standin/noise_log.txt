@@ -1,0 +1,229 @@
+[   19.3s] archive results_standin/stand_in_test_4000.npz, 2000 rows, 2000 active rows used, device cpu, configs ['int8', 'int4g64', 'int8e', 'int4g64e'], seeds 3
+[   19.4s] 50 batches, 20706 response tokens, 4088 action tokens, 0 rows skipped (empty or too long)
+[   19.4s] stage 1. clean pass
+[   26.3s] clean pass  10.0% (5/50) elapsed 6.9s eta 62.4s
+[   32.2s] clean pass  20.0% (10/50) elapsed 12.9s eta 51.5s
+[   38.6s] clean pass  30.0% (15/50) elapsed 19.3s eta 45.0s
+[   45.2s] clean pass  40.0% (20/50) elapsed 25.9s eta 38.8s
+[   51.5s] clean pass  50.0% (25/50) elapsed 32.1s eta 32.1s
+[   58.3s] clean pass  60.0% (30/50) elapsed 39.0s eta 26.0s
+[   66.2s] clean pass  70.0% (35/50) elapsed 46.9s eta 20.1s
+[   73.2s] clean pass  80.0% (40/50) elapsed 53.8s eta 13.5s
+[   80.1s] clean pass  90.0% (45/50) elapsed 60.7s eta 6.7s
+[   86.8s] clean pass 100.0% (50/50) elapsed 67.4s eta 0.0s
+[   87.0s] stage 2. config 1/4 int8. quantized 24 tensors, 663552 weights, rms error 3.184e-04, max error/step 0.500, rel error 6.763e-03, 0.0865s
+[   93.6s] int8 sampler pass  10.0% (5/50) elapsed 6.6s eta 59.8s
+[  109.5s] int8 sampler pass  20.0% (10/50) elapsed 22.5s eta 90.0s
+[  117.3s] int8 sampler pass  30.0% (15/50) elapsed 30.3s eta 70.8s
+[  124.3s] int8 sampler pass  40.0% (20/50) elapsed 37.3s eta 56.0s
+[  133.6s] int8 sampler pass  50.0% (25/50) elapsed 46.6s eta 46.6s
+[  141.5s] int8 sampler pass  60.0% (30/50) elapsed 54.5s eta 36.3s
+[  151.7s] int8 sampler pass  70.0% (35/50) elapsed 64.7s eta 27.7s
+[  157.9s] int8 sampler pass  80.0% (40/50) elapsed 71.0s eta 17.7s
+[  164.0s] int8 sampler pass  90.0% (45/50) elapsed 77.0s eta 8.6s
+[  168.8s] int8 sampler pass 100.0% (50/50) elapsed 81.8s eta 0.0s
+[  174.2s] gauss_int8 seed 1/3 pass  10.0% (5/50) elapsed 5.0s eta 44.9s
+[  179.7s] gauss_int8 seed 1/3 pass  20.0% (10/50) elapsed 10.5s eta 42.1s
+[  186.5s] gauss_int8 seed 1/3 pass  30.0% (15/50) elapsed 17.3s eta 40.3s
+[  194.1s] gauss_int8 seed 1/3 pass  40.0% (20/50) elapsed 24.9s eta 37.3s
+[  201.3s] gauss_int8 seed 1/3 pass  50.0% (25/50) elapsed 32.1s eta 32.1s
+[  206.8s] gauss_int8 seed 1/3 pass  60.0% (30/50) elapsed 37.7s eta 25.1s
+[  212.7s] gauss_int8 seed 1/3 pass  70.0% (35/50) elapsed 43.5s eta 18.6s
+[  218.3s] gauss_int8 seed 1/3 pass  80.0% (40/50) elapsed 49.1s eta 12.3s
+[  224.1s] gauss_int8 seed 1/3 pass  90.0% (45/50) elapsed 54.9s eta 6.1s
+[  229.2s] gauss_int8 seed 1/3 pass 100.0% (50/50) elapsed 60.0s eta 0.0s
+[  235.0s] gauss_int8 seed 2/3 pass  10.0% (5/50) elapsed 5.6s eta 50.4s
+[  240.5s] gauss_int8 seed 2/3 pass  20.0% (10/50) elapsed 11.1s eta 44.3s
+[  247.8s] gauss_int8 seed 2/3 pass  30.0% (15/50) elapsed 18.4s eta 43.0s
+[  254.7s] gauss_int8 seed 2/3 pass  40.0% (20/50) elapsed 25.4s eta 38.0s
+[  260.3s] gauss_int8 seed 2/3 pass  50.0% (25/50) elapsed 30.9s eta 30.9s
+[  266.8s] gauss_int8 seed 2/3 pass  60.0% (30/50) elapsed 37.4s eta 25.0s
+[  272.8s] gauss_int8 seed 2/3 pass  70.0% (35/50) elapsed 43.5s eta 18.6s
+[  279.6s] gauss_int8 seed 2/3 pass  80.0% (40/50) elapsed 50.2s eta 12.6s
+[  286.4s] gauss_int8 seed 2/3 pass  90.0% (45/50) elapsed 57.0s eta 6.3s
+[  292.1s] gauss_int8 seed 2/3 pass 100.0% (50/50) elapsed 62.7s eta 0.0s
+[  298.2s] gauss_int8 seed 3/3 pass  10.0% (5/50) elapsed 5.9s eta 52.7s
+[  306.1s] gauss_int8 seed 3/3 pass  20.0% (10/50) elapsed 13.8s eta 55.3s
+[  311.4s] gauss_int8 seed 3/3 pass  30.0% (15/50) elapsed 19.1s eta 44.5s
+[  316.7s] gauss_int8 seed 3/3 pass  40.0% (20/50) elapsed 24.4s eta 36.7s
+[  322.0s] gauss_int8 seed 3/3 pass  50.0% (25/50) elapsed 29.7s eta 29.7s
+[  327.7s] gauss_int8 seed 3/3 pass  60.0% (30/50) elapsed 35.4s eta 23.6s
+[  333.4s] gauss_int8 seed 3/3 pass  70.0% (35/50) elapsed 41.1s eta 17.6s
+[  340.9s] gauss_int8 seed 3/3 pass  80.0% (40/50) elapsed 48.6s eta 12.1s
+[  346.9s] gauss_int8 seed 3/3 pass  90.0% (45/50) elapsed 54.6s eta 6.1s
+[  352.6s] gauss_int8 seed 3/3 pass 100.0% (50/50) elapsed 60.3s eta 0.0s
+[  352.6s] stage 2. config 1/4 int8 done in 265.8s, elapsed total 352.6s, remaining configs 3
+[  352.8s] stage 2. config 2/4 int4g64. quantized 24 tensors, 663552 weights, rms error 5.078e-03, max error/step 0.500, rel error 1.079e-01, 0.1116s
+[  358.6s] int4g64 sampler pass  10.0% (5/50) elapsed 5.8s eta 52.5s
+[  363.9s] int4g64 sampler pass  20.0% (10/50) elapsed 11.0s eta 44.2s
+[  370.7s] int4g64 sampler pass  30.0% (15/50) elapsed 17.9s eta 41.7s
+[  378.4s] int4g64 sampler pass  40.0% (20/50) elapsed 25.6s eta 38.4s
+[  387.5s] int4g64 sampler pass  50.0% (25/50) elapsed 34.7s eta 34.7s
+[  397.6s] int4g64 sampler pass  60.0% (30/50) elapsed 44.8s eta 29.9s
+[  404.0s] int4g64 sampler pass  70.0% (35/50) elapsed 51.2s eta 21.9s
+[  410.5s] int4g64 sampler pass  80.0% (40/50) elapsed 57.7s eta 14.4s
+[  416.0s] int4g64 sampler pass  90.0% (45/50) elapsed 63.2s eta 7.0s
+[  421.8s] int4g64 sampler pass 100.0% (50/50) elapsed 69.0s eta 0.0s
+[  428.2s] gauss_int4g64 seed 1/3 pass  10.0% (5/50) elapsed 6.1s eta 54.9s
+[  433.6s] gauss_int4g64 seed 1/3 pass  20.0% (10/50) elapsed 11.5s eta 46.0s
+[  439.0s] gauss_int4g64 seed 1/3 pass  30.0% (15/50) elapsed 16.9s eta 39.4s
+[  444.3s] gauss_int4g64 seed 1/3 pass  40.0% (20/50) elapsed 22.2s eta 33.2s
+[  450.7s] gauss_int4g64 seed 1/3 pass  50.0% (25/50) elapsed 28.6s eta 28.6s
+[  456.5s] gauss_int4g64 seed 1/3 pass  60.0% (30/50) elapsed 34.4s eta 22.9s
+[  463.9s] gauss_int4g64 seed 1/3 pass  70.0% (35/50) elapsed 41.7s eta 17.9s
+[  471.1s] gauss_int4g64 seed 1/3 pass  80.0% (40/50) elapsed 48.9s eta 12.2s
+[  477.4s] gauss_int4g64 seed 1/3 pass  90.0% (45/50) elapsed 55.2s eta 6.1s
+[  484.5s] gauss_int4g64 seed 1/3 pass 100.0% (50/50) elapsed 62.3s eta 0.0s
+[  491.5s] gauss_int4g64 seed 2/3 pass  10.0% (5/50) elapsed 6.8s eta 61.4s
+[  499.4s] gauss_int4g64 seed 2/3 pass  20.0% (10/50) elapsed 14.7s eta 58.6s
+[  505.2s] gauss_int4g64 seed 2/3 pass  30.0% (15/50) elapsed 20.5s eta 47.7s
+[  510.7s] gauss_int4g64 seed 2/3 pass  40.0% (20/50) elapsed 26.0s eta 39.0s
+[  517.0s] gauss_int4g64 seed 2/3 pass  50.0% (25/50) elapsed 32.3s eta 32.3s
+[  522.9s] gauss_int4g64 seed 2/3 pass  60.0% (30/50) elapsed 38.2s eta 25.5s
+[  528.7s] gauss_int4g64 seed 2/3 pass  70.0% (35/50) elapsed 44.0s eta 18.9s
+[  534.3s] gauss_int4g64 seed 2/3 pass  80.0% (40/50) elapsed 49.5s eta 12.4s
+[  540.1s] gauss_int4g64 seed 2/3 pass  90.0% (45/50) elapsed 55.4s eta 6.2s
+[  545.4s] gauss_int4g64 seed 2/3 pass 100.0% (50/50) elapsed 60.7s eta 0.0s
+[  551.2s] gauss_int4g64 seed 3/3 pass  10.0% (5/50) elapsed 5.6s eta 50.5s
+[  560.9s] gauss_int4g64 seed 3/3 pass  20.0% (10/50) elapsed 15.4s eta 61.4s
+[  571.6s] gauss_int4g64 seed 3/3 pass  30.0% (15/50) elapsed 26.1s eta 60.9s
+[  582.5s] gauss_int4g64 seed 3/3 pass  40.0% (20/50) elapsed 36.9s eta 55.4s
+[  599.6s] gauss_int4g64 seed 3/3 pass  50.0% (25/50) elapsed 54.0s eta 54.0s
+[  613.5s] gauss_int4g64 seed 3/3 pass  60.0% (30/50) elapsed 68.0s eta 45.3s
+[  625.2s] gauss_int4g64 seed 3/3 pass  70.0% (35/50) elapsed 79.6s eta 34.1s
+[  641.7s] gauss_int4g64 seed 3/3 pass  80.0% (40/50) elapsed 96.2s eta 24.0s
+[  656.4s] gauss_int4g64 seed 3/3 pass  90.0% (45/50) elapsed 110.9s eta 12.3s
+[  670.9s] gauss_int4g64 seed 3/3 pass 100.0% (50/50) elapsed 125.3s eta 0.0s
+[  671.2s] stage 2. config 2/4 int4g64 done in 318.5s, elapsed total 671.2s, remaining configs 2
+[  673.3s] stage 2. config 3/4 int8e. quantized 26 tensors, 10312896 weights, rms error 3.466e-03, max error/step 0.500, rel error 6.878e-03, 1.5813s
+[  695.9s] int8e sampler pass  10.0% (5/50) elapsed 22.6s eta 203.7s
+[  704.2s] int8e sampler pass  20.0% (10/50) elapsed 30.9s eta 123.8s
+[  711.5s] int8e sampler pass  30.0% (15/50) elapsed 38.2s eta 89.2s
+[  719.5s] int8e sampler pass  40.0% (20/50) elapsed 46.3s eta 69.4s
+[  727.2s] int8e sampler pass  50.0% (25/50) elapsed 53.9s eta 53.9s
+[  735.4s] int8e sampler pass  60.0% (30/50) elapsed 62.2s eta 41.4s
+[  745.1s] int8e sampler pass  70.0% (35/50) elapsed 71.8s eta 30.8s
+[  754.6s] int8e sampler pass  80.0% (40/50) elapsed 81.3s eta 20.3s
+[  760.5s] int8e sampler pass  90.0% (45/50) elapsed 87.2s eta 9.7s
+[  769.6s] int8e sampler pass 100.0% (50/50) elapsed 96.3s eta 0.0s
+[  776.5s] gauss_int8e seed 1/3 pass  10.0% (5/50) elapsed 5.9s eta 52.9s
+[  782.7s] gauss_int8e seed 1/3 pass  20.0% (10/50) elapsed 12.1s eta 48.5s
+[  788.6s] gauss_int8e seed 1/3 pass  30.0% (15/50) elapsed 18.0s eta 42.0s
+[  794.4s] gauss_int8e seed 1/3 pass  40.0% (20/50) elapsed 23.8s eta 35.7s
+[  800.6s] gauss_int8e seed 1/3 pass  50.0% (25/50) elapsed 30.0s eta 30.0s
+[  808.2s] gauss_int8e seed 1/3 pass  60.0% (30/50) elapsed 37.6s eta 25.0s
+[  815.5s] gauss_int8e seed 1/3 pass  70.0% (35/50) elapsed 44.9s eta 19.2s
+[  822.5s] gauss_int8e seed 1/3 pass  80.0% (40/50) elapsed 51.9s eta 13.0s
+[  829.7s] gauss_int8e seed 1/3 pass  90.0% (45/50) elapsed 59.1s eta 6.6s
+[  837.8s] gauss_int8e seed 1/3 pass 100.0% (50/50) elapsed 67.2s eta 0.0s
+[  848.2s] gauss_int8e seed 2/3 pass  10.0% (5/50) elapsed 9.5s eta 85.9s
+[  857.8s] gauss_int8e seed 2/3 pass  20.0% (10/50) elapsed 19.1s eta 76.6s
+[  868.3s] gauss_int8e seed 2/3 pass  30.0% (15/50) elapsed 29.6s eta 69.0s
+[  892.5s] gauss_int8e seed 2/3 pass  40.0% (20/50) elapsed 53.8s eta 80.7s
+[  904.5s] gauss_int8e seed 2/3 pass  50.0% (25/50) elapsed 65.8s eta 65.8s
+[  911.1s] gauss_int8e seed 2/3 pass  60.0% (30/50) elapsed 72.4s eta 48.3s
+[  919.1s] gauss_int8e seed 2/3 pass  70.0% (35/50) elapsed 80.4s eta 34.4s
+[  944.9s] gauss_int8e seed 2/3 pass  80.0% (40/50) elapsed 106.2s eta 26.5s
+[  991.1s] gauss_int8e seed 2/3 pass  90.0% (45/50) elapsed 152.4s eta 16.9s
+[  998.0s] gauss_int8e seed 2/3 pass 100.0% (50/50) elapsed 159.3s eta 0.0s
+[ 1004.2s] gauss_int8e seed 3/3 pass  10.0% (5/50) elapsed 5.5s eta 49.2s
+[ 1010.8s] gauss_int8e seed 3/3 pass  20.0% (10/50) elapsed 12.1s eta 48.3s
+[ 1017.8s] gauss_int8e seed 3/3 pass  30.0% (15/50) elapsed 19.1s eta 44.6s
+[ 1024.8s] gauss_int8e seed 3/3 pass  40.0% (20/50) elapsed 26.1s eta 39.1s
+[ 1030.3s] gauss_int8e seed 3/3 pass  50.0% (25/50) elapsed 31.6s eta 31.6s
+[ 1035.8s] gauss_int8e seed 3/3 pass  60.0% (30/50) elapsed 37.1s eta 24.7s
+[ 1041.2s] gauss_int8e seed 3/3 pass  70.0% (35/50) elapsed 42.5s eta 18.2s
+[ 1047.5s] gauss_int8e seed 3/3 pass  80.0% (40/50) elapsed 48.8s eta 12.2s
+[ 1053.6s] gauss_int8e seed 3/3 pass  90.0% (45/50) elapsed 54.8s eta 6.1s
+[ 1063.5s] gauss_int8e seed 3/3 pass 100.0% (50/50) elapsed 64.7s eta 0.0s
+[ 1063.6s] stage 2. config 3/4 int8e done in 392.5s, elapsed total 1063.6s, remaining configs 1
+[ 1064.6s] stage 2. config 4/4 int4g64e. quantized 26 tensors, 10312896 weights, rms error 5.367e-02, max error/step 0.500, rel error 1.065e-01, 0.8142s
+[ 1074.9s] int4g64e sampler pass  10.0% (5/50) elapsed 10.3s eta 93.1s
+[ 1083.1s] int4g64e sampler pass  20.0% (10/50) elapsed 18.6s eta 74.3s
+[ 1091.5s] int4g64e sampler pass  30.0% (15/50) elapsed 27.0s eta 62.9s
+[ 1100.6s] int4g64e sampler pass  40.0% (20/50) elapsed 36.0s eta 54.0s
+[ 1109.1s] int4g64e sampler pass  50.0% (25/50) elapsed 44.5s eta 44.5s
+[ 1119.9s] int4g64e sampler pass  60.0% (30/50) elapsed 55.3s eta 36.9s
+[ 1129.3s] int4g64e sampler pass  70.0% (35/50) elapsed 64.7s eta 27.7s
+[ 1137.2s] int4g64e sampler pass  80.0% (40/50) elapsed 72.6s eta 18.2s
+[ 1146.5s] int4g64e sampler pass  90.0% (45/50) elapsed 81.9s eta 9.1s
+[ 1152.4s] int4g64e sampler pass 100.0% (50/50) elapsed 87.8s eta 0.0s
+[ 1158.7s] gauss_int4g64e seed 1/3 pass  10.0% (5/50) elapsed 5.2s eta 46.8s
+[ 1164.9s] gauss_int4g64e seed 1/3 pass  20.0% (10/50) elapsed 11.5s eta 45.9s
+[ 1170.5s] gauss_int4g64e seed 1/3 pass  30.0% (15/50) elapsed 17.0s eta 39.7s
+[ 1176.0s] gauss_int4g64e seed 1/3 pass  40.0% (20/50) elapsed 22.5s eta 33.8s
+[ 1182.1s] gauss_int4g64e seed 1/3 pass  50.0% (25/50) elapsed 28.6s eta 28.6s
+[ 1188.3s] gauss_int4g64e seed 1/3 pass  60.0% (30/50) elapsed 34.8s eta 23.2s
+[ 1194.1s] gauss_int4g64e seed 1/3 pass  70.0% (35/50) elapsed 40.6s eta 17.4s
+[ 1199.8s] gauss_int4g64e seed 1/3 pass  80.0% (40/50) elapsed 46.4s eta 11.6s
+[ 1205.4s] gauss_int4g64e seed 1/3 pass  90.0% (45/50) elapsed 51.9s eta 5.8s
+[ 1212.9s] gauss_int4g64e seed 1/3 pass 100.0% (50/50) elapsed 59.4s eta 0.0s
+[ 1220.7s] gauss_int4g64e seed 2/3 pass  10.0% (5/50) elapsed 7.0s eta 62.7s
+[ 1230.0s] gauss_int4g64e seed 2/3 pass  20.0% (10/50) elapsed 16.2s eta 65.0s
+[ 1237.4s] gauss_int4g64e seed 2/3 pass  30.0% (15/50) elapsed 23.7s eta 55.2s
+[ 1245.1s] gauss_int4g64e seed 2/3 pass  40.0% (20/50) elapsed 31.3s eta 47.0s
+[ 1252.4s] gauss_int4g64e seed 2/3 pass  50.0% (25/50) elapsed 38.6s eta 38.6s
+[ 1259.0s] gauss_int4g64e seed 2/3 pass  60.0% (30/50) elapsed 45.2s eta 30.1s
+[ 1266.5s] gauss_int4g64e seed 2/3 pass  70.0% (35/50) elapsed 52.7s eta 22.6s
+[ 1272.9s] gauss_int4g64e seed 2/3 pass  80.0% (40/50) elapsed 59.2s eta 14.8s
+[ 1282.1s] gauss_int4g64e seed 2/3 pass  90.0% (45/50) elapsed 68.3s eta 7.6s
+[ 1291.1s] gauss_int4g64e seed 2/3 pass 100.0% (50/50) elapsed 77.3s eta 0.0s
+[ 1303.6s] gauss_int4g64e seed 3/3 pass  10.0% (5/50) elapsed 11.2s eta 100.8s
+[ 1311.1s] gauss_int4g64e seed 3/3 pass  20.0% (10/50) elapsed 18.7s eta 74.9s
+[ 1319.0s] gauss_int4g64e seed 3/3 pass  30.0% (15/50) elapsed 26.6s eta 62.0s
+[ 1326.3s] gauss_int4g64e seed 3/3 pass  40.0% (20/50) elapsed 33.9s eta 50.8s
+[ 1337.0s] gauss_int4g64e seed 3/3 pass  50.0% (25/50) elapsed 44.6s eta 44.6s
+[ 1346.2s] gauss_int4g64e seed 3/3 pass  60.0% (30/50) elapsed 53.8s eta 35.9s
+[ 1356.7s] gauss_int4g64e seed 3/3 pass  70.0% (35/50) elapsed 64.3s eta 27.6s
+[ 1368.5s] gauss_int4g64e seed 3/3 pass  80.0% (40/50) elapsed 76.2s eta 19.0s
+[ 1378.2s] gauss_int4g64e seed 3/3 pass  90.0% (45/50) elapsed 85.8s eta 9.5s
+[ 1388.0s] gauss_int4g64e seed 3/3 pass 100.0% (50/50) elapsed 95.6s eta 0.0s
+[ 1388.1s] stage 2. config 4/4 int4g64e done in 324.4s, elapsed total 1388.1s, remaining configs 0
+[ 1388.1s] stage 3. metrics of 16 sampler variants on 20706 tokens
+[ 2306.2s] metrics  14.3% (3/21) elapsed 918.1s eta 5508.6s
+[ 2558.4s] metrics  23.8% (5/21) elapsed 1170.3s eta 3745.0s
+[ 2787.1s] metrics  33.3% (7/21) elapsed 1399.1s eta 2798.1s
+[ 2999.6s] metrics  42.9% (9/21) elapsed 1611.6s eta 2148.7s
+[ 3229.9s] metrics  52.4% (11/21) elapsed 1841.8s eta 1674.4s
+[ 3418.0s] metrics  61.9% (13/21) elapsed 2030.0s eta 1249.2s
+[ 3606.7s] metrics  71.4% (15/21) elapsed 2218.6s eta 887.4s
+[ 3782.9s] metrics  81.0% (17/21) elapsed 2394.8s eta 563.5s
+[ 3960.0s] metrics  90.5% (19/21) elapsed 2571.9s eta 270.7s
+[ 4047.0s] metrics 100.0% (21/21) elapsed 2658.9s eta 0.0s
+[ 4047.3s]   int8 quant. log rho mean +0.00001 std 0.00570 KL(clean||samp) 1.683e-05 entropy diff +0.00027 argmax changed 0.0017 action agree 0.9988 | homework pilot, all layers 8 bit, CE change +0.006%
+[ 4047.3s]   int8 gauss (mean of 3 seeds). log rho std 0.00571 KL(clean||samp) 1.656e-05 entropy diff -0.00013 argmax changed 0.0020
+[ 4047.3s]   int4g64 quant. log rho mean -0.00736 std 0.10136 KL(clean||samp) 5.371e-03 entropy diff +0.00771 argmax changed 0.0316 action agree 0.9834 | homework pilot, all layers 4 bit, CE change +1.974%
+[ 4047.4s]   int4g64 gauss (mean of 3 seeds). log rho std 0.09289 KL(clean||samp) 4.336e-03 entropy diff +0.00261 argmax changed 0.0283
+[ 4047.4s]   int8e quant. log rho mean -0.00002 std 0.00972 KL(clean||samp) 4.735e-05 entropy diff +0.00059 argmax changed 0.0027 action agree 0.9976 | homework pilot, all layers 8 bit, CE change +0.006%
+[ 4047.4s]   int8e gauss (mean of 3 seeds). log rho std 0.05044 KL(clean||samp) 1.288e-03 entropy diff +0.00253 argmax changed 0.0208
+[ 4047.4s]   int4g64e quant. log rho mean -0.01421 std 0.17161 KL(clean||samp) 1.519e-02 entropy diff +0.01998 argmax changed 0.0576 action agree 0.9574 | homework pilot, all layers 4 bit, CE change +1.974%
+[ 4047.4s]   int4g64e gauss (mean of 3 seeds). log rho std 0.98159 KL(clean||samp) 3.894e-01 entropy diff +0.20939 argmax changed 0.2522
+[ 4047.4s] stage 4. temperature search for 4 targets, entropy of the clean model 0.80229
+[ 4105.7s]   temperature search 1. int8 T=1.000084 entropy gap -1.34e-04
+[ 4105.7s]   temperature search 1. int4g64 T=1.002431 entropy gap -3.88e-03
+[ 4105.7s]   temperature search 1. int8e T=1.000185 entropy gap -2.96e-04
+[ 4105.7s]   temperature search 1. int4g64e T=1.006303 entropy gap -1.00e-02
+[ 4140.8s]   temperature search 2. int8 T=1.000126 entropy gap -6.75e-05
+[ 4140.8s]   temperature search 2. int4g64 T=1.003654 entropy gap -1.94e-03
+[ 4140.8s]   temperature search 2. int8e T=1.000279 entropy gap -1.49e-04
+[ 4140.8s]   temperature search 2. int4g64e T=1.009456 entropy gap -4.95e-03
+[ 4175.7s]   temperature search 3. int8 T=1.000168 entropy gap -5.86e-07
+[ 4175.7s]   temperature search 3. int4g64 T=1.004879 entropy gap +8.40e-07
+[ 4175.7s]   temperature search 3. int8e T=1.000373 entropy gap -1.26e-06
+[ 4175.7s]   temperature search 3. int4g64e T=1.012573 entropy gap +8.32e-05
+[ 4187.5s]   temperature search 4. int4g64e T=1.012522 entropy gap -2.36e-07
+[ 4205.3s] temperature metrics  14.3% (3/21) elapsed 17.8s eta 106.5s
+[ 4212.4s] temperature metrics  23.8% (5/21) elapsed 24.9s eta 79.6s
+[ 4219.2s] temperature metrics  33.3% (7/21) elapsed 31.6s eta 63.3s
+[ 4226.2s] temperature metrics  42.9% (9/21) elapsed 38.6s eta 51.5s
+[ 4233.1s] temperature metrics  52.4% (11/21) elapsed 45.6s eta 41.5s
+[ 4241.9s] temperature metrics  61.9% (13/21) elapsed 54.4s eta 33.5s
+[ 4253.9s] temperature metrics  71.4% (15/21) elapsed 66.4s eta 26.5s
+[ 4262.4s] temperature metrics  81.0% (17/21) elapsed 74.9s eta 17.6s
+[ 4281.6s] temperature metrics  90.5% (19/21) elapsed 94.0s eta 9.9s
+[ 4293.9s] temperature metrics 100.0% (21/21) elapsed 106.4s eta 0.0s
+[ 4294.0s]   int8 temp. T=1.000168 entropy 0.80255 (target 0.80255) KL(clean||T) 2.225e-08 log rho std 0.00018 
+[ 4294.1s]   int4g64 temp. T=1.004879 entropy 0.80997 (target 0.80999) KL(clean||T) 1.865e-05 log rho std 0.00527 
+[ 4294.1s]   int8e temp. T=1.000373 entropy 0.80287 (target 0.80287) KL(clean||T) 1.090e-07 log rho std 0.00040 
+[ 4294.1s]   int4g64e temp. T=1.012522 entropy 0.82220 (target 0.82226) KL(clean||T) 1.227e-04 log rho std 0.01344 
+[ 4298.6s] finished in 4298.6s. Files in results_standin

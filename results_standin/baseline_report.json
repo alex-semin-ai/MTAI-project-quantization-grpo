@@ -1,0 +1,21 @@
+{
+ "archive_rows": 2000,
+ "active_rows": 2000,
+ "n_games": 667,
+ "response_len": 72,
+ "mean_response_len": 10.353,
+ "share_at_response_limit": 0.0,
+ "mean_sampled_nll": null,
+ "sampled_nll_note": "no rollout log probs stored in the archive",
+ "messages": 508,
+ "messages_per_game": 0.7616191904047976,
+ "messages_per_game_per_agent": [
+  0.2698650674662669,
+  0.23388305847076463,
+  0.25787106446776614
+ ],
+ "mean_entropy_clean": 0.8024396001918412,
+ "entropy_tokens": 20706,
+ "rows_skipped_in_entropy": 0,
+ "stats_note": "stats file not found (results_standin/stats_missing.csv). Game statistics skipped."
+}
