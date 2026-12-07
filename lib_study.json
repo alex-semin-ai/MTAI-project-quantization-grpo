@@ -1,0 +1,188 @@
+{
+ "source": "../lib_sweep/selection_20261204",
+ "rule": {
+  "ent_min": 0.05,
+  "argmax_max": 0.15,
+  "agree_min": 0.85,
+  "max_pick": 3
+ },
+ "picked": [
+  "ao_int3_pc_emb",
+  "ao_int2_g32_attn",
+  "ao_int2_g32_mlp"
+ ],
+ "matched_T": {
+  "ao_int2_g128": 1.06839,
+  "ao_int2_g32": 1.10579,
+  "ao_int3_g128": 1.00982,
+  "ao_int3_g32": 1.0087,
+  "ao_int3_g64": 1.01201,
+  "ao_int3_g64e": 1.05372,
+  "ao_int4_g128": 1.00285,
+  "ao_int4_g32": 1.00416,
+  "ao_int4_g64": 1.00097,
+  "ao_int4_g64e": 1.0043,
+  "ao_int4_pc": 1.00612,
+  "ao_int5_pc": 1.00056,
+  "ao_int6_pc": 1.00029,
+  "ao_int6_pce": 0.99985,
+  "ao_int8_pc": 1.0002,
+  "ao_int8_pce": 1.00018,
+  "mo_fp8_2d": 0.9996,
+  "mo_int4_b32": 1.0049,
+  "mo_int4_b64": 1.0044,
+  "mo_int8_pc": 1.00022,
+  "tn_fp8_e4m3_pc": 0.99965,
+  "tn_fp8_e5m2_pc": 1.00008,
+  "tn_int8_pc": 1.00022,
+  "ao_int4_g32_emb": 1.00875,
+  "ao_int4_pc_emb": 1.00199,
+  "ao_int3_g32_emb": 1.024,
+  "ao_int3_pc_emb": 1.05864,
+  "ao_int2_g32_emb": 1.1973,
+  "ao_int2_pc_emb": 1.12913,
+  "ao_int3_g32_mlp": 1.00524,
+  "ao_int2_g32_mlp": 1.0684,
+  "ao_int3_g32_attn": 1.00143,
+  "ao_int2_g32_attn": 1.04687
+ },
+ "schedules": {
+  "sched_a": "sched:ao_int3_pc_emb@0,ao_int3_g32@8,off@15",
+  "sched_b": "sched:ao_int3_g32@0,off@8"
+ },
+ "plan2": {
+  "11": [
+   [
+    "ao_int2_g32_attn",
+    0
+   ],
+   [
+    "gauss_ao_int2_g32_attn",
+    0
+   ],
+   [
+    "temp_ao_int2_g32_attn",
+    0
+   ]
+  ],
+  "12": [
+   [
+    "control",
+    1
+   ],
+   [
+    "ao_int3_pc_emb",
+    0
+   ],
+   [
+    "gauss_ao_int3_pc_emb",
+    0
+   ]
+  ],
+  "13": [
+   [
+    "ao_int3_g32",
+    0
+   ],
+   [
+    "gauss_ao_int3_g32",
+    0
+   ],
+   [
+    "temp_ao_int3_pc_emb",
+    0
+   ]
+  ],
+  "14": [
+   [
+    "ao_int3_pc_emb",
+    1
+   ],
+   [
+    "gauss_ao_int3_pc_emb",
+    1
+   ],
+   [
+    "ao_int3_g32",
+    1
+   ]
+  ]
+ },
+ "plan2_v1_20261204": {
+  "11": [
+   [
+    "ao_int2_g32_attn",
+    0
+   ],
+   [
+    "gauss_ao_int2_g32_attn",
+    0
+   ],
+   [
+    "temp_ao_int2_g32_attn",
+    0
+   ]
+  ],
+  "12": [
+   [
+    "control",
+    1
+   ],
+   [
+    "ao_int2_g32_attn",
+    1
+   ],
+   [
+    "gauss_ao_int2_g32_attn",
+    1
+   ]
+  ],
+  "13": [
+   [
+    "ao_int2_g32_mlp",
+    0
+   ],
+   [
+    "gauss_ao_int2_g32_mlp",
+    0
+   ],
+   [
+    "temp_ao_int2_g32_mlp",
+    0
+   ]
+  ],
+  "14": [
+   [
+    "temp_ao_int2_g32_attn",
+    1
+   ],
+   [
+    "ao_int2_g32_mlp",
+    1
+   ],
+   [
+    "gauss_ao_int2_g32_mlp",
+    1
+   ]
+  ],
+  "15": [
+   [
+    "sched_a",
+    0
+   ],
+   [
+    "sched_b",
+    0
+   ],
+   [
+    "ao_int3_pc_emb",
+    0
+   ]
+  ]
+ },
+ "schedules_v1_20261204": {
+  "sched_a": "sched:ao_int2_g32_mlp@0,ao_int2_g32_attn@5,ao_int3_pc_emb@10,off@15",
+  "sched_b": "sched:ao_int2_g32_mlp@0,off@8"
+ },
+ "plan_note": "Plan changed on 2026-12-07 after commit 11 (ao_int2_g32_attn breaks, controls no clear effect). Commit 14 is tentative, seed 1 repeats, to be decided after commits 12 and 13. The v1 plan is kept in plan2_v1_20261204. study_criteria.json is unchanged."
+}
