@@ -46,6 +46,7 @@ class Settings:
         self.validate = e.get("QSAMPLER_VALIDATE", "clean") or "clean"
         if self.validate not in ("clean", "noisy"):
             raise ValueError("QSAMPLER_VALIDATE must be clean or noisy, got " + self.validate)
+        self.explore = _flag(e, "EXPLORE_LOG", self.fast)       # exploration metrics of the answer tokens (action part and say part), read only, see explore_token_metrics
         self.tis = _flag(e, "QSAMPLER_TIS", False)
         self.learner_t = (e.get("QSAMPLER_LEARNER_T", "tempered") or "tempered").lower()
         if self.learner_t not in ("tempered", "exact"):
@@ -407,6 +408,65 @@ def log_ratio_stats(actor_lp, rollout_lp, mask, tis_c):
     return st, logr
 
 
+NL_IDS = (198, 628, 44320)       # newline token ids (the same as in measure_noise.py), the first one ends the action part of an answer
+EOS_ID = 50256
+
+
+def action_say_masks(responses, resp_mask, eos_id=EOS_ID):
+    """Splits the answer tokens into the action part (before the first newline) and the say part (the first newline and what follows). Tensors (B, L), resp_mask is bool.
+    A trailing end-of-text token that is not after a newline is not an action token (the same rule as is_action_mask of measure_noise.py). The end-of-text token is never a say token."""
+    import torch
+    is_nl = torch.zeros_like(resp_mask)
+    for i in NL_IDS:
+        is_nl |= responses == i
+    seen = torch.cumsum((is_nl & resp_mask).long(), 1) > 0          # True from the first newline on
+    action = resp_mask & ~seen
+    last = (resp_mask.long().sum(1) - 1).clamp(min=0)
+    rows = torch.arange(responses.size(0))
+    no_nl = ~seen.any(1)
+    last_is_eos = (responses[rows, last] == eos_id) & resp_mask[rows, last] & no_nl
+    action[rows[last_is_eos], last[last_is_eos]] = False
+    say = resp_mask & seen & (responses != eos_id)
+    return action, say
+
+
+def explore_token_metrics(batch, ok, metrics):
+    """Exploration metrics of the answer tokens of a training batch, one value per update. Read only, nothing of the training changes.
+    explore/action_surprisal_sampler  mean of -log p of the sampled action tokens under the sampler. The tokens are drawn from the sampler, so this is an unbiased estimate of the
+                                      entropy of the action tokens of the SAMPLER (the distribution the agent really explores with). At rollout temperature 1, see the TIS warning otherwise.
+    explore/action_surprisal_learner  the same with the log-probabilities of the learner (the cross entropy of the sampled tokens under the learner).
+    explore/say_surprisal_*           the same for the say part (the message text).
+    explore/action_entropy_learner, explore/say_entropy_learner   the exact mean entropy of the learner distribution, only when the batch holds the tensor 'entropys' at this point.
+    explore/action_seq_entropy        entropy (nats) of the distribution of the whole action strings (token tuples) in this batch, and explore/action_seq_distinct their number divided by the rows.
+    explore/action_token_share        share of the answer tokens that are action tokens."""
+    import math
+    import torch
+    keys = batch.batch.keys()
+    resp = batch.batch["responses"]
+    action, say = action_say_masks(resp, ok)
+    action, say = action & ok, say & ok
+    out = {"explore/action_token_share": float(action.sum()) / max(1, int(ok.sum())), "explore/n_action_tokens": float(action.sum())}
+    for name, m in (("action", action), ("say", say)):
+        if int(m.sum()) == 0:
+            continue
+        out[f"explore/{name}_surprisal_sampler"] = float((-batch.batch["rollout_log_probs"].float())[m].mean())
+        out[f"explore/{name}_surprisal_learner"] = float((-batch.batch["old_log_probs"].float())[m].mean())
+        if "entropys" in keys:
+            out[f"explore/{name}_entropy_learner"] = float(batch.batch["entropys"].float()[m].mean())
+    counts = {}
+    rows = 0
+    for b in range(resp.size(0)):
+        if not bool(action[b].any()):
+            continue
+        rows += 1
+        k = tuple(resp[b][action[b]].tolist())
+        counts[k] = counts.get(k, 0) + 1
+    if rows:
+        out["explore/action_seq_entropy"] = float(-sum((c / rows) * math.log(c / rows) for c in counts.values()))
+        out["explore/action_seq_distinct"] = len(counts) / rows
+    metrics.update(out)
+
+
 def after_old_log_prob(batch, metrics, step, config):
     """Called by the trainer right after the learner has recomputed old_log_probs. Adds the sampler-against-learner metrics, appends the histogram of log rho to the file
     QSAMPLER_LOGRHO_FILE, and with QSAMPLER_TIS=1 stores the per-token importance weights that the policy loss uses."""
@@ -443,6 +503,13 @@ def after_old_log_prob(batch, metrics, step, config):
         return
     mask = ok
     metrics.update(st)
+    if S.explore:
+        try:
+            explore_token_metrics(batch, ok, metrics)
+        except Exception as e:          # a logging problem must never stop a run
+            if not _WARNED.get("explore"):
+                _WARNED["explore"] = True
+                print("[qsampler] explore metrics failed once, they are skipped. " + repr(e))
     if S.logrho_file:
         v = logr[mask].numpy()
         edges = _hist_edges()

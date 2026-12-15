@@ -20,6 +20,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from manager_games import patch_manager_text  # noqa: E402
+from explore_manager import patch_manager_text as patch_explore_text  # noqa: E402
+from explore_host import patch_host_text as patch_explore_host  # noqa: E402
 import quant_sampler as _qs  # noqa: E402            (only to read the names of the library cases)
 LIB_NAMES = tuple(sorted(n for n, c in _qs.NAMED.items() if c.backend != "own"))
 import json as _json  # noqa: E402
@@ -161,7 +163,7 @@ EXPORT_EXTRA = '''# The fast runner writes three files that the classic export d
 import zipfile as _zf
 _added = []
 with _zf.ZipFile(report["zip"], "a", _zf.ZIP_DEFLATED) as _z:
-    for _n in ("games.csv", "qsampler.jsonl", "logrho_hist.jsonl"):
+    for _n in ("games.csv", "explore_games.csv", "qsampler.jsonl", "logrho_hist.jsonl"):
         _p = f"{RUN_DIR}/{_n}"
         if os.path.exists(_p):
             _z.write(_p, arcname=f"{RUN_NAME}/{_n}")
@@ -234,7 +236,8 @@ def build():
              'cands = sorted(d for d in (os.path.dirname(p) for p in glob.glob("/kaggle/input/**/model.safetensors", recursive=True)) if not any(x in d.replace(chr(92), "/") for x in TRAINED))', what="cell 3")
     cells[3]["source"] = lines_of(c3)
 
-    c4 = patch_files_entry(text_of(cells[4]), "craftax_verl/manager.py", patch_manager_text)      # games.csv, one line per game
+    c4 = patch_files_entry(text_of(cells[4]), "craftax_verl/manager.py", lambda t: patch_explore_text(patch_manager_text(t)))      # games.csv and explore_games.csv, one line per game
+    c4 = patch_files_entry(c4, "craftax_verl/host.py", patch_explore_host)      # position and inventory of the agents for the state measures
     tail = "\n}\nfor rel, text in FILES.items():\n    open('/kaggle/working/grpo/' + rel, 'w', encoding='utf-8', newline='').write(text)\nprint('written', ', '.join(FILES))"
     assert c4.endswith(tail), "FAILED the end of cell 4 is not what the build expects"
     body = c4[: -len(tail)]
@@ -364,7 +367,7 @@ if SEED != 0 and SEED_KIND == "vllm":
 if SAMPLER_TEMPERATURE != 1.0:
     EXTRA_ARGS.append("actor_rollout_ref.rollout.engine_kwargs.vllm.logprobs_mode=processed_logprobs")     # the log-probabilities of the sampler after the temperature, needed by the sampler statistics and TIS
 FAST_ENV = dict(FASTRL="1", QSAMPLER=QMAP[QMODE], QSAMPLER_SEED=str(SEED), QSAMPLER_VALIDATE="clean" if VALIDATE_CLEAN else "noisy", QSAMPLER_TIS="1" if TIS else "0", QSAMPLER_TIS_C=str(TIS_C), QSAMPLER_LEARNER_T=LEARNER_T,
-                QSAMPLER_LOG=f"{RUN_DIR}/qsampler.jsonl", QSAMPLER_LOGRHO_FILE=f"{RUN_DIR}/logrho_hist.jsonl", QSAMPLER_ARCHIVE_DIR="", CRAFTAX_GAMES_FILE=f"{RUN_DIR}/games.csv")
+                QSAMPLER_LOG=f"{RUN_DIR}/qsampler.jsonl", QSAMPLER_LOGRHO_FILE=f"{RUN_DIR}/logrho_hist.jsonl", QSAMPLER_ARCHIVE_DIR="", CRAFTAX_GAMES_FILE=f"{RUN_DIR}/games.csv", CRAFTAX_EXPLORE_FILE=f"{RUN_DIR}/explore_games.csv", EXPLORE_LOG="1")
 print(f"experiment: mode {QMODE} (sampler {QMAP[QMODE]}), seed {SEED}, {UPDATES} updates, sampling temperature {SAMPLER_TEMPERATURE}, TIS {TIS}, CUDA graphs {CUDA_GRAPHS}, validation {'with the exact weights' if VALIDATE_CLEAN else 'with the noisy copy'}")
 print(f"micro batches {MICRO_BATCH} and {LOGPROB_MICRO_BATCH} | files of the run in {RUN_DIR}")
 '''

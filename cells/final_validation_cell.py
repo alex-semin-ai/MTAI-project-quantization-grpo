@@ -55,7 +55,7 @@ final_args = [a for a in args if key_of(a) not in REPLACED] + [
 ]
 final_args, problems = preflight.check_overrides(final_args, YAML, optional=OPTIONAL_KEYS)
 assert not problems, "FAILED the settings do not fit the config of verl-agent. " + " | ".join(problems)
-final_env = dict(env, CRAFTAX_SKIP_UPDATES="0", CRAFTAX_STATS_FILE=f"{FINAL_DIR}/stats.csv", CRAFTAX_GAMES_FILE=f"{FINAL_DIR}/games.csv", CRAFTAX_PROGRESS_FILE=f"{FINAL_DIR}/progress.json", CRAFTAX_EVENTS_FILE=f"{FINAL_DIR}/events.log",
+final_env = dict(env, CRAFTAX_SKIP_UPDATES="0", CRAFTAX_STATS_FILE=f"{FINAL_DIR}/stats.csv", CRAFTAX_GAMES_FILE=f"{FINAL_DIR}/games.csv", CRAFTAX_EXPLORE_FILE=f"{FINAL_DIR}/explore_games.csv", CRAFTAX_PROGRESS_FILE=f"{FINAL_DIR}/progress.json", CRAFTAX_EVENTS_FILE=f"{FINAL_DIR}/events.log",
                  TENSORBOARD_DIR=f"{FINAL_DIR}/tb/verl", CRAFTAX_TB_DIR="", STEP_TIMER_DIR=f"{FINAL_DIR}/timing",
                  QSAMPLER="off", QSAMPLER_ARCHIVE_DIR="", QSAMPLER_LOG="", QSAMPLER_LOGRHO_FILE="", QSAMPLER_TIS="0")       # the exact weights, no noise, no archive
 cmd = [VPY, "-m", "verl.trainer.main_ppo"] + final_args

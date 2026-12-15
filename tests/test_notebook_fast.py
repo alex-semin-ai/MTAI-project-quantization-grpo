@@ -204,7 +204,7 @@ except AssertionError as e:
     check("an unknown QMODE stops with a clear message", "QMODE must be one of" in str(e), str(e)[:120])
 check("the library case names are known to the settings cell (23 cases and their gauss controls)", "ao_int4_g64" in src(6) and "gauss_ao_int4_g64" in src(6) and "mo_fp8_2d" in src(6))
 export_cell = next(src(i) for i in range(len(cells)) if src(i).startswith("# STOP AND SAVE."))
-check("the export cell adds games.csv, qsampler.jsonl and logrho_hist.jsonl to the zip", '"games.csv", "qsampler.jsonl", "logrho_hist.jsonl"' in export_cell and "ZipFile(report[\"zip\"], \"a\"" in export_cell)
+check("the export cell adds games.csv, explore_games.csv, qsampler.jsonl and logrho_hist.jsonl to the zip", '"games.csv", "explore_games.csv", "qsampler.jsonl", "logrho_hist.jsonl"' in export_cell and "ZipFile(report[\"zip\"], \"a\"" in export_cell)
 with tempfile.TemporaryDirectory() as ed:                                   # the added lines run on a made-up zip
     import zipfile as _zipfile
     zp = Path(ed) / "run.zip"

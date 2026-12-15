@@ -86,3 +86,19 @@ Commit 11 result. ao_int2_g32_attn breaks (-0.41 stages against the control, ent
 | 14 | ao_int3_pc_emb 1, gauss_ao_int3_pc_emb 1, ao_int3_g32 1 | TENTATIVE seed 1 repeats, decide after the commits 12 and 13 |
 
 The notebook `kaggle_grpo_fast_quant.ipynb` was rebuilt with this plan. Upload the new file for commit 12.
+
+## EXPLORATION LOGGING added 2026-12-09 (for the commits 13 and later, the notebook was rebuilt)
+
+Nothing in the training changes. All of it only reads the batch and the games. Tests `tests/test_explore_hook.py`, `tests/test_explore_manager.py`, `tests/test_explore_metrics.py` and `tests/test_notebook_fast.py` pass. `tests/test_hook.py` could not be run on the machine of the analysis (the package transformers is missing there), run it once where it is installed.
+
+- `qsampler_hook.py` logs per update, in run.log, `explore/action_surprisal_sampler` and `_learner` (mean of -log p of the sampled action tokens, an unbiased estimate of the action entropy of the sampler), the same for the say part, `explore/action_seq_entropy` and `explore/action_seq_distinct` (entropy and diversity of the whole action strings in the batch). With the tensor `entropys` in the batch it also logs the exact `explore/action_entropy_learner`. Switch `EXPLORE_LOG` (on with FASTRL).
+- `explore_manager.py` adds `explore_games.csv` (one line per game, training and validation): entropy of the executed actions, repeat rate, invalid rate, distinct observations, the game step at which each stage was first reached. Switch `CRAFTAX_EXPLORE_FILE`. The number of distinct observations is a proxy of state coverage, check on the first run that the observation text holds no step counter, otherwise the number is close to the number of steps.
+- `explore_metrics.py --runs FOLDER...` computes stage reach rates, best stage in a group, share of groups with a learning signal and the columns above per update, from games.csv, explore_games.csv and run.log. It already works on the runs of commits 11 and 12 (their games.csv has the TRAINING games), the runs of the commits 1 to 4 have no training games.
+- Not logged. The exact action entropy of the learner needs `entropys` in the batch at the hook, this is not checked against the pinned verl-agent (the clone is not on this machine). The surprisal estimate does not need it.
+
+### Second part of the exploration logging (2026-12-09), the four measures asked for
+
+- STATE COVERAGE and ENTROPY OF VISITED STATES. `explore_host.py` (patch of host.py, applied at notebook build, tests/test_explore_host.py) adds the position and the inventory of every alive agent, read from the status line of the prompt. `explore_manager.py` writes per game `n_cells`, `cell_entropy` (entropy of the visits over the map cells, where the agents go), `n_states` (joint states) and the visit counts per cell (`cell_counts`).
+- TRAJECTORY DIVERSITY. The manager writes the team action sequence of every game (`joint_seq`, one crc32 code per step). `explore_metrics.py` computes for the games of one map `distinct_traj_share` and the mean normalized edit distance `traj_edit_distance`, and `group_cells`, `group_cell_entropy` (the cells covered by all games of the map together).
+- FIRST TIME EVENTS. `first_step_stage1..9` (already before), `n_item_types` and `first_items` (the game step of the first wood, stone, coal, iron, diamond, pickaxe levels 1 to 3 and sword), per game. `explore_metrics.py` gives `first_item_X` and `reach_item_X`.
+- Not tested on the real game engine. The tests use a script in place of the engine, so check the first rollout of commit 13 for filled state columns (n_cells > 0). The position is read as the cell number of the prompt (pos=(r,c)), assumed to be the absolute map cell.
