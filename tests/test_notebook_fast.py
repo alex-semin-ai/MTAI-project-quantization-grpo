@@ -73,7 +73,7 @@ for i, c in enumerate(cells):
             ok = False
             print("syntax error in cell", i, e)
 check("every code cell of the fast notebook compiles", ok)
-check("the notebook has the classic cells plus 3 new code cells (prepare, step 1, step 3, final) and the run cell", sum(c["cell_type"] == "code" for c in cells) == 18, [c["cell_type"] for c in cells])
+check("the notebook has the classic cells plus 4 new code cells (prepare, step 1, step 3, the speed benchmark, final) and the run cell", sum(c["cell_type"] == "code" for c in cells) == 19, [c["cell_type"] for c in cells])
 idx = {k: next(i for i, h in enumerate(heads) if h.startswith(k)) for k in ("# PREPARE THE COMMAND", "# STEP 1 OF THE PLAN", "# STEP 3 OF THE PLAN", "# THE RUN.", "# FINAL VALIDATION")}
 check("the order is prepare, step 1, step 3, run, and the final validation at the end", idx["# PREPARE THE COMMAND"] < idx["# STEP 1 OF THE PLAN"] < idx["# STEP 3 OF THE PLAN"] < idx["# THE RUN."] < idx["# FINAL VALIDATION"], idx)
 check("the prepare cell starts no process and the run cell does", "Popen" not in src(idx["# PREPARE THE COMMAND"]) and "Popen" in src(idx["# THE RUN."]))
@@ -204,7 +204,7 @@ except AssertionError as e:
     check("an unknown QMODE stops with a clear message", "QMODE must be one of" in str(e), str(e)[:120])
 check("the library case names are known to the settings cell (23 cases and their gauss controls)", "ao_int4_g64" in src(6) and "gauss_ao_int4_g64" in src(6) and "mo_fp8_2d" in src(6))
 export_cell = next(src(i) for i in range(len(cells)) if src(i).startswith("# STOP AND SAVE."))
-check("the export cell adds games.csv, explore_games.csv, qsampler.jsonl and logrho_hist.jsonl to the zip", '"games.csv", "explore_games.csv", "qsampler.jsonl", "logrho_hist.jsonl"' in export_cell and "ZipFile(report[\"zip\"], \"a\"" in export_cell)
+check("the export cell adds games.csv, explore_games.csv, qsampler.jsonl, logrho_hist.jsonl and the four bench_speed files to the zip", '"games.csv", "explore_games.csv", "qsampler.jsonl", "logrho_hist.jsonl", "bench_speed.csv", "bench_speed.json", "bench_speed.md", "bench_speed_log.txt"' in export_cell and "ZipFile(report[\"zip\"], \"a\"" in export_cell)
 with tempfile.TemporaryDirectory() as ed:                                   # the added lines run on a made-up zip
     import zipfile as _zipfile
     zp = Path(ed) / "run.zip"
@@ -339,6 +339,55 @@ check("run 2 or 3 of a list (_NEXT_RUN is set) raises, the run list catches it",
 check("a commit with one run raises", _runs_guarded({"RUNS": [1]}) == "raised" and _runs_guarded({"RUNS": []}) == "raised")
 check("MIN_HOURS_LEFT is 3.5 in the settings cell", "MIN_HOURS_LEFT = 3.5" in src(idx["# SETTINGS"]) if "# SETTINGS" in idx else "MIN_HOURS_LEFT = 3.5" in "\n".join(code_texts))
 
+# the speed benchmark cell (commits 13 and 14)
+bench_i = next(i for i in range(len(cells)) if src(i).startswith("# SPEED AND MEMORY OF THE NOISY SAMPLER"))
+check("the benchmark cell sits after step 3 and before the GRPO run", idx["# STEP 3 OF THE PLAN"] < bench_i < idx["# THE RUN."], (idx, bench_i))
+check("the settings cell turns the benchmark on only for the real mode in the commits 13 and 14", 'RUN_BENCH = MODE == "real" and COMMIT in (13, 14)' in settings_text)
+check("bench_speed.py is one of the files written by the modules cell", "bench_speed.py" in written and written["bench_speed.py"] == (ROOT / "bench_speed.py").read_text(encoding="utf-8"))
+check("RUN_BENCH = False skips the cell and defines nothing", (lambda g2: (exec(compile(src(bench_i), "skipped", "exec"), g2), set(g2) - {"__builtins__", "RUN_BENCH"} == set())[1])({"RUN_BENCH": False}))
+
+
+def _run_bench_cell(fake_script_text, extra=None):
+    """Runs the benchmark cell with its paths in a temp folder and bench_speed.py replaced by a fake script. Returns (raised, printed text, run folder)."""
+    import contextlib
+    import io
+    B = Path(tempfile.mkdtemp(prefix="bench_cell_test_"))
+    (B / "grpo").mkdir()
+    (B / "grpo" / "bench_speed.py").write_text(fake_script_text, encoding="utf-8")
+    shutil.copy(ROOT / "cell_progress.py", B / "grpo" / "cell_progress.py")
+    text = src(bench_i).replace("/kaggle/working/grpo", str(B / "grpo").replace("\\", "/")).replace("/kaggle/working", str(B).replace("\\", "/"))
+    run_dir = B / "run"
+    run_dir.mkdir()
+    g2 = {"RUN_BENCH": True, "RUN_NAME": "fast_test", "RUN_DIR": str(run_dir), "MODEL_DIR": "model_dir"}
+    g2.update(extra or {})
+    buf = io.StringIO()
+    raised = None
+    with contextlib.redirect_stdout(buf):
+        try:
+            exec(compile(text, "bench_cell", "exec"), g2)
+        except BaseException as e:
+            raised = repr(e)
+    return raised, buf.getvalue(), run_dir
+
+
+FAKE_OK = """import sys, os
+out = sys.argv[sys.argv.index("--out") + 1]
+print("[00:00:01] 5 repeats | 3/6 runs, about 0.1 min left", flush=True)
+for n in ("bench_speed.csv", "bench_speed.json", "bench_speed.md", "bench_speed_log.txt"):
+    open(os.path.join(out, n), "w").write("x " + n)
+print("done")
+"""
+raised, out, rd = _run_bench_cell(FAKE_OK)
+check("a working benchmark copies its four files into the run folder", raised is None and all((rd / n).exists() for n in ("bench_speed.csv", "bench_speed.json", "bench_speed.md", "bench_speed_log.txt")), (raised, out[-300:]))
+raised, out, rd = _run_bench_cell("import sys\nprint('boom')\nsys.exit(3)\n")
+check("a failing benchmark prints the failure and does NOT raise, so the GRPO run goes on", raised is None and "THE SPEED BENCHMARK FAILED" in out and not (rd / "bench_speed.csv").exists(), (raised, out[-300:]))
+raised, out, rd = _run_bench_cell("raise SystemExit('no gpu')\n")
+check("a benchmark that dies at once does not raise either", raised is None and "THE SPEED BENCHMARK FAILED" in out, (raised, out[-300:]))
+
+raised, out, rd = _run_bench_cell(FAKE_OK, {"VPY": "no_such_python_for_the_test"})
+check("the benchmark cell starts the python of the run (VPY), a missing VPY python is a printed failure and not a raise", raised is None and "THE SPEED BENCHMARK FAILED" in out and not (rd / "bench_speed.csv").exists(), (raised, out[-300:]))
+raised, out, rd = _run_bench_cell(FAKE_OK, {"VPY": sys.executable})
+check("with VPY set to a working python the benchmark files are copied", raised is None and (rd / "bench_speed.json").exists(), (raised, out[-300:]))
 print()
 print("ALL PASSED" if not FAILED else f"{len(FAILED)} FAILED: {FAILED}")
 sys.exit(1 if FAILED else 0)

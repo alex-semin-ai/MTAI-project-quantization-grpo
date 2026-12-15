@@ -35,7 +35,7 @@ CLASSIC = HERE.parent / "grpo" / "kaggle_grpo_verl_agent.ipynb"
 OUT = HERE / "kaggle_grpo_fast_quant.ipynb"
 OUT_CHECK = HERE / "kaggle_seed_check.ipynb"
 
-MODULES = ["qsampler_hook.py", "quant_sampler.py", "archive_io.py", "ptq_lib.py", "patch_verl_agent_fast.py", "measure_noise.py", "baseline_report.py", "cell_progress.py", "run_list.py", "lib_backends.py"]
+MODULES = ["qsampler_hook.py", "quant_sampler.py", "archive_io.py", "ptq_lib.py", "patch_verl_agent_fast.py", "measure_noise.py", "baseline_report.py", "cell_progress.py", "run_list.py", "lib_backends.py", "bench_speed.py"]
 PILOT = ["pilot/5m_sensitivity_W4.csv", "pilot/5m_sensitivity_W8A8.csv", "pilot/5m_mixed.csv", "pilot/5m_hparam.csv", "pilot/5m_baseline.csv"]
 
 
@@ -163,7 +163,7 @@ EXPORT_EXTRA = '''# The fast runner writes three files that the classic export d
 import zipfile as _zf
 _added = []
 with _zf.ZipFile(report["zip"], "a", _zf.ZIP_DEFLATED) as _z:
-    for _n in ("games.csv", "explore_games.csv", "qsampler.jsonl", "logrho_hist.jsonl"):
+    for _n in ("games.csv", "explore_games.csv", "qsampler.jsonl", "logrho_hist.jsonl", "bench_speed.csv", "bench_speed.json", "bench_speed.md", "bench_speed_log.txt"):
         _p = f"{RUN_DIR}/{_n}"
         if os.path.exists(_p):
             _z.write(_p, arcname=f"{RUN_NAME}/{_n}")
@@ -304,6 +304,7 @@ if RUNS:
 if "_NEXT_RUN" in globals():              # set by run_list.drive() for the runs 2 and later of the list
     QMODE, SEED = _NEXT_RUN
     RUN_STEP1 = RUN_STEP3 = False
+RUN_BENCH = MODE == "real" and COMMIT in (13, 14) and "_NEXT_RUN" not in globals()      # the speed and memory benchmark cell (bench_speed.py), commits 13 and 14 only, a few minutes before the first run of the commit
 '''
     c6 = sub(c6, "KL_COEF = 0.01\n", "KL_COEF = 0.01\n" + experiment.replace("@@PLAN2@@", repr({int(k): [tuple(x) for x in v] for k, v in LIB_STUDY["plan2"].items()})), what="cell 6")
     c6 = sub_line(c6, "TOTAL_UPDATES = ", 'TOTAL_UPDATES = 2 if MODE in ("smoke", "stress") else UPDATES     # the plan, 20 updates per run. The run goes on from its last checkpoint', "cell 6")
@@ -428,6 +429,8 @@ if MODE != "real":
 
     base_cell = switched((HERE / "cells" / "baseline_cell_fast.py").read_text(encoding="utf-8"), "RUN_STEP1", "step 1 skipped (RUN_STEP1 is False)")
     noise_cell = switched((HERE / "cells" / "noise_cell.py").read_text(encoding="utf-8"), "RUN_STEP3", "step 3 skipped (RUN_STEP3 is False)")
+    bench_cell = switched((HERE / "cells" / "bench_cell.py").read_text(encoding="utf-8"), "RUN_BENCH", "speed benchmark skipped (RUN_BENCH is False, it runs in the commits 13 and 14)")
+    ast.parse(bench_cell)
     final_cell = switched(guarded_first_run((HERE / "cells" / "final_validation_cell.py").read_text(encoding="utf-8")), "RUN_FINAL", "final validation skipped (RUN_FINAL is False)")
 
     new_cells = [md(INTRO)] + cells[1:8]
@@ -436,6 +439,8 @@ if MODE != "real":
                   code(base_cell),
                   md("## Step 3. The noise of the quantized sampler without training\nReads the archive of step 1. Four configs, two controls each, on every answer token."),
                   code(noise_cell),
+                  md("## Speed and memory of the noisy sampler (commits 13 and 14)\nTimes the clean model and the cases of the study, 10 repeats, mean and standard deviation. Skipped in the other commits. It can not stop the commit, a failure is printed and the run goes on."),
+                  code(bench_cell),
                   md("## Step 4 and 5. The GRPO run\nThe sampler noise is applied when the weights are copied into vLLM (step 4, the patch), the run is the plan of the 5 modes and 2 seeds."),
                   code(run)]
     new_cells += cells[9:]

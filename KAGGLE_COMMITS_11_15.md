@@ -102,3 +102,15 @@ Nothing in the training changes. All of it only reads the batch and the games. T
 - TRAJECTORY DIVERSITY. The manager writes the team action sequence of every game (`joint_seq`, one crc32 code per step). `explore_metrics.py` computes for the games of one map `distinct_traj_share` and the mean normalized edit distance `traj_edit_distance`, and `group_cells`, `group_cell_entropy` (the cells covered by all games of the map together).
 - FIRST TIME EVENTS. `first_step_stage1..9` (already before), `n_item_types` and `first_items` (the game step of the first wood, stone, coal, iron, diamond, pickaxe levels 1 to 3 and sword), per game. `explore_metrics.py` gives `first_item_X` and `reach_item_X`.
 - Not tested on the real game engine. The tests use a script in place of the engine, so check the first rollout of commit 13 for filled state columns (n_cells > 0). The position is read as the cell number of the prompt (pos=(r,c)), assumed to be the absolute map cell.
+
+## SPEED AND MEMORY BENCHMARK added 2026-12-11 (commits 13 and 14)
+
+A new cell sits after step 3 and before the GRPO run. It runs `bench_speed.py` only when `COMMIT` is 13 or 14 in the real mode (`RUN_BENCH` in the settings cell), on the notebook GPU (a Kaggle T4) while the GPU is free.
+
+- Cases: the clean model, ao_int3_pc_emb, ao_int2_g32_attn, ao_int2_g32_mlp and the gauss_ control of each. Batch 240, prompts of 300 tokens, 32 new tokens, fp16, 3 warm-up runs and 10 repeats.
+- Measured per case, as mean and standard deviation: generation speed (tokens per second), the cost of one weight sync (quantization and load, milliseconds), and the peak GPU memory of the generation.
+- It takes a few minutes. It can never stop the commit. If it fails, the cell prints `THE SPEED BENCHMARK FAILED, THE GRPO RUN GOES ON WITHOUT IT` and the training starts as usual (tested).
+- The files bench_speed.csv, bench_speed.json, bench_speed.md and bench_speed_log.txt go into the run folder and into the zip of the run (the export cell lists them).
+- Using the numbers: unpack the zip, copy bench_speed.json of the commit into `grpo_fast/bench_out/`, and rebuild the deck. Slide 13 reads that file and fills the speed and weight-sync cells. The deck must say these are T4 numbers. The same script runs on a server, see the head of `bench_speed.py`.
+- Peak GPU memory of the INT2 on MLP training run comes from `resources.csv` of commit 13, as for every other run.
+- Not yet run on Kaggle. The tests (`tests/test_bench_speed.py` and the cell tests in `tests/test_notebook_fast.py`) use a fake script for the cell and a CPU state dict for the helpers.
