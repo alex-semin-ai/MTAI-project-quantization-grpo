@@ -310,6 +310,11 @@ if "_NEXT_RUN" in globals():              # set by run_list.drive() for the runs
     c6 = sub_line(c6, "RUN_NAME = ", 'RUN_NAME = f"{MODE}_{QMODE}_{MODEL_KEY}" if MODE != "real" else f"fast_{QMODE}_s{SEED}_{MODEL_KEY}_g{GROUP}_lr{LR:.0e}"      # the learning rate, the mode and the seed are in the name: a checkpoint keeps the learning rate of its optimizer, so a run with other settings must not resume it', "cell 6")
     c6 = sub_line(c6, "MICRO_BATCH = 16", "MICRO_BATCH = 64               # rows per forward and backward pass on one GPU of the learning step. The output head works on the answer positions only now, so the logits are small and 64 should fit (the classic runner needed 16, 6.9 GB). The stress run prints the memory, lower it if it does not fit", "cell 6")
     c6 = sub_line(c6, "LOGPROB_MICRO_BATCH = 32", "LOGPROB_MICRO_BATCH = 64       # rows per pass of the two passes without gradient (old and reference log-probabilities)", "cell 6")
+    # number of GPUs and the vLLM share, for a server. The defaults are the Kaggle values (2 T4 and 0.4), so a Kaggle run does not change. On a server set the environment variables N_GPUS and GPU_MEM_UTIL before the notebook starts
+    # (for one V100 of 32 GB: N_GPUS=1, GPU_MEM_UTIL=0.2, and CUDA_VISIBLE_DEVICES=<the free card>). MINI_BATCH is a count over all GPUs, so the number of optimizer steps per update stays the same.
+    c6 = sub_line(c6, "GPU_MEM_UTIL = 0.4", 'N_GPUS = int(__import__("os").environ.get("N_GPUS", "2"))                      # GPUs of the machine that the run uses, 2 on Kaggle. Set the environment variable N_GPUS for a server (1 for one card)\n'
+                  'GPU_MEM_UTIL = float(__import__("os").environ.get("GPU_MEM_UTIL", "0.4"))   # share of the TOTAL memory of a GPU that vLLM keeps (weights and cache). 0.4 of a 15 GB T4 is 6 GB, the same 6 GB on a 32 GB V100 is about 0.2. The stress run prints the memory, check it there\n'
+                  'assert N_GPUS >= 1 and 0.05 <= GPU_MEM_UTIL <= 0.9, f"FAILED N_GPUS {N_GPUS} or GPU_MEM_UTIL {GPU_MEM_UTIL} is out of range"', "cell 6")
     derived = '''
 # ---------------------------------------------------------------------------------------------------------------------------------------------------- derived settings of the experiment
 QMAP = {"control": "off", "q8": "int8", "q4": "int4g64", "q8e": "int8e", "q4e": "int4g64e", "q4m": "int4g64m", "gauss": "gauss_int4g64", "temp": "temp"}
@@ -390,6 +395,12 @@ print(f"micro batches {MICRO_BATCH} and {LOGPROB_MICRO_BATCH} | files of the run
     prep = sub(prep, 'JAX_PLATFORMS="cpu")\nargs = [', 'JAX_PLATFORMS="cpu")\nenv.update(FAST_ENV)           # fast path and sampler noise, see the settings cell\nargs = [', what="env")
     assert prep.count('"env.seed=0"') == 1, "FAILED env.seed=0 must be in the command of the classic cell"
     prep = sub(prep, '"env.seed=0"', 'f"env.seed={ENV_SEED}"', what="env seed")      # 0 for SEED 0 (the original run), SEED for SEED_KIND order
+    prep = sub(prep, '"trainer.n_gpus_per_node=2"', 'f"trainer.n_gpus_per_node={N_GPUS}"', what="number of GPUs")
+    prep = sub(prep, "# before the run starts every override is compared with the config file",
+               'print(f"GPUs {N_GPUS} (CUDA_VISIBLE_DEVICES={os.environ.get(\'CUDA_VISIBLE_DEVICES\', \'not set\')}) | vLLM share {GPU_MEM_UTIL} | elements per step {MAPS * N}, per GPU {MAPS * N / N_GPUS:g} | mini batch {MINI_BATCH}, per GPU {MINI_BATCH / N_GPUS:g}, micro batch {MICRO_BATCH}")\n'
+               'assert (MAPS * N) % N_GPUS == 0, f"FAILED {MAPS * N} elements per step do not divide by {N_GPUS} GPUs, verl-agent would stop"\n'
+               'assert MINI_BATCH % N_GPUS == 0 and (MINI_BATCH // N_GPUS) % MICRO_BATCH == 0, f"FAILED the mini batch {MINI_BATCH} per GPU must divide by the micro batch {MICRO_BATCH}, verl-agent would stop"\n'
+               "# before the run starts every override is compared with the config file", what="gpu checks")
     prep = sub(prep, '"actor_rollout_ref.rollout.enforce_eager=True"', 'f"actor_rollout_ref.rollout.enforce_eager={ENFORCE_EAGER}"', what="eager")
     prep = sub(prep, '"actor_rollout_ref.rollout.temperature=1.0"', 'f"actor_rollout_ref.rollout.temperature={SAMPLER_TEMPERATURE}"', what="temperature")
     prep = sub(prep, "# before the run starts every override is compared with the config file", "args += EXTRA_ARGS\n# before the run starts every override is compared with the config file", what="extra args")
