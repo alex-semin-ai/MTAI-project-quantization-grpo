@@ -1,0 +1,4 @@
+04:04:19 pid 37885 train manager created, 80 games, 240 players
+04:04:19 pid 37885 val manager created, 135 games, 405 players
+04:05:12 pid 37885 val rollout 1 starts (training rollouts finished so far 0, validation rollouts 0)
+04:14:18 pid 37885 val rollout 1 ends after 150 game steps and 546 s, mean stages 3.13, mean team return 6.08, the games 368 s, everything else 178 s

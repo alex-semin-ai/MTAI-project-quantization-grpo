@@ -1,0 +1,52 @@
+12:27:31 pid 976 train manager created, 80 games, 240 players
+12:27:31 pid 976 val manager created, 45 games, 135 players
+12:28:52 pid 976 val rollout 1 starts (training rollouts finished so far 0, validation rollouts 0)
+12:32:00 pid 976 val rollout 1 ends after 150 game steps and 188 s, mean stages 2.87, mean team return 5.36, the games 118 s, everything else 70 s
+12:32:35 pid 976 train rollout 1 starts (training rollouts finished so far 0, validation rollouts 1)
+12:36:15 pid 976 train rollout 1 ends after 150 game steps and 220 s, mean stages 2.61, mean team return 4.86, the games 123 s, everything else 97 s
+12:39:41 pid 976 train rollout 2 starts (training rollouts finished so far 1, validation rollouts 1)
+12:42:50 pid 976 train rollout 2 ends after 150 game steps and 190 s, mean stages 2.40, mean team return 4.56, the games 89 s, everything else 101 s
+12:46:13 pid 976 train rollout 3 starts (training rollouts finished so far 2, validation rollouts 1)
+12:49:28 pid 976 train rollout 3 ends after 150 game steps and 195 s, mean stages 3.09, mean team return 5.50, the games 90 s, everything else 106 s
+12:52:55 pid 976 train rollout 4 starts (training rollouts finished so far 3, validation rollouts 1)
+12:56:10 pid 976 train rollout 4 ends after 150 game steps and 195 s, mean stages 2.61, mean team return 4.59, the games 89 s, everything else 106 s
+12:59:37 pid 976 train rollout 5 starts (training rollouts finished so far 4, validation rollouts 1)
+13:02:44 pid 976 train rollout 5 ends after 150 game steps and 187 s, mean stages 2.77, mean team return 5.15, the games 88 s, everything else 100 s
+13:06:09 pid 976 val rollout 2 starts (training rollouts finished so far 5, validation rollouts 1)
+13:09:05 pid 976 val rollout 2 ends after 150 game steps and 176 s, mean stages 3.13, mean team return 5.66, the games 103 s, everything else 73 s
+13:09:16 pid 976 train rollout 6 starts (training rollouts finished so far 5, validation rollouts 2)
+13:12:27 pid 976 train rollout 6 ends after 150 game steps and 191 s, mean stages 2.64, mean team return 5.07, the games 90 s, everything else 101 s
+13:15:50 pid 976 train rollout 7 starts (training rollouts finished so far 6, validation rollouts 2)
+13:18:57 pid 976 train rollout 7 ends after 150 game steps and 187 s, mean stages 2.95, mean team return 5.57, the games 86 s, everything else 101 s
+13:22:21 pid 976 train rollout 8 starts (training rollouts finished so far 7, validation rollouts 2)
+13:25:41 pid 976 train rollout 8 ends after 150 game steps and 201 s, mean stages 2.75, mean team return 5.09, the games 92 s, everything else 109 s
+13:29:10 pid 976 train rollout 9 starts (training rollouts finished so far 8, validation rollouts 2)
+13:32:23 pid 976 train rollout 9 ends after 150 game steps and 193 s, mean stages 2.85, mean team return 5.17, the games 90 s, everything else 104 s
+13:35:49 pid 976 train rollout 10 starts (training rollouts finished so far 9, validation rollouts 2)
+13:39:09 pid 976 train rollout 10 ends after 150 game steps and 200 s, mean stages 2.88, mean team return 5.25, the games 93 s, everything else 107 s
+13:42:35 pid 976 val rollout 3 starts (training rollouts finished so far 10, validation rollouts 2)
+13:45:33 pid 976 val rollout 3 ends after 150 game steps and 178 s, mean stages 3.13, mean team return 5.80, the games 104 s, everything else 74 s
+13:45:44 pid 976 train rollout 11 starts (training rollouts finished so far 10, validation rollouts 3)
+13:48:55 pid 976 train rollout 11 ends after 150 game steps and 191 s, mean stages 2.71, mean team return 4.75, the games 89 s, everything else 102 s
+13:52:19 pid 976 train rollout 12 starts (training rollouts finished so far 11, validation rollouts 3)
+13:55:34 pid 976 train rollout 12 ends after 150 game steps and 195 s, mean stages 2.73, mean team return 4.90, the games 90 s, everything else 105 s
+13:59:02 pid 976 train rollout 13 starts (training rollouts finished so far 12, validation rollouts 3)
+14:02:08 pid 976 train rollout 13 ends after 150 game steps and 187 s, mean stages 2.31, mean team return 4.13, the games 86 s, everything else 100 s
+14:05:29 pid 976 train rollout 14 starts (training rollouts finished so far 13, validation rollouts 3)
+14:08:43 pid 976 train rollout 14 ends after 150 game steps and 194 s, mean stages 3.05, mean team return 5.19, the games 89 s, everything else 104 s
+14:12:07 pid 976 train rollout 15 starts (training rollouts finished so far 14, validation rollouts 3)
+14:15:15 pid 976 train rollout 15 ends after 150 game steps and 188 s, mean stages 2.79, mean team return 4.62, the games 88 s, everything else 100 s
+14:18:36 pid 976 val rollout 4 starts (training rollouts finished so far 15, validation rollouts 3)
+14:21:37 pid 976 val rollout 4 ends after 150 game steps and 181 s, mean stages 3.33, mean team return 6.30, the games 105 s, everything else 76 s
+14:21:48 pid 976 train rollout 16 starts (training rollouts finished so far 15, validation rollouts 4)
+14:25:01 pid 976 train rollout 16 ends after 150 game steps and 194 s, mean stages 2.62, mean team return 4.73, the games 90 s, everything else 104 s
+14:28:26 pid 976 train rollout 17 starts (training rollouts finished so far 16, validation rollouts 4)
+14:31:50 pid 976 train rollout 17 ends after 150 game steps and 204 s, mean stages 3.48, mean team return 6.29, the games 91 s, everything else 113 s
+14:35:19 pid 976 train rollout 18 starts (training rollouts finished so far 17, validation rollouts 4)
+14:38:36 pid 976 train rollout 18 ends after 150 game steps and 196 s, mean stages 2.65, mean team return 4.61, the games 89 s, everything else 107 s
+14:42:02 pid 976 train rollout 19 starts (training rollouts finished so far 18, validation rollouts 4)
+14:45:17 pid 976 train rollout 19 ends after 150 game steps and 195 s, mean stages 2.77, mean team return 4.80, the games 90 s, everything else 105 s
+14:48:44 pid 976 train rollout 20 starts (training rollouts finished so far 19, validation rollouts 4)
+14:52:01 pid 976 train rollout 20 ends after 150 game steps and 197 s, mean stages 2.74, mean team return 5.23, the games 90 s, everything else 106 s
+14:55:29 pid 976 val rollout 5 starts (training rollouts finished so far 20, validation rollouts 4)
+14:58:23 pid 976 val rollout 5 ends after 150 game steps and 174 s, mean stages 3.24, mean team return 5.90, the games 101 s, everything else 73 s

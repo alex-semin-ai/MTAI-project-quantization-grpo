@@ -1,0 +1,66 @@
+{
+ "COMMIT": 14,
+ "RUNS": [
+  [
+   "ao_int3_pc_emb",
+   1
+  ],
+  [
+   "gauss_ao_int3_pc_emb",
+   1
+  ],
+  [
+   "ao_int3_g32",
+   1
+  ]
+ ],
+ "MODE": "real",
+ "QMODE_of_the_last_run": "ao_int3_g32",
+ "SEED_of_the_last_run": 1,
+ "SEED_KIND": "order",
+ "TIS": true,
+ "MATCHED_T": {
+  "ao_int2_g128": 1.06839,
+  "ao_int2_g32": 1.10579,
+  "ao_int3_g128": 1.00982,
+  "ao_int3_g32": 1.0087,
+  "ao_int3_g64": 1.01201,
+  "ao_int3_g64e": 1.05372,
+  "ao_int4_g128": 1.00285,
+  "ao_int4_g32": 1.00416,
+  "ao_int4_g64": 1.00097,
+  "ao_int4_g64e": 1.0043,
+  "ao_int4_pc": 1.00612,
+  "ao_int5_pc": 1.00056,
+  "ao_int6_pc": 1.00029,
+  "ao_int6_pce": 0.99985,
+  "ao_int8_pc": 1.0002,
+  "ao_int8_pce": 1.00018,
+  "mo_fp8_2d": 0.9996,
+  "mo_int4_b32": 1.0049,
+  "mo_int4_b64": 1.0044,
+  "mo_int8_pc": 1.00022,
+  "tn_fp8_e4m3_pc": 0.99965,
+  "tn_fp8_e5m2_pc": 1.00008,
+  "tn_int8_pc": 1.00022,
+  "ao_int4_g32_emb": 1.00875,
+  "ao_int4_pc_emb": 1.00199,
+  "ao_int3_g32_emb": 1.024,
+  "ao_int3_pc_emb": 1.05864,
+  "ao_int2_g32_emb": 1.1973,
+  "ao_int2_pc_emb": 1.12913,
+  "ao_int3_g32_mlp": 1.00524,
+  "ao_int2_g32_mlp": 1.0684,
+  "ao_int3_g32_attn": 1.00143,
+  "ao_int2_g32_attn": 1.04687
+ },
+ "SCHEDULES": {
+  "sched_a": "sched:ao_int3_pc_emb@0,ao_int3_g32@8,off@15",
+  "sched_b": "sched:ao_int3_g32@0,off@8"
+ },
+ "UPDATES": 20,
+ "RUN_NAME_of_the_last_run": "fast_ao_int3_g32_s1_hs32_g10_lr1e-05",
+ "packed_at": "2026-12-15 20:31:34",
+ "torch": "2.11.0+cu130",
+ "torchao": "0.10.0"
+}

@@ -1,0 +1,1 @@
+{"LR": 1e-05, "KL_COEF": 0.01, "MODEL_KEY": "hs32", "GROUP": 10, "MAPS": 8, "MAX_STEPS": 150, "MINI_BATCH": 512, "QMODE": "ao_int3_g32", "SEED": 1, "TIS": true, "TIS_C": 2.0, "CUDA_GRAPHS": true, "SAMPLER_TEMPERATURE": 1.0, "TEMP_T": null, "VALIDATE_CLEAN": true, "LEARNER_T": "exact"}

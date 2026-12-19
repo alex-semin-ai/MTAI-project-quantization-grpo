@@ -1,0 +1,52 @@
+02:54:01 pid 14968 train manager created, 80 games, 240 players
+02:54:01 pid 14968 val manager created, 45 games, 135 players
+02:54:49 pid 14968 val rollout 1 starts (training rollouts finished so far 0, validation rollouts 0)
+02:57:47 pid 14968 val rollout 1 ends after 150 game steps and 178 s, mean stages 2.60, mean team return 4.97, the games 113 s, everything else 65 s
+02:58:21 pid 14968 train rollout 1 starts (training rollouts finished so far 0, validation rollouts 1)
+03:02:33 pid 14968 train rollout 1 ends after 150 game steps and 251 s, mean stages 1.91, mean team return 3.11, the games 127 s, everything else 124 s
+03:06:15 pid 14968 train rollout 2 starts (training rollouts finished so far 1, validation rollouts 1)
+03:09:24 pid 14968 train rollout 2 ends after 150 game steps and 189 s, mean stages 2.31, mean team return 4.37, the games 87 s, everything else 102 s
+03:12:51 pid 14968 train rollout 3 starts (training rollouts finished so far 2, validation rollouts 1)
+03:16:14 pid 14968 train rollout 3 ends after 150 game steps and 204 s, mean stages 2.56, mean team return 4.54, the games 89 s, everything else 114 s
+03:19:50 pid 14968 train rollout 4 starts (training rollouts finished so far 3, validation rollouts 1)
+03:23:28 pid 14968 train rollout 4 ends after 150 game steps and 218 s, mean stages 1.24, mean team return 2.20, the games 97 s, everything else 121 s
+03:27:02 pid 14968 train rollout 5 starts (training rollouts finished so far 4, validation rollouts 1)
+03:30:42 pid 14968 train rollout 5 ends after 150 game steps and 220 s, mean stages 1.74, mean team return 3.13, the games 99 s, everything else 121 s
+03:34:15 pid 14968 val rollout 2 starts (training rollouts finished so far 5, validation rollouts 1)
+03:37:22 pid 14968 val rollout 2 ends after 150 game steps and 186 s, mean stages 3.07, mean team return 5.61, the games 111 s, everything else 75 s
+03:37:33 pid 14968 train rollout 6 starts (training rollouts finished so far 5, validation rollouts 2)
+03:40:47 pid 14968 train rollout 6 ends after 150 game steps and 194 s, mean stages 1.88, mean team return 3.74, the games 93 s, everything else 101 s
+03:44:11 pid 14968 train rollout 7 starts (training rollouts finished so far 6, validation rollouts 2)
+03:47:42 pid 14968 train rollout 7 ends after 150 game steps and 211 s, mean stages 2.49, mean team return 4.80, the games 100 s, everything else 111 s
+03:51:15 pid 14968 train rollout 8 starts (training rollouts finished so far 7, validation rollouts 2)
+03:54:46 pid 14968 train rollout 8 ends after 150 game steps and 211 s, mean stages 2.54, mean team return 4.61, the games 98 s, everything else 113 s
+03:58:18 pid 14968 train rollout 9 starts (training rollouts finished so far 8, validation rollouts 2)
+04:01:56 pid 14968 train rollout 9 ends after 150 game steps and 217 s, mean stages 2.16, mean team return 3.93, the games 98 s, everything else 119 s
+04:05:27 pid 14968 train rollout 10 starts (training rollouts finished so far 9, validation rollouts 2)
+04:08:44 pid 14968 train rollout 10 ends after 150 game steps and 197 s, mean stages 1.60, mean team return 3.06, the games 92 s, everything else 105 s
+04:12:05 pid 14968 val rollout 3 starts (training rollouts finished so far 10, validation rollouts 2)
+04:15:08 pid 14968 val rollout 3 ends after 150 game steps and 183 s, mean stages 2.96, mean team return 5.39, the games 109 s, everything else 74 s
+04:15:19 pid 14968 train rollout 11 starts (training rollouts finished so far 10, validation rollouts 3)
+04:18:59 pid 14968 train rollout 11 ends after 150 game steps and 220 s, mean stages 2.34, mean team return 4.51, the games 99 s, everything else 120 s
+04:22:36 pid 14968 train rollout 12 starts (training rollouts finished so far 11, validation rollouts 3)
+04:26:09 pid 14968 train rollout 12 ends after 150 game steps and 213 s, mean stages 2.34, mean team return 3.86, the games 96 s, everything else 117 s
+04:29:44 pid 14968 train rollout 13 starts (training rollouts finished so far 12, validation rollouts 3)
+04:33:08 pid 14968 train rollout 13 ends after 150 game steps and 204 s, mean stages 2.26, mean team return 4.23, the games 96 s, everything else 108 s
+04:36:38 pid 14968 train rollout 14 starts (training rollouts finished so far 13, validation rollouts 3)
+04:40:09 pid 14968 train rollout 14 ends after 150 game steps and 211 s, mean stages 3.14, mean team return 5.96, the games 98 s, everything else 113 s
+04:43:43 pid 14968 train rollout 15 starts (training rollouts finished so far 14, validation rollouts 3)
+04:47:13 pid 14968 train rollout 15 ends after 150 game steps and 211 s, mean stages 3.12, mean team return 5.67, the games 96 s, everything else 114 s
+04:50:48 pid 14968 val rollout 4 starts (training rollouts finished so far 15, validation rollouts 3)
+04:53:57 pid 14968 val rollout 4 ends after 150 game steps and 189 s, mean stages 2.96, mean team return 6.12, the games 111 s, everything else 77 s
+04:54:08 pid 14968 train rollout 16 starts (training rollouts finished so far 15, validation rollouts 4)
+04:57:59 pid 14968 train rollout 16 ends after 150 game steps and 231 s, mean stages 2.01, mean team return 3.36, the games 99 s, everything else 132 s
+05:01:36 pid 14968 train rollout 17 starts (training rollouts finished so far 16, validation rollouts 4)
+05:05:03 pid 14968 train rollout 17 ends after 150 game steps and 207 s, mean stages 1.89, mean team return 3.55, the games 94 s, everything else 112 s
+05:08:32 pid 14968 train rollout 18 starts (training rollouts finished so far 17, validation rollouts 4)
+05:12:10 pid 14968 train rollout 18 ends after 150 game steps and 218 s, mean stages 2.59, mean team return 5.15, the games 101 s, everything else 117 s
+05:15:45 pid 14968 train rollout 19 starts (training rollouts finished so far 18, validation rollouts 4)
+05:19:20 pid 14968 train rollout 19 ends after 150 game steps and 215 s, mean stages 3.40, mean team return 6.36, the games 99 s, everything else 115 s
+05:22:55 pid 14968 train rollout 20 starts (training rollouts finished so far 19, validation rollouts 4)
+05:26:42 pid 14968 train rollout 20 ends after 150 game steps and 227 s, mean stages 2.98, mean team return 5.41, the games 102 s, everything else 125 s
+05:30:19 pid 14968 val rollout 5 starts (training rollouts finished so far 20, validation rollouts 4)
+05:33:32 pid 14968 val rollout 5 ends after 150 game steps and 193 s, mean stages 2.96, mean team return 5.61, the games 115 s, everything else 77 s

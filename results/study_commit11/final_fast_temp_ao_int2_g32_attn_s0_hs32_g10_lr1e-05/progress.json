@@ -1,0 +1,1 @@
+{"tag": "val", "time": 1796546190.0568056, "train_rollouts": 0, "val_rollouts": 1, "phase": "rollout_done", "step": 150, "max_steps": 150, "games": 135, "alive": 0, "mean_stages": 2.9407407407407407, "mean_team_return": 5.375555547519967, "rollout_started": 1796545701.6288617, "inside_s": 316.42967319488525, "outside_s": 171.92221450805664}

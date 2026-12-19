@@ -1,0 +1,134 @@
+[12:24:22] device cuda (Tesla T4) | torch 2.8.0+cu128 | cases ['clean', 'ao_int3_g32', 'ao_int3_pc_emb', 'ao_int2_g32_attn', 'ao_int2_g32_mlp', 'gauss_ao_int3_g32', 'gauss_ao_int3_pc_emb', 'gauss_ao_int2_g32_attn', 'gauss_ao_int2_g32_mlp'] | 10 repeats, 3 warm-up | batch 240, prompt 300, new tokens 32
+[12:24:22] model /kaggle/working/model_run, 5,594,208 parameters, vocab 50257
+[12:24:23] clean                        warm-up         8533 tok/s  quantize      0.0 ms  load    2.2 ms  peak 0.60 GB | 1/117 runs, about 2.1 min left
+[12:24:24] clean                        warm-up        21788 tok/s  quantize      0.0 ms  load    2.1 ms  peak 0.60 GB | 2/117 runs, about 1.5 min left
+[12:24:25] clean                        warm-up        21917 tok/s  quantize      0.0 ms  load    2.2 ms  peak 0.60 GB | 3/117 runs, about 1.4 min left
+[12:24:25] clean                        repeat 1/10     21576 tok/s  quantize      0.0 ms  load    2.1 ms  peak 0.60 GB | 4/117 runs, about 1.2 min left
+[12:24:26] clean                        repeat 2/10     21650 tok/s  quantize      0.0 ms  load    2.3 ms  peak 0.60 GB | 5/117 runs, about 1.2 min left
+[12:24:26] clean                        repeat 3/10     21292 tok/s  quantize      0.0 ms  load    2.1 ms  peak 0.60 GB | 6/117 runs, about 1.1 min left
+[12:24:27] clean                        repeat 4/10     21854 tok/s  quantize      0.0 ms  load    2.1 ms  peak 0.60 GB | 7/117 runs, about 1.1 min left
+[12:24:27] clean                        repeat 5/10     21780 tok/s  quantize      0.0 ms  load    2.1 ms  peak 0.60 GB | 8/117 runs, about 1.1 min left
+[12:24:28] clean                        repeat 6/10     21819 tok/s  quantize      0.0 ms  load    2.1 ms  peak 0.60 GB | 9/117 runs, about 1.0 min left
+[12:24:28] clean                        repeat 7/10     20567 tok/s  quantize      0.0 ms  load    2.1 ms  peak 0.60 GB | 10/117 runs, about 1.0 min left
+[12:24:29] clean                        repeat 8/10     21643 tok/s  quantize      0.0 ms  load    2.1 ms  peak 0.60 GB | 11/117 runs, about 1.0 min left
+[12:24:29] clean                        repeat 9/10     21786 tok/s  quantize      0.0 ms  load    2.1 ms  peak 0.60 GB | 12/117 runs, about 1.0 min left
+[12:24:30] clean                        repeat 10/10     21812 tok/s  quantize      0.0 ms  load    2.1 ms  peak 0.60 GB | 13/117 runs, about 1.0 min left
+[12:24:30] ao_int3_g32                  warm-up        21758 tok/s  quantize     54.9 ms  load    2.2 ms  peak 0.60 GB | 14/117 runs, about 0.9 min left
+[12:24:31] ao_int3_g32                  warm-up        21803 tok/s  quantize     23.3 ms  load    2.1 ms  peak 0.60 GB | 15/117 runs, about 0.9 min left
+[12:24:31] ao_int3_g32                  warm-up        21722 tok/s  quantize     25.2 ms  load    2.2 ms  peak 0.60 GB | 16/117 runs, about 0.9 min left
+[12:24:32] ao_int3_g32                  repeat 1/10     21830 tok/s  quantize     23.6 ms  load    2.2 ms  peak 0.60 GB | 17/117 runs, about 0.9 min left
+[12:24:32] ao_int3_g32                  repeat 2/10     21719 tok/s  quantize     24.3 ms  load    2.2 ms  peak 0.60 GB | 18/117 runs, about 0.9 min left
+[12:24:33] ao_int3_g32                  repeat 3/10     21865 tok/s  quantize     23.3 ms  load    2.2 ms  peak 0.60 GB | 19/117 runs, about 0.9 min left
+[12:24:33] ao_int3_g32                  repeat 4/10     21853 tok/s  quantize     23.3 ms  load    2.3 ms  peak 0.60 GB | 20/117 runs, about 0.9 min left
+[12:24:34] ao_int3_g32                  repeat 5/10     21807 tok/s  quantize     23.6 ms  load    2.1 ms  peak 0.60 GB | 21/117 runs, about 0.9 min left
+[12:24:34] ao_int3_g32                  repeat 6/10     21798 tok/s  quantize     22.7 ms  load    2.2 ms  peak 0.60 GB | 22/117 runs, about 0.9 min left
+[12:24:35] ao_int3_g32                  repeat 7/10     21768 tok/s  quantize     24.3 ms  load    2.3 ms  peak 0.60 GB | 23/117 runs, about 0.9 min left
+[12:24:35] ao_int3_g32                  repeat 8/10     21718 tok/s  quantize     23.5 ms  load    2.1 ms  peak 0.60 GB | 24/117 runs, about 0.8 min left
+[12:24:36] ao_int3_g32                  repeat 9/10     21845 tok/s  quantize     23.5 ms  load    2.2 ms  peak 0.60 GB | 25/117 runs, about 0.8 min left
+[12:24:36] ao_int3_g32                  repeat 10/10     21841 tok/s  quantize     26.5 ms  load    2.2 ms  peak 0.60 GB | 26/117 runs, about 0.8 min left
+[12:24:37] ao_int3_pc_emb               warm-up        21765 tok/s  quantize      5.0 ms  load    2.3 ms  peak 0.60 GB | 27/117 runs, about 0.8 min left
+[12:24:38] ao_int3_pc_emb               warm-up        21699 tok/s  quantize      4.8 ms  load    2.1 ms  peak 0.60 GB | 28/117 runs, about 0.8 min left
+[12:24:38] ao_int3_pc_emb               warm-up        20050 tok/s  quantize      4.8 ms  load    2.1 ms  peak 0.60 GB | 29/117 runs, about 0.8 min left
+[12:24:39] ao_int3_pc_emb               repeat 1/10     21656 tok/s  quantize      4.9 ms  load    2.2 ms  peak 0.60 GB | 30/117 runs, about 0.8 min left
+[12:24:39] ao_int3_pc_emb               repeat 2/10     21498 tok/s  quantize      4.8 ms  load    2.1 ms  peak 0.60 GB | 31/117 runs, about 0.8 min left
+[12:24:40] ao_int3_pc_emb               repeat 3/10     21737 tok/s  quantize      4.8 ms  load    2.1 ms  peak 0.60 GB | 32/117 runs, about 0.8 min left
+[12:24:40] ao_int3_pc_emb               repeat 4/10     21678 tok/s  quantize      4.8 ms  load    2.1 ms  peak 0.60 GB | 33/117 runs, about 0.8 min left
+[12:24:41] ao_int3_pc_emb               repeat 5/10     21738 tok/s  quantize      4.8 ms  load    2.2 ms  peak 0.60 GB | 34/117 runs, about 0.7 min left
+[12:24:41] ao_int3_pc_emb               repeat 6/10     21649 tok/s  quantize      4.8 ms  load    2.2 ms  peak 0.60 GB | 35/117 runs, about 0.7 min left
+[12:24:42] ao_int3_pc_emb               repeat 7/10     21897 tok/s  quantize      4.8 ms  load    2.1 ms  peak 0.60 GB | 36/117 runs, about 0.7 min left
+[12:24:42] ao_int3_pc_emb               repeat 8/10     21704 tok/s  quantize      4.9 ms  load    2.4 ms  peak 0.60 GB | 37/117 runs, about 0.7 min left
+[12:24:43] ao_int3_pc_emb               repeat 9/10     21850 tok/s  quantize      4.8 ms  load    2.1 ms  peak 0.60 GB | 38/117 runs, about 0.7 min left
+[12:24:43] ao_int3_pc_emb               repeat 10/10     21719 tok/s  quantize      4.9 ms  load    2.1 ms  peak 0.60 GB | 39/117 runs, about 0.7 min left
+[12:24:44] ao_int2_g32_attn             warm-up        21713 tok/s  quantize     11.9 ms  load    2.1 ms  peak 0.60 GB | 40/117 runs, about 0.7 min left
+[12:24:44] ao_int2_g32_attn             warm-up        21757 tok/s  quantize     11.9 ms  load    2.1 ms  peak 0.60 GB | 41/117 runs, about 0.7 min left
+[12:24:45] ao_int2_g32_attn             warm-up        21762 tok/s  quantize     12.8 ms  load    2.3 ms  peak 0.60 GB | 42/117 runs, about 0.7 min left
+[12:24:45] ao_int2_g32_attn             repeat 1/10     21647 tok/s  quantize     11.8 ms  load    2.1 ms  peak 0.60 GB | 43/117 runs, about 0.7 min left
+[12:24:46] ao_int2_g32_attn             repeat 2/10     21609 tok/s  quantize     12.6 ms  load    2.3 ms  peak 0.60 GB | 44/117 runs, about 0.7 min left
+[12:24:47] ao_int2_g32_attn             repeat 3/10     21679 tok/s  quantize     11.7 ms  load    2.2 ms  peak 0.60 GB | 45/117 runs, about 0.6 min left
+[12:24:47] ao_int2_g32_attn             repeat 4/10     21633 tok/s  quantize     12.2 ms  load    2.1 ms  peak 0.60 GB | 46/117 runs, about 0.6 min left
+[12:24:48] ao_int2_g32_attn             repeat 5/10     21423 tok/s  quantize     12.6 ms  load    2.2 ms  peak 0.60 GB | 47/117 runs, about 0.6 min left
+[12:24:48] ao_int2_g32_attn             repeat 6/10     19936 tok/s  quantize     13.9 ms  load    2.4 ms  peak 0.60 GB | 48/117 runs, about 0.6 min left
+[12:24:49] ao_int2_g32_attn             repeat 7/10     21130 tok/s  quantize     12.3 ms  load    2.2 ms  peak 0.60 GB | 49/117 runs, about 0.6 min left
+[12:24:49] ao_int2_g32_attn             repeat 8/10     21787 tok/s  quantize     12.2 ms  load    2.2 ms  peak 0.60 GB | 50/117 runs, about 0.6 min left
+[12:24:50] ao_int2_g32_attn             repeat 9/10     21592 tok/s  quantize     12.0 ms  load    2.1 ms  peak 0.60 GB | 51/117 runs, about 0.6 min left
+[12:24:50] ao_int2_g32_attn             repeat 10/10     21674 tok/s  quantize     12.5 ms  load    2.1 ms  peak 0.60 GB | 52/117 runs, about 0.6 min left
+[12:24:51] ao_int2_g32_mlp              warm-up        21519 tok/s  quantize     12.1 ms  load    2.1 ms  peak 0.60 GB | 53/117 runs, about 0.6 min left
+[12:24:51] ao_int2_g32_mlp              warm-up        21713 tok/s  quantize     12.3 ms  load    2.3 ms  peak 0.60 GB | 54/117 runs, about 0.6 min left
+[12:24:52] ao_int2_g32_mlp              warm-up        21413 tok/s  quantize     13.0 ms  load    2.2 ms  peak 0.60 GB | 55/117 runs, about 0.6 min left
+[12:24:52] ao_int2_g32_mlp              repeat 1/10     21065 tok/s  quantize     12.4 ms  load    2.2 ms  peak 0.60 GB | 56/117 runs, about 0.5 min left
+[12:24:53] ao_int2_g32_mlp              repeat 2/10     21655 tok/s  quantize     12.2 ms  load    2.5 ms  peak 0.60 GB | 57/117 runs, about 0.5 min left
+[12:24:53] ao_int2_g32_mlp              repeat 3/10     21586 tok/s  quantize     12.3 ms  load    2.1 ms  peak 0.60 GB | 58/117 runs, about 0.5 min left
+[12:24:54] ao_int2_g32_mlp              repeat 4/10     21733 tok/s  quantize     12.3 ms  load    2.1 ms  peak 0.60 GB | 59/117 runs, about 0.5 min left
+[12:24:54] ao_int2_g32_mlp              repeat 5/10     21605 tok/s  quantize     12.1 ms  load    2.1 ms  peak 0.60 GB | 60/117 runs, about 0.5 min left
+[12:24:55] ao_int2_g32_mlp              repeat 6/10     21569 tok/s  quantize     12.2 ms  load    2.1 ms  peak 0.60 GB | 61/117 runs, about 0.5 min left
+[12:24:55] ao_int2_g32_mlp              repeat 7/10     21502 tok/s  quantize     12.1 ms  load    2.1 ms  peak 0.60 GB | 62/117 runs, about 0.5 min left
+[12:24:56] ao_int2_g32_mlp              repeat 8/10     21556 tok/s  quantize     12.2 ms  load    2.1 ms  peak 0.60 GB | 63/117 runs, about 0.5 min left
+[12:24:56] ao_int2_g32_mlp              repeat 9/10     21556 tok/s  quantize     12.5 ms  load    2.2 ms  peak 0.60 GB | 64/117 runs, about 0.5 min left
+[12:24:57] ao_int2_g32_mlp              repeat 10/10     21654 tok/s  quantize     12.6 ms  load    2.1 ms  peak 0.60 GB | 65/117 runs, about 0.5 min left
+[12:24:57] gauss_ao_int3_g32            warm-up        21490 tok/s  quantize     36.2 ms  load    2.3 ms  peak 0.60 GB | 66/117 runs, about 0.5 min left
+[12:24:58] gauss_ao_int3_g32            warm-up        20784 tok/s  quantize     38.0 ms  load    2.2 ms  peak 0.60 GB | 67/117 runs, about 0.4 min left
+[12:24:59] gauss_ao_int3_g32            warm-up        21462 tok/s  quantize     36.7 ms  load    2.9 ms  peak 0.60 GB | 68/117 runs, about 0.4 min left
+[12:24:59] gauss_ao_int3_g32            repeat 1/10     21514 tok/s  quantize     35.8 ms  load    2.3 ms  peak 0.60 GB | 69/117 runs, about 0.4 min left
+[12:25:00] gauss_ao_int3_g32            repeat 2/10     21648 tok/s  quantize     36.6 ms  load    2.2 ms  peak 0.60 GB | 70/117 runs, about 0.4 min left
+[12:25:00] gauss_ao_int3_g32            repeat 3/10     21552 tok/s  quantize     35.9 ms  load    2.2 ms  peak 0.60 GB | 71/117 runs, about 0.4 min left
+[12:25:01] gauss_ao_int3_g32            repeat 4/10     21621 tok/s  quantize     36.6 ms  load    2.3 ms  peak 0.60 GB | 72/117 runs, about 0.4 min left
+[12:25:01] gauss_ao_int3_g32            repeat 5/10     21397 tok/s  quantize     37.4 ms  load    2.3 ms  peak 0.60 GB | 73/117 runs, about 0.4 min left
+[12:25:02] gauss_ao_int3_g32            repeat 6/10     21595 tok/s  quantize     38.2 ms  load    2.2 ms  peak 0.60 GB | 74/117 runs, about 0.4 min left
+[12:25:02] gauss_ao_int3_g32            repeat 7/10     21520 tok/s  quantize     37.2 ms  load    3.2 ms  peak 0.60 GB | 75/117 runs, about 0.4 min left
+[12:25:03] gauss_ao_int3_g32            repeat 8/10     21609 tok/s  quantize     36.4 ms  load    2.2 ms  peak 0.60 GB | 76/117 runs, about 0.4 min left
+[12:25:03] gauss_ao_int3_g32            repeat 9/10     21556 tok/s  quantize     35.7 ms  load    3.0 ms  peak 0.60 GB | 77/117 runs, about 0.4 min left
+[12:25:04] gauss_ao_int3_g32            repeat 10/10     21747 tok/s  quantize     35.5 ms  load    2.3 ms  peak 0.60 GB | 78/117 runs, about 0.3 min left
+[12:25:05] gauss_ao_int3_pc_emb         warm-up        21522 tok/s  quantize     38.1 ms  load    2.2 ms  peak 0.60 GB | 79/117 runs, about 0.3 min left
+[12:25:05] gauss_ao_int3_pc_emb         warm-up        21458 tok/s  quantize     38.6 ms  load    2.3 ms  peak 0.60 GB | 80/117 runs, about 0.3 min left
+[12:25:06] gauss_ao_int3_pc_emb         warm-up        21479 tok/s  quantize     39.7 ms  load    2.2 ms  peak 0.60 GB | 81/117 runs, about 0.3 min left
+[12:25:06] gauss_ao_int3_pc_emb         repeat 1/10     21507 tok/s  quantize     39.0 ms  load    2.3 ms  peak 0.60 GB | 82/117 runs, about 0.3 min left
+[12:25:07] gauss_ao_int3_pc_emb         repeat 2/10     21442 tok/s  quantize     38.4 ms  load    2.3 ms  peak 0.60 GB | 83/117 runs, about 0.3 min left
+[12:25:07] gauss_ao_int3_pc_emb         repeat 3/10     21483 tok/s  quantize     46.6 ms  load    2.2 ms  peak 0.60 GB | 84/117 runs, about 0.3 min left
+[12:25:08] gauss_ao_int3_pc_emb         repeat 4/10     21359 tok/s  quantize     38.6 ms  load    2.8 ms  peak 0.60 GB | 85/117 runs, about 0.3 min left
+[12:25:08] gauss_ao_int3_pc_emb         repeat 5/10     21564 tok/s  quantize     39.9 ms  load    2.3 ms  peak 0.60 GB | 86/117 runs, about 0.3 min left
+[12:25:09] gauss_ao_int3_pc_emb         repeat 6/10     21623 tok/s  quantize     38.4 ms  load    2.3 ms  peak 0.60 GB | 87/117 runs, about 0.3 min left
+[12:25:09] gauss_ao_int3_pc_emb         repeat 7/10     21677 tok/s  quantize     41.0 ms  load    2.3 ms  peak 0.60 GB | 88/117 runs, about 0.3 min left
+[12:25:10] gauss_ao_int3_pc_emb         repeat 8/10     21598 tok/s  quantize     38.9 ms  load    2.2 ms  peak 0.60 GB | 89/117 runs, about 0.2 min left
+[12:25:11] gauss_ao_int3_pc_emb         repeat 9/10     21550 tok/s  quantize     38.6 ms  load    2.2 ms  peak 0.60 GB | 90/117 runs, about 0.2 min left
+[12:25:11] gauss_ao_int3_pc_emb         repeat 10/10     21114 tok/s  quantize     39.0 ms  load    2.3 ms  peak 0.60 GB | 91/117 runs, about 0.2 min left
+[12:25:12] gauss_ao_int2_g32_attn       warm-up        21583 tok/s  quantize     18.7 ms  load    2.2 ms  peak 0.60 GB | 92/117 runs, about 0.2 min left
+[12:25:12] gauss_ao_int2_g32_attn       warm-up        21453 tok/s  quantize     16.9 ms  load    2.2 ms  peak 0.60 GB | 93/117 runs, about 0.2 min left
+[12:25:13] gauss_ao_int2_g32_attn       warm-up        21498 tok/s  quantize     16.6 ms  load    2.4 ms  peak 0.60 GB | 94/117 runs, about 0.2 min left
+[12:25:13] gauss_ao_int2_g32_attn       repeat 1/10     21624 tok/s  quantize     17.3 ms  load    2.2 ms  peak 0.60 GB | 95/117 runs, about 0.2 min left
+[12:25:14] gauss_ao_int2_g32_attn       repeat 2/10     21598 tok/s  quantize     17.7 ms  load    2.3 ms  peak 0.60 GB | 96/117 runs, about 0.2 min left
+[12:25:14] gauss_ao_int2_g32_attn       repeat 3/10     21366 tok/s  quantize     16.6 ms  load    2.2 ms  peak 0.60 GB | 97/117 runs, about 0.2 min left
+[12:25:15] gauss_ao_int2_g32_attn       repeat 4/10     21660 tok/s  quantize     17.2 ms  load    2.2 ms  peak 0.60 GB | 98/117 runs, about 0.2 min left
+[12:25:15] gauss_ao_int2_g32_attn       repeat 5/10     21147 tok/s  quantize     18.0 ms  load    2.3 ms  peak 0.60 GB | 99/117 runs, about 0.2 min left
+[12:25:16] gauss_ao_int2_g32_attn       repeat 6/10     21397 tok/s  quantize     17.7 ms  load    2.1 ms  peak 0.60 GB | 100/117 runs, about 0.2 min left
+[12:25:16] gauss_ao_int2_g32_attn       repeat 7/10     21301 tok/s  quantize     17.9 ms  load    2.2 ms  peak 0.60 GB | 101/117 runs, about 0.1 min left
+[12:25:17] gauss_ao_int2_g32_attn       repeat 8/10     21514 tok/s  quantize     16.7 ms  load    2.2 ms  peak 0.60 GB | 102/117 runs, about 0.1 min left
+[12:25:17] gauss_ao_int2_g32_attn       repeat 9/10     21457 tok/s  quantize     17.1 ms  load    2.3 ms  peak 0.60 GB | 103/117 runs, about 0.1 min left
+[12:25:18] gauss_ao_int2_g32_attn       repeat 10/10     20401 tok/s  quantize     19.4 ms  load    4.5 ms  peak 0.60 GB | 104/117 runs, about 0.1 min left
+[12:25:18] gauss_ao_int2_g32_mlp        warm-up        21376 tok/s  quantize     20.2 ms  load    2.2 ms  peak 0.60 GB | 105/117 runs, about 0.1 min left
+[12:25:19] gauss_ao_int2_g32_mlp        warm-up        21556 tok/s  quantize     19.7 ms  load    2.3 ms  peak 0.60 GB | 106/117 runs, about 0.1 min left
+[12:25:20] gauss_ao_int2_g32_mlp        warm-up        21345 tok/s  quantize     20.2 ms  load    2.2 ms  peak 0.60 GB | 107/117 runs, about 0.1 min left
+[12:25:20] gauss_ao_int2_g32_mlp        repeat 1/10     21460 tok/s  quantize     19.8 ms  load    2.4 ms  peak 0.60 GB | 108/117 runs, about 0.1 min left
+[12:25:21] gauss_ao_int2_g32_mlp        repeat 2/10     21199 tok/s  quantize     20.3 ms  load    2.3 ms  peak 0.60 GB | 109/117 runs, about 0.1 min left
+[12:25:21] gauss_ao_int2_g32_mlp        repeat 3/10     21432 tok/s  quantize     19.9 ms  load    2.4 ms  peak 0.60 GB | 110/117 runs, about 0.1 min left
+[12:25:22] gauss_ao_int2_g32_mlp        repeat 4/10     21337 tok/s  quantize     19.6 ms  load    2.2 ms  peak 0.60 GB | 111/117 runs, about 0.1 min left
+[12:25:22] gauss_ao_int2_g32_mlp        repeat 5/10     21340 tok/s  quantize     19.9 ms  load    2.3 ms  peak 0.60 GB | 112/117 runs, about 0.0 min left
+[12:25:23] gauss_ao_int2_g32_mlp        repeat 6/10     21282 tok/s  quantize     21.2 ms  load    2.4 ms  peak 0.60 GB | 113/117 runs, about 0.0 min left
+[12:25:23] gauss_ao_int2_g32_mlp        repeat 7/10     21272 tok/s  quantize     20.2 ms  load    2.5 ms  peak 0.60 GB | 114/117 runs, about 0.0 min left
+[12:25:24] gauss_ao_int2_g32_mlp        repeat 8/10     21359 tok/s  quantize     20.3 ms  load    2.3 ms  peak 0.60 GB | 115/117 runs, about 0.0 min left
+[12:25:24] gauss_ao_int2_g32_mlp        repeat 9/10     21417 tok/s  quantize     19.9 ms  load    2.3 ms  peak 0.60 GB | 116/117 runs, about 0.0 min left
+[12:25:25] gauss_ao_int2_g32_mlp        repeat 10/10     21397 tok/s  quantize     20.1 ms  load    2.4 ms  peak 0.60 GB | 117/117 runs, about 0.0 min left
+[12:25:25] done. Table:
+Device cuda (Tesla T4), torch 2.8.0+cu128, batch 240, prompt 300 tokens, 32 new tokens, 10 repeats after 3 warm-up runs. Every value is mean ± std.
+
+| case | generation (tokens/s) | quantize at a weight sync (ms) | load (ms) | peak VRAM (GB) | VRAM reserved (GB) |
+|---|---|---|---|---|---|
+| clean | 21578 ± 392 | 0.0 ± 0.0 | 2.1 ± 0.1 | 0.60 | 0.87 |
+| ao_int3_g32 | 21804 ± 53 | 23.9 ± 1.0 | 2.2 ± 0.1 | 0.60 | 0.87 |
+| ao_int3_pc_emb | 21712 ± 110 | 4.8 ± 0.0 | 2.2 ± 0.1 | 0.60 | 0.88 |
+| ao_int2_g32_attn | 21411 ± 549 | 12.4 ± 0.6 | 2.2 ± 0.1 | 0.60 | 0.88 |
+| ao_int2_g32_mlp | 21548 ± 182 | 12.3 ± 0.2 | 2.2 ± 0.1 | 0.60 | 0.88 |
+| gauss_ao_int3_g32 | 21576 ± 93 | 36.5 ± 0.8 | 2.4 ± 0.4 | 0.60 | 0.88 |
+| gauss_ao_int3_pc_emb | 21492 ± 162 | 39.8 ± 2.5 | 2.3 ± 0.2 | 0.60 | 0.88 |
+| gauss_ao_int2_g32_attn | 21347 ± 368 | 17.6 ± 0.8 | 2.4 ± 0.7 | 0.60 | 0.88 |
+| gauss_ao_int2_g32_mlp | 21350 ± 81 | 20.1 ± 0.4 | 2.3 ± 0.1 | 0.60 | 0.88 |
+

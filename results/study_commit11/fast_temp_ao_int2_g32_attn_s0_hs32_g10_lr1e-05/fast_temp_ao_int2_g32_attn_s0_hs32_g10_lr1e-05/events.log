@@ -1,0 +1,52 @@
+05:49:27 pid 27584 train manager created, 80 games, 240 players
+05:49:27 pid 27584 val manager created, 45 games, 135 players
+05:50:18 pid 27584 val rollout 1 starts (training rollouts finished so far 0, validation rollouts 0)
+05:53:31 pid 27584 val rollout 1 ends after 150 game steps and 193 s, mean stages 2.60, mean team return 4.97, the games 125 s, everything else 67 s
+05:54:07 pid 27584 train rollout 1 starts (training rollouts finished so far 0, validation rollouts 1)
+05:58:02 pid 27584 train rollout 1 ends after 150 game steps and 235 s, mean stages 3.11, mean team return 5.92, the games 130 s, everything else 106 s
+06:01:37 pid 27584 train rollout 2 starts (training rollouts finished so far 1, validation rollouts 1)
+06:04:58 pid 27584 train rollout 2 ends after 150 game steps and 201 s, mean stages 2.55, mean team return 4.62, the games 94 s, everything else 107 s
+06:08:27 pid 27584 train rollout 3 starts (training rollouts finished so far 2, validation rollouts 1)
+06:11:47 pid 27584 train rollout 3 ends after 150 game steps and 199 s, mean stages 2.45, mean team return 4.69, the games 93 s, everything else 107 s
+06:15:18 pid 27584 train rollout 4 starts (training rollouts finished so far 3, validation rollouts 1)
+06:18:40 pid 27584 train rollout 4 ends after 150 game steps and 203 s, mean stages 2.33, mean team return 4.25, the games 94 s, everything else 108 s
+06:22:12 pid 27584 train rollout 5 starts (training rollouts finished so far 4, validation rollouts 1)
+06:25:24 pid 27584 train rollout 5 ends after 150 game steps and 192 s, mean stages 2.44, mean team return 4.32, the games 87 s, everything else 105 s
+06:28:54 pid 27584 val rollout 2 starts (training rollouts finished so far 5, validation rollouts 1)
+06:32:01 pid 27584 val rollout 2 ends after 150 game steps and 187 s, mean stages 3.07, mean team return 5.70, the games 110 s, everything else 77 s
+06:32:12 pid 27584 train rollout 6 starts (training rollouts finished so far 5, validation rollouts 2)
+06:35:26 pid 27584 train rollout 6 ends after 150 game steps and 194 s, mean stages 2.74, mean team return 4.91, the games 89 s, everything else 104 s
+06:38:52 pid 27584 train rollout 7 starts (training rollouts finished so far 6, validation rollouts 2)
+06:42:02 pid 27584 train rollout 7 ends after 150 game steps and 189 s, mean stages 2.67, mean team return 5.03, the games 86 s, everything else 103 s
+06:45:27 pid 27584 train rollout 8 starts (training rollouts finished so far 7, validation rollouts 2)
+06:48:39 pid 27584 train rollout 8 ends after 150 game steps and 193 s, mean stages 3.06, mean team return 5.78, the games 86 s, everything else 107 s
+06:52:10 pid 27584 train rollout 9 starts (training rollouts finished so far 8, validation rollouts 2)
+06:55:22 pid 27584 train rollout 9 ends after 150 game steps and 192 s, mean stages 2.23, mean team return 4.14, the games 86 s, everything else 106 s
+06:58:50 pid 27584 train rollout 10 starts (training rollouts finished so far 9, validation rollouts 2)
+07:02:04 pid 27584 train rollout 10 ends after 150 game steps and 194 s, mean stages 2.51, mean team return 4.73, the games 86 s, everything else 108 s
+07:05:33 pid 27584 val rollout 3 starts (training rollouts finished so far 10, validation rollouts 2)
+07:08:26 pid 27584 val rollout 3 ends after 150 game steps and 173 s, mean stages 3.36, mean team return 6.20, the games 99 s, everything else 74 s
+07:08:37 pid 27584 train rollout 11 starts (training rollouts finished so far 10, validation rollouts 3)
+07:12:00 pid 27584 train rollout 11 ends after 150 game steps and 203 s, mean stages 2.74, mean team return 4.98, the games 89 s, everything else 114 s
+07:15:34 pid 27584 train rollout 12 starts (training rollouts finished so far 11, validation rollouts 3)
+07:18:56 pid 27584 train rollout 12 ends after 150 game steps and 202 s, mean stages 2.91, mean team return 5.77, the games 89 s, everything else 112 s
+07:22:27 pid 27584 train rollout 13 starts (training rollouts finished so far 12, validation rollouts 3)
+07:25:57 pid 27584 train rollout 13 ends after 150 game steps and 210 s, mean stages 2.79, mean team return 5.66, the games 92 s, everything else 118 s
+07:29:32 pid 27584 train rollout 14 starts (training rollouts finished so far 13, validation rollouts 3)
+07:33:04 pid 27584 train rollout 14 ends after 150 game steps and 212 s, mean stages 3.15, mean team return 6.24, the games 92 s, everything else 120 s
+07:36:41 pid 27584 train rollout 15 starts (training rollouts finished so far 14, validation rollouts 3)
+07:40:08 pid 27584 train rollout 15 ends after 150 game steps and 206 s, mean stages 3.25, mean team return 6.26, the games 90 s, everything else 116 s
+07:43:40 pid 27584 val rollout 4 starts (training rollouts finished so far 15, validation rollouts 3)
+07:46:41 pid 27584 val rollout 4 ends after 150 game steps and 181 s, mean stages 2.76, mean team return 5.40, the games 103 s, everything else 78 s
+07:46:52 pid 27584 train rollout 16 starts (training rollouts finished so far 15, validation rollouts 4)
+07:50:17 pid 27584 train rollout 16 ends after 150 game steps and 205 s, mean stages 1.98, mean team return 3.60, the games 90 s, everything else 115 s
+07:53:51 pid 27584 train rollout 17 starts (training rollouts finished so far 16, validation rollouts 4)
+07:57:16 pid 27584 train rollout 17 ends after 150 game steps and 205 s, mean stages 2.95, mean team return 5.80, the games 90 s, everything else 115 s
+08:00:48 pid 27584 train rollout 18 starts (training rollouts finished so far 17, validation rollouts 4)
+08:04:15 pid 27584 train rollout 18 ends after 150 game steps and 207 s, mean stages 2.60, mean team return 4.99, the games 92 s, everything else 115 s
+08:07:51 pid 27584 train rollout 19 starts (training rollouts finished so far 18, validation rollouts 4)
+08:11:14 pid 27584 train rollout 19 ends after 150 game steps and 203 s, mean stages 3.65, mean team return 7.35, the games 91 s, everything else 112 s
+08:14:47 pid 27584 train rollout 20 starts (training rollouts finished so far 19, validation rollouts 4)
+08:18:02 pid 27584 train rollout 20 ends after 150 game steps and 196 s, mean stages 3.39, mean team return 6.69, the games 88 s, everything else 107 s
+08:21:33 pid 27584 val rollout 5 starts (training rollouts finished so far 20, validation rollouts 4)
+08:24:26 pid 27584 val rollout 5 ends after 150 game steps and 174 s, mean stages 3.00, mean team return 5.49, the games 100 s, everything else 74 s

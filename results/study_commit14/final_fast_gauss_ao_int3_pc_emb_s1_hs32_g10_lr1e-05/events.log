@@ -1,0 +1,4 @@
+17:30:07 pid 23063 train manager created, 80 games, 240 players
+17:30:07 pid 23063 val manager created, 135 games, 405 players
+17:30:58 pid 23063 val rollout 1 starts (training rollouts finished so far 0, validation rollouts 0)
+17:38:33 pid 23063 val rollout 1 ends after 150 game steps and 455 s, mean stages 2.77, mean team return 5.08, the games 308 s, everything else 147 s

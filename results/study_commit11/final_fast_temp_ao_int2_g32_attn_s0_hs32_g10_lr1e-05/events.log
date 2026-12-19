@@ -1,0 +1,4 @@
+08:27:31 pid 38119 train manager created, 80 games, 240 players
+08:27:31 pid 38119 val manager created, 135 games, 405 players
+08:28:21 pid 38119 val rollout 1 starts (training rollouts finished so far 0, validation rollouts 0)
+08:36:30 pid 38119 val rollout 1 ends after 150 game steps and 488 s, mean stages 2.94, mean team return 5.38, the games 316 s, everything else 172 s

@@ -1,0 +1,891 @@
+ray init kwargs: {'num_cpus': None, 'runtime_env': {'env_vars': {'NCCL_DEBUG': 'WARN', 'VLLM_LOGGING_LEVEL': 'WARN', 'VLLM_ALLOW_RUNTIME_LORA_UPDATING': 'true', 'VLLM_ALLREDUCE_USE_SYMM_MEM': '0', 'CUDA_DEVICE_MAX_CONNECTIONS': '1', 'NCCL_CUMEM_ENABLE': '0'}, 'working_dir': None}}
+2026-12-15 12:25:46,759	INFO worker.py:2004 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+/tmp/venv/lib/python3.12/site-packages/ray/_private/worker.py:2052: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+[36m(TaskRunner pid=976)[0m {'actor_rollout_ref': {'actor': {'checkpoint': {'contents': ['model',
+[36m(TaskRunner pid=976)[0m                                                              'optimizer',
+[36m(TaskRunner pid=976)[0m                                                              'extra']},
+[36m(TaskRunner pid=976)[0m                                  'clip_ratio': 0.2,
+[36m(TaskRunner pid=976)[0m                                  'clip_ratio_c': 3.0,
+[36m(TaskRunner pid=976)[0m                                  'clip_ratio_high': 0.2,
+[36m(TaskRunner pid=976)[0m                                  'clip_ratio_low': 0.2,
+[36m(TaskRunner pid=976)[0m                                  'entropy_coeff': 0.001,
+[36m(TaskRunner pid=976)[0m                                  'fsdp_config': {'fsdp_size': -1,
+[36m(TaskRunner pid=976)[0m                                                  'offload_policy': False,
+[36m(TaskRunner pid=976)[0m                                                  'optimizer_offload': False,
+[36m(TaskRunner pid=976)[0m                                                  'param_offload': False,
+[36m(TaskRunner pid=976)[0m                                                  'reshard_after_forward': True,
+[36m(TaskRunner pid=976)[0m                                                  'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=976)[0m                                  'grad_clip': 1.0,
+[36m(TaskRunner pid=976)[0m                                  'invalid_action_penalty_coef': 0.1,
+[36m(TaskRunner pid=976)[0m                                  'kl_loss_coef': 0.01,
+[36m(TaskRunner pid=976)[0m                                  'kl_loss_type': 'low_var_kl',
+[36m(TaskRunner pid=976)[0m                                  'loss_agg_mode': 'token-mean',
+[36m(TaskRunner pid=976)[0m                                  'optim': {'lr': 1e-05,
+[36m(TaskRunner pid=976)[0m                                            'lr_warmup_steps': -1,
+[36m(TaskRunner pid=976)[0m                                            'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunner pid=976)[0m                                            'min_lr_ratio': 0.0,
+[36m(TaskRunner pid=976)[0m                                            'num_cycles': 0.5,
+[36m(TaskRunner pid=976)[0m                                            'total_training_steps': -1,
+[36m(TaskRunner pid=976)[0m                                            'warmup_style': 'constant',
+[36m(TaskRunner pid=976)[0m                                            'weight_decay': 0.01},
+[36m(TaskRunner pid=976)[0m                                  'policy_loss': {'loss_mode': 'vanilla'},
+[36m(TaskRunner pid=976)[0m                                  'ppo_epochs': 1,
+[36m(TaskRunner pid=976)[0m                                  'ppo_max_token_len_per_gpu': 16384,
+[36m(TaskRunner pid=976)[0m                                  'ppo_micro_batch_size': None,
+[36m(TaskRunner pid=976)[0m                                  'ppo_micro_batch_size_per_gpu': 64,
+[36m(TaskRunner pid=976)[0m                                  'ppo_mini_batch_size': 512,
+[36m(TaskRunner pid=976)[0m                                  'shuffle': False,
+[36m(TaskRunner pid=976)[0m                                  'strategy': 'fsdp',
+[36m(TaskRunner pid=976)[0m                                  'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=976)[0m                                  'use_dynamic_bsz': False,
+[36m(TaskRunner pid=976)[0m                                  'use_invalid_action_penalty': False,
+[36m(TaskRunner pid=976)[0m                                  'use_kl_loss': True,
+[36m(TaskRunner pid=976)[0m                                  'use_torch_compile': True},
+[36m(TaskRunner pid=976)[0m                        'hybrid_engine': True,
+[36m(TaskRunner pid=976)[0m                        'model': {'enable_activation_offload': False,
+[36m(TaskRunner pid=976)[0m                                  'enable_gradient_checkpointing': False,
+[36m(TaskRunner pid=976)[0m                                  'external_lib': None,
+[36m(TaskRunner pid=976)[0m                                  'lora_alpha': 16,
+[36m(TaskRunner pid=976)[0m                                  'lora_rank': 0,
+[36m(TaskRunner pid=976)[0m                                  'override_config': {},
+[36m(TaskRunner pid=976)[0m                                  'path': '/kaggle/working/model_run',
+[36m(TaskRunner pid=976)[0m                                  'target_modules': 'all-linear',
+[36m(TaskRunner pid=976)[0m                                  'trust_remote_code': False,
+[36m(TaskRunner pid=976)[0m                                  'use_fused_kernels': False,
+[36m(TaskRunner pid=976)[0m                                  'use_liger': False,
+[36m(TaskRunner pid=976)[0m                                  'use_remove_padding': False,
+[36m(TaskRunner pid=976)[0m                                  'use_shm': False},
+[36m(TaskRunner pid=976)[0m                        'ref': {'fsdp_config': {'param_offload': False,
+[36m(TaskRunner pid=976)[0m                                                'reshard_after_forward': True,
+[36m(TaskRunner pid=976)[0m                                                'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=976)[0m                                'log_prob_max_token_len_per_gpu': 16384,
+[36m(TaskRunner pid=976)[0m                                'log_prob_micro_batch_size': None,
+[36m(TaskRunner pid=976)[0m                                'log_prob_micro_batch_size_per_gpu': 64,
+[36m(TaskRunner pid=976)[0m                                'log_prob_use_dynamic_bsz': False,
+[36m(TaskRunner pid=976)[0m                                'strategy': 'fsdp',
+[36m(TaskRunner pid=976)[0m                                'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=976)[0m                                'use_torch_compile': True},
+[36m(TaskRunner pid=976)[0m                        'rollout': {'chat_scheduler': None,
+[36m(TaskRunner pid=976)[0m                                    'disable_log_stats': True,
+[36m(TaskRunner pid=976)[0m                                    'do_sample': True,
+[36m(TaskRunner pid=976)[0m                                    'dtype': 'float16',
+[36m(TaskRunner pid=976)[0m                                    'enable_chunked_prefill': False,
+[36m(TaskRunner pid=976)[0m                                    'enforce_eager': False,
+[36m(TaskRunner pid=976)[0m                                    'engine_kwargs': {'sglang': {'attention_backend': None},
+[36m(TaskRunner pid=976)[0m                                                      'vllm': {'swap_space': None}},
+[36m(TaskRunner pid=976)[0m                                    'free_cache_engine': False,
+[36m(TaskRunner pid=976)[0m                                    'gpu_memory_utilization': 0.4,
+[36m(TaskRunner pid=976)[0m                                    'ignore_eos': False,
+[36m(TaskRunner pid=976)[0m                                    'layered_summon': False,
+[36m(TaskRunner pid=976)[0m                                    'load_format': 'dummy_dtensor',
+[36m(TaskRunner pid=976)[0m                                    'log_prob_max_token_len_per_gpu': 16384,
+[36m(TaskRunner pid=976)[0m                                    'log_prob_micro_batch_size': None,
+[36m(TaskRunner pid=976)[0m                                    'log_prob_micro_batch_size_per_gpu': 64,
+[36m(TaskRunner pid=976)[0m                                    'log_prob_use_dynamic_bsz': False,
+[36m(TaskRunner pid=976)[0m                                    'max_model_len': None,
+[36m(TaskRunner pid=976)[0m                                    'max_num_batched_tokens': 32768,
+[36m(TaskRunner pid=976)[0m                                    'max_num_seqs': 1024,
+[36m(TaskRunner pid=976)[0m                                    'mode': 'sync',
+[36m(TaskRunner pid=976)[0m                                    'multi_turn': {'enable': False,
+[36m(TaskRunner pid=976)[0m                                                   'format': 'chatml',
+[36m(TaskRunner pid=976)[0m                                                   'max_turns': None,
+[36m(TaskRunner pid=976)[0m                                                   'tool_config_path': None},
+[36m(TaskRunner pid=976)[0m                                    'n': 1,
+[36m(TaskRunner pid=976)[0m                                    'name': 'vllm',
+[36m(TaskRunner pid=976)[0m                                    'prompt_length': 952,
+[36m(TaskRunner pid=976)[0m                                    'response_length': 72,
+[36m(TaskRunner pid=976)[0m                                    'temperature': 1.0,
+[36m(TaskRunner pid=976)[0m                                    'tensor_model_parallel_size': 1,
+[36m(TaskRunner pid=976)[0m                                    'top_k': -1,
+[36m(TaskRunner pid=976)[0m                                    'top_p': 1,
+[36m(TaskRunner pid=976)[0m                                    'use_fire_sampling': False,
+[36m(TaskRunner pid=976)[0m                                    'val_kwargs': {'do_sample': True,
+[36m(TaskRunner pid=976)[0m                                                   'n': 1,
+[36m(TaskRunner pid=976)[0m                                                   'temperature': 1.0,
+[36m(TaskRunner pid=976)[0m                                                   'top_k': -1,
+[36m(TaskRunner pid=976)[0m                                                   'top_p': 1.0}}},
+[36m(TaskRunner pid=976)[0m  'algorithm': {'adv_estimator': 'grpo',
+[36m(TaskRunner pid=976)[0m                'filter_groups': {'enable': False, 'max_num_gen_batches': 10},
+[36m(TaskRunner pid=976)[0m                'gamma': 1.0,
+[36m(TaskRunner pid=976)[0m                'gigpo': {'enable_similarity': False,
+[36m(TaskRunner pid=976)[0m                          'mode': 'mean_norm',
+[36m(TaskRunner pid=976)[0m                          'similarity_thresh': 0.95,
+[36m(TaskRunner pid=976)[0m                          'step_advantage_w': 1.0},
+[36m(TaskRunner pid=976)[0m                'kl_ctrl': {'horizon': 10000,
+[36m(TaskRunner pid=976)[0m                            'kl_coef': 0.001,
+[36m(TaskRunner pid=976)[0m                            'target_kl': 0.1,
+[36m(TaskRunner pid=976)[0m                            'type': 'fixed'},
+[36m(TaskRunner pid=976)[0m                'kl_penalty': 'kl',
+[36m(TaskRunner pid=976)[0m                'lam': 1.0,
+[36m(TaskRunner pid=976)[0m                'norm_adv_by_std_in_grpo': True,
+[36m(TaskRunner pid=976)[0m                'pf_ppo': {'reweight_method': 'pow', 'weight_pow': 2.0},
+[36m(TaskRunner pid=976)[0m                'use_kl_in_reward': False,
+[36m(TaskRunner pid=976)[0m                'use_pf_ppo': False},
+[36m(TaskRunner pid=976)[0m  'critic': {'checkpoint': {'contents': ['model', 'optimizer', 'extra']},
+[36m(TaskRunner pid=976)[0m             'cliprange_value': 0.5,
+[36m(TaskRunner pid=976)[0m             'forward_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=976)[0m             'forward_micro_batch_size': None,
+[36m(TaskRunner pid=976)[0m             'forward_micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=976)[0m             'grad_clip': 1.0,
+[36m(TaskRunner pid=976)[0m             'loss_agg_mode': 'token-mean',
+[36m(TaskRunner pid=976)[0m             'model': {'enable_activation_offload': False,
+[36m(TaskRunner pid=976)[0m                       'enable_gradient_checkpointing': True,
+[36m(TaskRunner pid=976)[0m                       'external_lib': None,
+[36m(TaskRunner pid=976)[0m                       'fsdp_config': {'fsdp_size': -1,
+[36m(TaskRunner pid=976)[0m                                       'offload_policy': False,
+[36m(TaskRunner pid=976)[0m                                       'optimizer_offload': False,
+[36m(TaskRunner pid=976)[0m                                       'param_offload': False,
+[36m(TaskRunner pid=976)[0m                                       'reshard_after_forward': True,
+[36m(TaskRunner pid=976)[0m                                       'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=976)[0m                       'lora_alpha': 16,
+[36m(TaskRunner pid=976)[0m                       'lora_rank': 0,
+[36m(TaskRunner pid=976)[0m                       'override_config': {},
+[36m(TaskRunner pid=976)[0m                       'path': '~/models/deepseek-llm-7b-chat',
+[36m(TaskRunner pid=976)[0m                       'target_modules': 'all-linear',
+[36m(TaskRunner pid=976)[0m                       'tokenizer_path': '/kaggle/working/model_run',
+[36m(TaskRunner pid=976)[0m                       'trust_remote_code': False,
+[36m(TaskRunner pid=976)[0m                       'use_remove_padding': False,
+[36m(TaskRunner pid=976)[0m                       'use_shm': False},
+[36m(TaskRunner pid=976)[0m             'optim': {'lr': 1e-05,
+[36m(TaskRunner pid=976)[0m                       'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunner pid=976)[0m                       'min_lr_ratio': None,
+[36m(TaskRunner pid=976)[0m                       'total_training_steps': -1,
+[36m(TaskRunner pid=976)[0m                       'warmup_style': 'constant',
+[36m(TaskRunner pid=976)[0m                       'weight_decay': 0.01},
+[36m(TaskRunner pid=976)[0m             'ppo_epochs': 1,
+[36m(TaskRunner pid=976)[0m             'ppo_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=976)[0m             'ppo_micro_batch_size': None,
+[36m(TaskRunner pid=976)[0m             'ppo_micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=976)[0m             'ppo_mini_batch_size': 512,
+[36m(TaskRunner pid=976)[0m             'rollout_n': 1,
+[36m(TaskRunner pid=976)[0m             'shuffle': False,
+[36m(TaskRunner pid=976)[0m             'strategy': 'fsdp',
+[36m(TaskRunner pid=976)[0m             'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=976)[0m             'use_dynamic_bsz': False},
+[36m(TaskRunner pid=976)[0m  'custom_reward_function': {'name': 'compute_score', 'path': None},
+[36m(TaskRunner pid=976)[0m  'data': {'apply_chat_template_kwargs': {},
+[36m(TaskRunner pid=976)[0m           'custom_cls': {'name': None, 'path': None},
+[36m(TaskRunner pid=976)[0m           'dataloader_num_workers': 0,
+[36m(TaskRunner pid=976)[0m           'filter_overlong_prompts': False,
+[36m(TaskRunner pid=976)[0m           'filter_overlong_prompts_workers': 1,
+[36m(TaskRunner pid=976)[0m           'image_key': 'images',
+[36m(TaskRunner pid=976)[0m           'max_prompt_length': 952,
+[36m(TaskRunner pid=976)[0m           'max_response_length': 72,
+[36m(TaskRunner pid=976)[0m           'prompt_key': 'prompt',
+[36m(TaskRunner pid=976)[0m           'return_full_prompt': False,
+[36m(TaskRunner pid=976)[0m           'return_raw_chat': True,
+[36m(TaskRunner pid=976)[0m           'return_raw_input_ids': False,
+[36m(TaskRunner pid=976)[0m           'reward_fn_key': 'data_source',
+[36m(TaskRunner pid=976)[0m           'shuffle': True,
+[36m(TaskRunner pid=976)[0m           'tokenizer': None,
+[36m(TaskRunner pid=976)[0m           'train_batch_size': 8,
+[36m(TaskRunner pid=976)[0m           'train_files': '/kaggle/working/data/train.parquet',
+[36m(TaskRunner pid=976)[0m           'truncation': 'left',
+[36m(TaskRunner pid=976)[0m           'trust_remote_code': False,
+[36m(TaskRunner pid=976)[0m           'use_shm': False,
+[36m(TaskRunner pid=976)[0m           'val_batch_size': 135,
+[36m(TaskRunner pid=976)[0m           'val_files': '/kaggle/working/data/val.parquet',
+[36m(TaskRunner pid=976)[0m           'video_key': 'videos'},
+[36m(TaskRunner pid=976)[0m  'env': {'alfworld': {'eval_dataset': 'eval_in_distribution'},
+[36m(TaskRunner pid=976)[0m          'env_name': 'craftax/CoopSymbolic',
+[36m(TaskRunner pid=976)[0m          'history_length': 2,
+[36m(TaskRunner pid=976)[0m          'max_steps': 150,
+[36m(TaskRunner pid=976)[0m          'resources_per_worker': {'num_cpus': 0.1, 'num_gpus': 0},
+[36m(TaskRunner pid=976)[0m          'rollout': {'n': 30},
+[36m(TaskRunner pid=976)[0m          'search': {'log_requests': False,
+[36m(TaskRunner pid=976)[0m                     'search_url': 'http://127.0.0.1:8000/retrieve',
+[36m(TaskRunner pid=976)[0m                     'timeout': 60,
+[36m(TaskRunner pid=976)[0m                     'topk': 3},
+[36m(TaskRunner pid=976)[0m          'seed': 1,
+[36m(TaskRunner pid=976)[0m          'sokoban': {'dim_room': [6, 6],
+[36m(TaskRunner pid=976)[0m                      'mode': 'tiny_rgb_array',
+[36m(TaskRunner pid=976)[0m                      'num_boxes': 1,
+[36m(TaskRunner pid=976)[0m                      'search_depth': 30},
+[36m(TaskRunner pid=976)[0m          'webshop': {'human_goals': False, 'use_small': True}},
+[36m(TaskRunner pid=976)[0m  'ray_init': {'num_cpus': None},
+[36m(TaskRunner pid=976)[0m  'reward_model': {'enable': False,
+[36m(TaskRunner pid=976)[0m                   'forward_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=976)[0m                   'launch_reward_fn_async': False,
+[36m(TaskRunner pid=976)[0m                   'max_length': None,
+[36m(TaskRunner pid=976)[0m                   'micro_batch_size': None,
+[36m(TaskRunner pid=976)[0m                   'micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=976)[0m                   'model': {'external_lib': None,
+[36m(TaskRunner pid=976)[0m                             'fsdp_config': {'fsdp_size': -1,
+[36m(TaskRunner pid=976)[0m                                             'param_offload': False,
+[36m(TaskRunner pid=976)[0m                                             'reshard_after_forward': True,
+[36m(TaskRunner pid=976)[0m                                             'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=976)[0m                             'input_tokenizer': '/kaggle/working/model_run',
+[36m(TaskRunner pid=976)[0m                             'path': '~/models/FsfairX-LLaMA3-RM-v0.1',
+[36m(TaskRunner pid=976)[0m                             'trust_remote_code': False,
+[36m(TaskRunner pid=976)[0m                             'use_fused_kernels': False,
+[36m(TaskRunner pid=976)[0m                             'use_remove_padding': False,
+[36m(TaskRunner pid=976)[0m                             'use_shm': False},
+[36m(TaskRunner pid=976)[0m                   'reward_manager': 'episode',
+[36m(TaskRunner pid=976)[0m                   'sandbox_fusion': {'max_concurrent': 64, 'url': None},
+[36m(TaskRunner pid=976)[0m                   'strategy': 'fsdp',
+[36m(TaskRunner pid=976)[0m                   'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=976)[0m                   'use_dynamic_bsz': False},
+[36m(TaskRunner pid=976)[0m  'trainer': {'balance_batch': True,
+[36m(TaskRunner pid=976)[0m              'critic_warmup': 0,
+[36m(TaskRunner pid=976)[0m              'default_hdfs_dir': None,
+[36m(TaskRunner pid=976)[0m              'default_local_dir': '/kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05',
+[36m(TaskRunner pid=976)[0m              'del_local_ckpt_after_load': False,
+[36m(TaskRunner pid=976)[0m              'device': 'cuda',
+[36m(TaskRunner pid=976)[0m              'experiment_name': 'fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05',
+[36m(TaskRunner pid=976)[0m              'log_val_generations': 0,
+[36m(TaskRunner pid=976)[0m              'logger': ['console', 'tensorboard'],
+[36m(TaskRunner pid=976)[0m              'max_actor_ckpt_to_keep': 100000,
+[36m(TaskRunner pid=976)[0m              'max_critic_ckpt_to_keep': None,
+[36m(TaskRunner pid=976)[0m              'n_gpus_per_node': 2,
+[36m(TaskRunner pid=976)[0m              'nnodes': 1,
+[36m(TaskRunner pid=976)[0m              'project_name': 'craftax_grpo',
+[36m(TaskRunner pid=976)[0m              'ray_wait_register_center_timeout': 300,
+[36m(TaskRunner pid=976)[0m              'resume_from_path': None,
+[36m(TaskRunner pid=976)[0m              'resume_mode': 'auto',
+[36m(TaskRunner pid=976)[0m              'rollout_data_dir': None,
+[36m(TaskRunner pid=976)[0m              'save_freq': 1,
+[36m(TaskRunner pid=976)[0m              'test_freq': 5,
+[36m(TaskRunner pid=976)[0m              'total_epochs': 20,
+[36m(TaskRunner pid=976)[0m              'total_training_steps': None,
+[36m(TaskRunner pid=976)[0m              'val_before_train': True,
+[36m(TaskRunner pid=976)[0m              'val_only': False,
+[36m(TaskRunner pid=976)[0m              'validation_data_dir': None}}
+[36m(TaskRunner pid=976)[0m /tmp/verl-agent/verl/utils/tokenizer.py:30: UserWarning: tokenizer.pad_token_id is None. Now set to 50256
+[36m(TaskRunner pid=976)[0m   warnings.warn(f"tokenizer.pad_token_id is None. Now set to {tokenizer.eos_token_id}", stacklevel=1)
+[36m(TaskRunner pid=976)[0m /tmp/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.3. Please upgrade to Transformers >= 5.6.
+[36m(TaskRunner pid=976)[0m   warnings.warn(
+[36m(TaskRunner pid=976)[0m Using dataset class: RLHFDataset
+[36m(TaskRunner pid=976)[0m 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 8 examples [00:00, 475.69 examples/s]
+[36m(TaskRunner pid=976)[0m dataset len: 8
+[36m(TaskRunner pid=976)[0m Using dataset class: RLHFDataset
+[36m(TaskRunner pid=976)[0m 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 135 examples [00:00, 33770.56 examples/s]
+[36m(TaskRunner pid=976)[0m DeprecationWarning: `ray.state.available_resources_per_node` is a private attribute and access will be removed in a future Ray version.
+[36m(TaskRunner pid=976)[0m dataset len: 135
+[36m(TaskRunner pid=976)[0m WARNING: val_batch_size is deprecated. Validation datasets are sent to inference engines as a whole batch, which will schedule the memory themselves.
+[36m(TaskRunner pid=976)[0m [validate_config] All configuration checks passed successfully!
+[36m(TaskRunner pid=976)[0m Size of train dataloader: 1, Size of val dataloader: 1
+[36m(TaskRunner pid=976)[0m Total training steps: 20
+[36m(TaskRunner pid=976)[0m colocated worker base class <class 'verl.single_controller.base.worker.Worker'>
+[36m(TaskRunner pid=976)[0m WARNING:2026-12-15 12:27:40,246:Waiting for register center actor EnI7Oh_register_center to be ready. Elapsed time: 0 seconds out of 300 seconds.
+[36m(pid=1256)[0m /tmp/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.3. Please upgrade to Transformers >= 5.6.
+[36m(pid=1256)[0m   warnings.warn(
+[36m(pid=1344)[0m /tmp/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.3. Please upgrade to Transformers >= 5.6.
+[36m(pid=1344)[0m   warnings.warn(
+[36m(WorkerDict pid=1256)[0m [Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[36m(WorkerDict pid=1344)[0m /tmp/verl-agent/verl/utils/tokenizer.py:30: UserWarning: tokenizer.pad_token_id is None. Now set to 50256
+[36m(WorkerDict pid=1344)[0m   warnings.warn(f"tokenizer.pad_token_id is None. Now set to {tokenizer.eos_token_id}", stacklevel=1)
+[36m(WorkerDict pid=1256)[0m Model config after override: GPT2Config {
+[36m(WorkerDict pid=1256)[0m   "activation_function": "gelu_new",
+[36m(WorkerDict pid=1256)[0m   "architectures": [
+[36m(WorkerDict pid=1256)[0m     "GPT2LMHeadModel"
+[36m(WorkerDict pid=1256)[0m   ],
+[36m(WorkerDict pid=1256)[0m   "attn_pdrop": 0.0,
+[36m(WorkerDict pid=1256)[0m   "bos_token_id": 50256,
+[36m(WorkerDict pid=1256)[0m   "dtype": "float32",
+[36m(WorkerDict pid=1256)[0m   "embd_pdrop": 0.0,
+[36m(WorkerDict pid=1256)[0m   "eos_token_id": 50256,
+[36m(WorkerDict pid=1256)[0m   "initializer_range": 0.02,
+[36m(WorkerDict pid=1256)[0m   "layer_norm_epsilon": 1e-05,
+[36m(WorkerDict pid=1256)[0m   "model_type": "gpt2",
+[36m(WorkerDict pid=1256)[0m   "n_ctx": 1024,
+[36m(WorkerDict pid=1256)[0m   "n_embd": 96,
+[36m(WorkerDict pid=1256)[0m   "n_head": 3,
+[36m(WorkerDict pid=1256)[0m   "n_inner": null,
+[36m(WorkerDict pid=1256)[0m   "n_layer": 6,
+[36m(WorkerDict pid=1256)[0m   "n_positions": 1024,
+[36m(WorkerDict pid=1256)[0m   "pad_token_id": 50256,
+[36m(WorkerDict pid=1256)[0m   "reorder_and_upcast_attn": false,
+[36m(WorkerDict pid=1256)[0m   "resid_pdrop": 0.0,
+[36m(WorkerDict pid=1256)[0m   "scale_attn_by_inverse_layer_idx": false,
+[36m(WorkerDict pid=1256)[0m   "scale_attn_weights": true,
+[36m(WorkerDict pid=1256)[0m   "summary_activation": null,
+[36m(WorkerDict pid=1256)[0m   "summary_first_dropout": 0.1,
+[36m(WorkerDict pid=1256)[0m   "summary_proj_to_labels": true,
+[36m(WorkerDict pid=1256)[0m   "summary_type": "cls_index",
+[36m(WorkerDict pid=1256)[0m   "summary_use_proj": true,
+[36m(WorkerDict pid=1256)[0m   "transformers_version": "4.57.3",
+[36m(WorkerDict pid=1256)[0m   "use_cache": true,
+[36m(WorkerDict pid=1256)[0m   "vocab_size": 50257
+[36m(WorkerDict pid=1256)[0m }
+[36m(WorkerDict pid=1256)[0m 
+[36m(WorkerDict pid=1344)[0m `torch_dtype` is deprecated! Use `dtype` instead!
+[36m(WorkerDict pid=1344)[0m Skipping monkey patch for GPT2LMHeadModel as use_fused_kernels is False or fused_kernels_backend is None
+[36m(WorkerDict pid=1256)[0m GPT2LMHeadModel contains 5.59M parameters
+[36m(WorkerDict pid=1256)[0m wrap_policy: functools.partial(<function _or_policy at 0x7b0852dbade0>, policies=[functools.partial(<function transformer_auto_wrap_policy at 0x7b0852dbaca0>, transformer_layer_cls={<class 'transformers.models.gpt2.modeling_gpt2.GPT2Block'>})])
+[36m(WorkerDict pid=1256)[0m NCCL version 2.27.3+cuda12.9
+[36m(WorkerDict pid=1256)[0m Actor use_remove_padding=False
+[36m(WorkerDict pid=1256)[0m Actor use_fused_kernels=False
+[36m(WorkerDict pid=1256)[0m Model config after override: GPT2Config {
+[36m(WorkerDict pid=1256)[0m   "activation_function": "gelu_new",
+[36m(WorkerDict pid=1256)[0m   "architectures": [
+[36m(WorkerDict pid=1256)[0m     "GPT2LMHeadModel"
+[36m(WorkerDict pid=1256)[0m   ],
+[36m(WorkerDict pid=1256)[0m   "attn_pdrop": 0.0,
+[36m(WorkerDict pid=1256)[0m   "bos_token_id": 50256,
+[36m(WorkerDict pid=1256)[0m   "dtype": "float32",
+[36m(WorkerDict pid=1256)[0m   "embd_pdrop": 0.0,
+[36m(WorkerDict pid=1256)[0m   "eos_token_id": 50256,
+[36m(WorkerDict pid=1256)[0m   "initializer_range": 0.02,
+[36m(WorkerDict pid=1256)[0m   "layer_norm_epsilon": 1e-05,
+[36m(WorkerDict pid=1256)[0m   "model_type": "gpt2",
+[36m(WorkerDict pid=1256)[0m   "n_ctx": 1024,
+[36m(WorkerDict pid=1256)[0m   "n_embd": 96,
+[36m(WorkerDict pid=1256)[0m   "n_head": 3,
+[36m(WorkerDict pid=1256)[0m   "n_inner": null,
+[36m(WorkerDict pid=1256)[0m   "n_layer": 6,
+[36m(WorkerDict pid=1256)[0m   "n_positions": 1024,
+[36m(WorkerDict pid=1256)[0m   "pad_token_id": 50256,
+[36m(WorkerDict pid=1256)[0m   "reorder_and_upcast_attn": false,
+[36m(WorkerDict pid=1256)[0m   "resid_pdrop": 0.0,
+[36m(WorkerDict pid=1256)[0m   "scale_attn_by_inverse_layer_idx": false,
+[36m(WorkerDict pid=1256)[0m   "scale_attn_weights": true,
+[36m(WorkerDict pid=1256)[0m   "summary_activation": null,
+[36m(WorkerDict pid=1256)[0m   "summary_first_dropout": 0.1,
+[36m(WorkerDict pid=1256)[0m   "summary_proj_to_labels": true,
+[36m(WorkerDict pid=1256)[0m   "summary_type": "cls_index",
+[36m(WorkerDict pid=1256)[0m   "summary_use_proj": true,
+[36m(WorkerDict pid=1256)[0m   "transformers_version": "4.57.3",
+[36m(WorkerDict pid=1256)[0m   "use_cache": true,
+[36m(WorkerDict pid=1256)[0m   "vocab_size": 50257
+[36m(WorkerDict pid=1256)[0m }
+[36m(WorkerDict pid=1256)[0m 
+[36m(WorkerDict pid=1256)[0m GPT2LMHeadModel contains 5.59M parameters
+[36m(WorkerDict pid=1256)[0m Total steps: 20, num_warmup_steps: 0
+[36m(WorkerDict pid=1344)[0m /tmp/verl-agent/verl/utils/tokenizer.py:30: UserWarning: tokenizer.pad_token_id is None. Now set to 50256[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(WorkerDict pid=1344)[0m   warnings.warn(f"tokenizer.pad_token_id is None. Now set to {tokenizer.eos_token_id}", stacklevel=1)[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1256)[0m `torch_dtype` is deprecated! Use `dtype` instead![32m [repeated 2x across cluster][0m
+[36m(WorkerDict pid=1256)[0m ERROR 12-15 12:28:15 [fa_utils.py:57] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+[36m(WorkerDict pid=1344)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0[32m [repeated 5x across cluster][0m
+[36m(WorkerDict pid=1344)[0m Skipping monkey patch for GPT2LMHeadModel as use_fused_kernels is False or fused_kernels_backend is None[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1344)[0m wrap_policy: functools.partial(<function _or_policy at 0x7d999b2b2de0>, policies=[functools.partial(<function transformer_auto_wrap_policy at 0x7d999b2b2ca0>, transformer_layer_cls={<class 'transformers.models.gpt2.modeling_gpt2.GPT2Block'>})])[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1344)[0m Actor use_remove_padding=False[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1344)[0m Actor use_fused_kernels=False[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1344)[0m Total steps: 20, num_warmup_steps: 0
+[36m(WorkerDict pid=1256)[0m WARNING 12-15 12:28:17 [topk_topp_sampler.py:66] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[36m(WorkerDict pid=1256)[0m [rank0]:W1215 12:28:24.169000 1256 torch/_inductor/utils.py:1436] [0/0] Not enough SMs to use max_autotune_gemm mode
+[36m(WorkerDict pid=1344)[0m `torch_dtype` is deprecated! Use `dtype` instead!
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/67 [00:00<?, ?it/s]
+[36m(WorkerDict pid=1344)[0m [rank1]:W1215 12:28:24.131000 1344 torch/_inductor/utils.py:1436] [0/0] Not enough SMs to use max_autotune_gemm mode
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  15%|█▍        | 10/67 [00:00<00:00, 98.44it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  31%|███▏      | 21/67 [00:00<00:00, 103.45it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  48%|████▊     | 32/67 [00:00<00:00, 102.33it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  64%|██████▍   | 43/67 [00:00<00:00, 100.71it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  81%|████████  | 54/67 [00:00<00:00, 98.79it/s] 
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  96%|█████████▌| 64/67 [00:00<00:00, 92.96it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 67/67 [00:00<00:00, 89.13it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/67 [00:00<?, ?it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (decode, FULL):   1%|▏         | 1/67 [00:01<01:34,  1.42s/it]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (decode, FULL):   3%|▎         | 2/67 [00:01<00:56,  1.16it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (decode, FULL):  15%|█▍        | 10/67 [00:01<00:07,  8.12it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (decode, FULL):  27%|██▋       | 18/67 [00:02<00:03, 16.16it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (decode, FULL):  39%|███▉      | 26/67 [00:02<00:01, 24.93it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (decode, FULL):  51%|█████     | 34/67 [00:02<00:00, 33.89it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (decode, FULL):  63%|██████▎   | 42/67 [00:02<00:00, 42.59it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (decode, FULL):  75%|███████▍  | 50/67 [00:02<00:00, 50.55it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (decode, FULL):  88%|████████▊ | 59/67 [00:02<00:00, 58.48it/s]
+[36m(WorkerDict pid=1256)[0m 
+Capturing CUDA graphs (decode, FULL): 100%|██████████| 67/67 [00:05<00:00,  7.08it/s]
+Capturing CUDA graphs (decode, FULL): 100%|██████████| 67/67 [00:05<00:00, 11.22it/s]
+[36m(WorkerDict pid=1256)[0m kwargs: {'n': 1, 'logprobs': 0, 'max_tokens': 72, 'detokenize': False, 'temperature': 1.0, 'top_k': -1, 'top_p': 1, 'ignore_eos': False}
+[36m(WorkerDict pid=1256)[0m Only support config type of {'glm4v', 'seed_oss', 'qwen3_vl', 'llama', 'deepseek_v3', 'qwen2_5_vl', 'minicpmo', 'qwen3_moe', 'qwen2_vl', 'minicpmv', 'mistral', 'qwen2_moe', 'gemma3_text', 'qwen3', 'qwen2', 'apertus', 'qwen3_vl_moe'}, but got gpt2. MFU will always be zero.
+[36m(WorkerDict pid=1344)[0m ERROR 12-15 12:28:15 [fa_utils.py:57] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+[36m(WorkerDict pid=1344)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0[32m [repeated 12x across cluster][0m
+[36m(WorkerDict pid=1344)[0m WARNING 12-15 12:28:17 [topk_topp_sampler.py:66] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[36m(WorkerDict pid=1256)[0m /tmp/venv/lib/python3.12/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py:678: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .
+[36m(WorkerDict pid=1256)[0m   warnings.warn(
+[36m(WorkerDict pid=1344)[0m Only support config type of {'qwen2_moe', 'qwen3_vl_moe', 'deepseek_v3', 'minicpmv', 'minicpmo', 'qwen3', 'apertus', 'glm4v', 'qwen2', 'mistral', 'qwen3_moe', 'qwen2_vl', 'seed_oss', 'gemma3_text', 'llama', 'qwen3_vl', 'qwen2_5_vl'}, but got gpt2. MFU will always be zero.
+[36m(TaskRunner pid=976)[0m Saving tensorboard log to /kaggle/working/runs/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/tb/verl.
+[36m(TaskRunner pid=976)[0m Using LocalLogger is deprecated. The constructor API will change 
+[36m(TaskRunner pid=976)[0m Checkpoint tracker file does not exist: %s /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/latest_checkpointed_iteration.txt
+[36m(TaskRunner pid=976)[0m Training from scratch
+[36m(TaskRunner pid=976)[0m test_gen_batch meta info: {'eos_token_id': 50256, 'pad_token_id': 50256, 'recompute_log_prob': False, 'do_sample': True, 'validate': True}
+[36m(TaskRunner pid=976)[0m [craftax] val rollout finished after 150 game steps and 188 s (the games 118 s = 0.79 s per step, everything else 70 s = 0.46 s per step), 45 games, mean stages 2.87, mean team return 5.36, diamonds 0
+[36m(WorkerDict pid=1344)[0m kwargs: {'n': 1, 'logprobs': 0, 'max_tokens': 72, 'detokenize': False, 'temperature': 1.0, 'top_k': -1, 'top_p': 1, 'ignore_eos': False}
+[36m(TaskRunner pid=976)[0m validation generation end
+[36m(TaskRunner pid=976)[0m [text][prompt] <role> gatherer <task> mine a diamond <step> 23
+[36m(TaskRunner pid=976)[0m <me> pos 2 8 face up front grass table near no hp 9 en 9
+[36m(TaskRunner pid=976)[0m <inv> wood 0 stone 0 coal 0 iron 0 diamond 0 pick 0 sword 0
+[36m(TaskRunner pid=976)[0m <need> next goal wooden pickaxe
+[36m(TaskRunner pid=976)[0m <map>
+[36m(TaskRunner pid=976)[0m  .. .. .. .. .. .. ..
+[36m(TaskRunner pid=976)[0m  . . . T . . .
+[36m(TaskRunner pid=976)[0m  . . T c . . .
+[36m(TaskRunner pid=976)[0m  . . . 0 . . .
+[36m(TaskRunner pid=976)[0m  . . . . . c .
+[36m(TaskRunner pid=976)[0m  T . . . . . .
+[36m(TaskRunner pid=976)[0m  T . . . . . .
+[36m(TaskRunner pid=976)[0m <near> tree 2 up
+[36m(TaskRunner pid=976)[0m <seen> tree (0,8) 2, (1,7) 2, (4,5) 5, (0,4) 6, (5,5) 6, (5,12) 7 | stone (5,4) 7, (6,4) 8, (7,4) 9, (8,4) 10
+[36m(TaskRunner pid=976)[0m <grid> 16x16, ? unseen, digits are agents
+[36m(TaskRunner pid=976)[0m    0000000000111111
+[36m(TaskRunner pid=976)[0m    0123456789012345
+[36m(TaskRunner pid=976)[0m  0 ????T...T...????
+[36m(TaskRunner pid=976)[0m  1 ????...T....????
+[36m(TaskRunner pid=976)[0m  2 ????....0...????
+[36m(TaskRunner pid=976)[0m  3 ????........????
+[36m(TaskRunner pid=976)[0m  4 ????,T.......???
+[36m(TaskRunner pid=976)[0m  5 ????ST......T???
+[36m(TaskRunner pid=976)[0m  6 ????S.......T???
+[36m(TaskRunner pid=976)[0m  7 ????ST.......???
+[36m(TaskRunner pid=976)[0m  8 ????S........???
+[36m(TaskRunner pid=976)[0m  9 ????S.T......???
+[36m(TaskRunner pid=976)[0m 10 ????pTT..T...???
+[36m(TaskRunner pid=976)[0m 11 ?????,......????
+[36m(TaskRunner pid=976)[0m 12 ????????????????
+[36m(TaskRunner pid=976)[0m 13 ????????????????
+[36m(TaskRunner pid=976)[0m 14 ????????????????
+[36m(TaskRunner pid=976)[0m 15 ????????????????
+[36m(TaskRunner pid=976)[0m <ask> you want pickaxe (6 steps left), agent_2 wants wood (1 steps left)
+[36m(TaskRunner pid=976)[0m <talk> 14 you to agent_2 Here is 1 wood. I am heading to the trees at (6,9) for the table. | 15 you to agent_2 ask pickaxe I am heading to the wooden pickaxe. Please give me the wooden pickaxe now so I can mine stone and coal. | 17 you to agent_2 ask pickaxe Here is 1 wood. 7 stone for the table. | 18 you to agent_2 ask pickaxe I am facing tree now. Please give me the wooden pickaxe so I can mine stone. | 19 agent_2 to you I have 2 wood. I need 1 more wood to make the table and 1 more wood. Please give me 1 wood.
+[36m(TaskRunner pid=976)[0m <last> 18 down, you moved to (5,7) | 19 up, you moved to (4,7) | 20 up, you moved to (3,7) | 21 right, you moved to (3,8) | 22 up, you moved to (2,8)
+[36m(TaskRunner pid=976)[0m ### action
+[36m(TaskRunner pid=976)[0m 
+[36m(TaskRunner pid=976)[0m [text][response] act right<|endoftext|>
+[36m(TaskRunner pid=976)[0m [text][score] 5.3
+[36m(TaskRunner pid=976)[0m 
+Training Progress:   0%|          | 0/20 [00:00<?, ?it/s]
+[36m(WorkerDict pid=1344)[0m /tmp/venv/lib/python3.12/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py:678: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .
+[36m(WorkerDict pid=1344)[0m   warnings.warn(
+[36m(TaskRunner pid=976)[0m ("Initial validation metrics: {'val/text/test_score': "
+[36m(TaskRunner pid=976)[0m  "np.float64(5.355480982988828), 'val/text/tool_call_count/mean': "
+[36m(TaskRunner pid=976)[0m  "np.float64(0.0), 'val/success_rate': np.float64(0.0)}")
+[36m(TaskRunner pid=976)[0m step:0 - val/text/test_score:5.355 - val/text/tool_call_count/mean:0.000 - val/success_rate:0.000
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 220 s (the games 123 s = 0.82 s per step, everything else 97 s = 0.64 s per step), 80 games, mean stages 2.61, mean team return 4.86, diamonds 0
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_1
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_1/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_1/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_1/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:   5%|▌         | 1/20 [07:30<2:22:40, 450.57s/it]
+[36m(TaskRunner pid=976)[0m step:1 - global_seqlen/min:6636104.000 - global_seqlen/max:6975944.000 - global_seqlen/minmax_diff:339840.000 - global_seqlen/balanced_min:6806024.000 - global_seqlen/balanced_max:6806024.000 - global_seqlen/mean:6806024.000 - actor/entropy_loss:0.982 - training/rollout_probs_diff_max:0.933 - training/rollout_probs_diff_mean:0.043 - training/rollout_probs_diff_std:0.062 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:375062.000 - qsampler/logrho_mean:-0.089 - qsampler/logrho_std:0.582 - qsampler/logrho_abs_mean:0.220 - qsampler/logrho_abs_p99:2.981 - qsampler/share_shifted_0.05:0.508 - qsampler/kl_sampler_learner_k3:0.090 - qsampler/rho_max:49.850 - qsampler/share_rho_above_C:0.016 - explore/action_token_share:0.192 - explore/n_action_tokens:71946.000 - explore/action_surprisal_sampler:0.494 - explore/action_surprisal_learner:0.509 - explore/say_surprisal_sampler:1.385 - explore/say_surprisal_learner:1.501 - explore/action_seq_entropy:1.703 - explore/action_seq_distinct:0.008 - qsampler/tis_weight_mean:0.987 - actor/kl_loss:0.001 - actor/kl_coef:0.010 - actor/pg_loss:-0.005 - actor/pg_clipfrac:0.002 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.376 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.032 - perf/max_memory_reserved_gb:15.215 - perf/cpu_memory_used_gb:23.573 - actor/lr:0.000 - training/global_step:1.000 - training/epoch:0.000 - critic/score/mean:4.890 - critic/score/max:12.600 - critic/score/min:-1.000 - critic/rewards/mean:4.890 - critic/rewards/max:12.600 - critic/rewards/min:-1.000 - critic/advantages/mean:0.022 - critic/advantages/max:1.996 - critic/advantages/min:-1.790 - critic/returns/mean:0.022 - critic/returns/max:1.996 - critic/returns/min:-1.790 - response_length/mean:10.502 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:370.659 - prompt_length/max:747.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:4.862 - episode/reward/max:12.600 - episode/reward/min:-1.000 - episode/length/mean:148.750 - episode/length/max:150.000 - episode/length/min:118.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:248.129 - timing_s/reward:13.022 - timing_s/old_log_prob:44.132 - timing_s/ref:26.614 - timing_s/adv:0.695 - timing_s/update_actor:113.755 - timing_s/save_checkpoint:0.207 - timing_s/step:450.432 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.662 - perf/total_num_tokens:13612048.000 - perf/time_per_step:450.432 - perf/throughput:15109.999
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 190 s (the games 89 s = 0.59 s per step, everything else 101 s = 0.67 s per step), 80 games, mean stages 2.40, mean team return 4.56, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_1/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_1/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_1/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_2
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_2/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_2/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_2/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  10%|█         | 2/20 [14:02<2:04:54, 416.35s/it]
+[36m(TaskRunner pid=976)[0m step:2 - global_seqlen/min:6653472.000 - global_seqlen/max:6685217.000 - global_seqlen/minmax_diff:31745.000 - global_seqlen/balanced_min:6669344.000 - global_seqlen/balanced_max:6669345.000 - global_seqlen/mean:6669344.500 - actor/entropy_loss:0.962 - training/rollout_probs_diff_max:0.867 - training/rollout_probs_diff_mean:0.044 - training/rollout_probs_diff_std:0.063 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:360276.000 - qsampler/logrho_mean:-0.090 - qsampler/logrho_std:0.577 - qsampler/logrho_abs_mean:0.220 - qsampler/logrho_abs_p99:2.988 - qsampler/share_shifted_0.05:0.509 - qsampler/kl_sampler_learner_k3:0.090 - qsampler/rho_max:133.600 - qsampler/share_rho_above_C:0.016 - explore/action_token_share:0.200 - explore/n_action_tokens:71961.000 - explore/action_surprisal_sampler:0.471 - explore/action_surprisal_learner:0.487 - explore/say_surprisal_sampler:1.372 - explore/say_surprisal_learner:1.484 - explore/action_seq_entropy:1.589 - explore/action_seq_distinct:0.008 - qsampler/tis_weight_mean:0.986 - actor/kl_loss:0.001 - actor/kl_coef:0.010 - actor/pg_loss:-0.009 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.001 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.363 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.067 - perf/max_memory_reserved_gb:15.246 - perf/cpu_memory_used_gb:23.853 - actor/lr:0.000 - training/global_step:2.000 - training/epoch:1.000 - critic/score/mean:4.590 - critic/score/max:14.000 - critic/score/min:-0.700 - critic/rewards/mean:4.590 - critic/rewards/max:14.000 - critic/rewards/min:-0.700 - critic/advantages/mean:0.020 - critic/advantages/max:2.071 - critic/advantages/min:-2.073 - critic/returns/mean:0.020 - critic/returns/max:2.071 - critic/returns/min:-2.073 - response_length/mean:10.125 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:364.726 - prompt_length/max:759.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:4.560 - episode/reward/max:14.000 - episode/reward/min:-0.700 - episode/length/mean:147.975 - episode/length/max:150.000 - episode/length/min:103.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:192.794 - timing_s/reward:12.912 - timing_s/old_log_prob:42.955 - timing_s/ref:26.403 - timing_s/adv:0.679 - timing_s/update_actor:112.588 - timing_s/save_checkpoint:0.167 - timing_s/step:392.186 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.535 - perf/total_num_tokens:13338689.000 - perf/time_per_step:392.186 - perf/throughput:17005.558
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 195 s (the games 90 s = 0.60 s per step, everything else 106 s = 0.71 s per step), 80 games, mean stages 3.09, mean team return 5.50, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_2/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_2/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_2/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_3
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_3/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_3/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_3/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  15%|█▌        | 3/20 [20:44<1:56:05, 409.75s/it]
+[36m(TaskRunner pid=976)[0m step:3 - global_seqlen/min:6853798.000 - global_seqlen/max:7053460.000 - global_seqlen/minmax_diff:199662.000 - global_seqlen/balanced_min:6953629.000 - global_seqlen/balanced_max:6953629.000 - global_seqlen/mean:6953629.000 - actor/entropy_loss:0.989 - training/rollout_probs_diff_max:0.786 - training/rollout_probs_diff_mean:0.043 - training/rollout_probs_diff_std:0.062 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:405527.000 - qsampler/logrho_mean:-0.091 - qsampler/logrho_std:0.578 - qsampler/logrho_abs_mean:0.221 - qsampler/logrho_abs_p99:2.935 - qsampler/share_shifted_0.05:0.515 - qsampler/kl_sampler_learner_k3:0.090 - qsampler/rho_max:84.388 - qsampler/share_rho_above_C:0.016 - explore/action_token_share:0.186 - explore/n_action_tokens:75227.000 - explore/action_surprisal_sampler:0.511 - explore/action_surprisal_learner:0.531 - explore/say_surprisal_sampler:1.369 - explore/say_surprisal_learner:1.484 - explore/action_seq_entropy:1.703 - explore/action_seq_distinct:0.011 - qsampler/tis_weight_mean:0.985 - actor/kl_loss:0.002 - actor/kl_coef:0.010 - actor/pg_loss:-0.008 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.353 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.183 - perf/max_memory_reserved_gb:15.682 - perf/cpu_memory_used_gb:23.862 - actor/lr:0.000 - training/global_step:3.000 - training/epoch:2.000 - critic/score/mean:5.509 - critic/score/max:12.700 - critic/score/min:-1.400 - critic/rewards/mean:5.509 - critic/rewards/max:12.700 - critic/rewards/min:-1.400 - critic/advantages/mean:-0.011 - critic/advantages/max:2.034 - critic/advantages/min:-2.209 - critic/returns/mean:-0.011 - critic/returns/max:2.034 - critic/returns/min:-2.209 - response_length/mean:11.315 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:376.722 - prompt_length/max:784.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:5.499 - episode/reward/max:12.700 - episode/reward/min:-1.400 - episode/length/mean:149.125 - episode/length/max:150.000 - episode/length/min:113.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:198.604 - timing_s/reward:13.256 - timing_s/old_log_prob:43.590 - timing_s/ref:26.746 - timing_s/adv:0.689 - timing_s/update_actor:114.493 - timing_s/save_checkpoint:0.218 - timing_s/step:401.687 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.490 - perf/total_num_tokens:13907258.000 - perf/time_per_step:401.687 - perf/throughput:17311.051
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 195 s (the games 89 s = 0.60 s per step, everything else 106 s = 0.71 s per step), 80 games, mean stages 2.61, mean team return 4.59, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_3/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_3/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_3/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_4
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_4/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_4/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_4/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m step:4 - global_seqlen/min:6915108.000 - global_seqlen/max:7060860.000 - global_seqlen/minmax_diff:145752.000 - global_seqlen/balanced_min:6987984.000 - global_seqlen/balanced_max:6987984.000 - global_seqlen/mean:6987984.000 - actor/entropy_loss:1.039 - training/rollout_probs_diff_max:0.828 - training/rollout_probs_diff_mean:0.043 - training/rollout_probs_diff_std:0.062 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:413332.000 - qsampler/logrho_mean:-0.093 - qsampler/logrho_std:0.590 - qsampler/logrho_abs_mean:0.228 - qsampler/logrho_abs_p99:3.073 - qsampler/share_shifted_0.05:0.524 - qsampler/kl_sampler_learner_k3:0.093 - qsampler/rho_max:125.241 - qsampler/share_rho_above_C:0.017 - explore/action_token_share:0.181 - explore/n_action_tokens:74734.000 - explore/action_surprisal_sampler:0.529 - explore/action_surprisal_learner:0.548 - explore/say_surprisal_sampler:1.426 - explore/say_surprisal_learner:1.543 - explore/action_seq_entropy:1.712 - explore/action_seq_distinct:0.011 - qsampler/tis_weight_mean:0.986 - actor/kl_loss:0.002 - actor/kl_coef:0.010 - actor/pg_loss:-0.012 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.001 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.355 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.183 - perf/max_memory_reserved_gb:15.682 - perf/cpu_memory_used_gb:23.941 - actor/lr:0.000 - training/global_step:4.000 - training/epoch:3.000 - critic/score/mean:4.598 - critic/score/max:9.600 - critic/score/min:-0.200 - critic/rewards/mean:4.598 - critic/rewards/max:9.600 - critic/rewards/min:-0.200 - critic/advantages/mean:0.013 - critic/advantages/max:2.439 - critic/advantages/min:-1.988 - critic/returns/mean:0.013 - critic/returns/max:2.439 - critic/returns/min:-1.988 - response_length/mean:11.533 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:378.422 - prompt_length/max:748.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:4.594 - episode/reward/max:9.600 - episode/reward/min:-0.200 - episode/length/mean:148.925 - episode/length/max:150.000 - episode/length/min:84.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:198.531 - timing_s/reward:13.556 - timing_s/old_log_prob:43.797 - timing_s/ref:26.683 - timing_s/adv:0.676 - timing_s/update_actor:114.270 - timing_s/save_checkpoint:0.177 - timing_s/step:401.814 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.480 - perf/total_num_tokens:13975968.000 - perf/time_per_step:401.814 - perf/throughput:17391.099
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  20%|██        | 4/20 [27:26<1:48:27, 406.70s/it]
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 187 s (the games 88 s = 0.58 s per step, everything else 100 s = 0.66 s per step), 80 games, mean stages 2.77, mean team return 5.15, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_4/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_4/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_4/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m test_gen_batch meta info: {'eos_token_id': 50256, 'pad_token_id': 50256, 'recompute_log_prob': False, 'do_sample': True, 'validate': True}
+[36m(TaskRunner pid=976)[0m [craftax] val rollout finished after 150 game steps and 176 s (the games 103 s = 0.69 s per step, everything else 73 s = 0.48 s per step), 45 games, mean stages 3.13, mean team return 5.66, diamonds 0
+[36m(TaskRunner pid=976)[0m validation generation end
+[36m(TaskRunner pid=976)[0m [text][prompt] <role> gatherer <task> mine a diamond <step> 2
+[36m(TaskRunner pid=976)[0m <me> pos 8 6 face left front grass table near no hp 9 en 9
+[36m(TaskRunner pid=976)[0m <inv> wood 0 stone 0 coal 0 iron 0 diamond 0 pick 0 sword 0
+[36m(TaskRunner pid=976)[0m <need> next goal wooden pickaxe
+[36m(TaskRunner pid=976)[0m <map>
+[36m(TaskRunner pid=976)[0m  p S T . T . .
+[36m(TaskRunner pid=976)[0m  p S . . . . .
+[36m(TaskRunner pid=976)[0m  p S T . . . .
+[36m(TaskRunner pid=976)[0m  p S . 0 . . .
+[36m(TaskRunner pid=976)[0m  p S . T 2 . .
+[36m(TaskRunner pid=976)[0m  p p T T . . T
+[36m(TaskRunner pid=976)[0m  p p , . . . .
+[36m(TaskRunner pid=976)[0m <near> tree 1 down (next to you) | stone 2 left
+[36m(TaskRunner pid=976)[0m <seen> tree (9,6) 1, (7,5) 2, (10,6) 2, (10,5) 3, (5,5) 4, (5,7) 4 | stone (8,4) 2, (7,4) 3, (9,4) 3, (6,4) 4
+[36m(TaskRunner pid=976)[0m <grid> 16x16, ? unseen, digits are agents
+[36m(TaskRunner pid=976)[0m    0000000000111111
+[36m(TaskRunner pid=976)[0m    0123456789012345
+[36m(TaskRunner pid=976)[0m  0 ????????????????
+[36m(TaskRunner pid=976)[0m  1 ????????????????
+[36m(TaskRunner pid=976)[0m  2 ????????????????
+[36m(TaskRunner pid=976)[0m  3 ????????????????
+[36m(TaskRunner pid=976)[0m  4 ????????????????
+[36m(TaskRunner pid=976)[0m  5 ???pST.T....????
+[36m(TaskRunner pid=976)[0m  6 ???pS.......????
+[36m(TaskRunner pid=976)[0m  7 ???pST......????
+[36m(TaskRunner pid=976)[0m  8 ???pS.0.....????
+[36m(TaskRunner pid=976)[0m  9 ???pS.T2....????
+[36m(TaskRunner pid=976)[0m 10 ???ppTT..T..????
+[36m(TaskRunner pid=976)[0m 11 ???pp,......????
+[36m(TaskRunner pid=976)[0m 12 ????????????????
+[36m(TaskRunner pid=976)[0m 13 ????????????????
+[36m(TaskRunner pid=976)[0m 14 ????????????????
+[36m(TaskRunner pid=976)[0m 15 ????????????????
+[36m(TaskRunner pid=976)[0m <ask> agent_1 wants sword (9 steps left), agent_2 wants wood (9 steps left)
+[36m(TaskRunner pid=976)[0m <talk> 0 agent_2 to you ask wood I need 5 wood to start crafting. Please gather and give me wood.
+[36m(TaskRunner pid=976)[0m <last> 0 left, you moved to (8,7) | 1 left, you moved to (8,6)
+[36m(TaskRunner pid=976)[0m ### action
+[36m(TaskRunner pid=976)[0m 
+[36m(TaskRunner pid=976)[0m [text][response] act up<|endoftext|>
+[36m(TaskRunner pid=976)[0m [text][score] 9.7
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_5
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_5/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_5/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_5/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  25%|██▌       | 5/20 [37:05<1:57:11, 468.79s/it]
+[36m(TaskRunner pid=976)[0m step:5 - global_seqlen/min:6587572.000 - global_seqlen/max:6796892.000 - global_seqlen/minmax_diff:209320.000 - global_seqlen/balanced_min:6692232.000 - global_seqlen/balanced_max:6692232.000 - global_seqlen/mean:6692232.000 - actor/entropy_loss:0.888 - training/rollout_probs_diff_max:0.831 - training/rollout_probs_diff_mean:0.043 - training/rollout_probs_diff_std:0.062 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:330931.000 - qsampler/logrho_mean:-0.078 - qsampler/logrho_std:0.532 - qsampler/logrho_abs_mean:0.199 - qsampler/logrho_abs_p99:2.397 - qsampler/share_shifted_0.05:0.486 - qsampler/kl_sampler_learner_k3:0.078 - qsampler/rho_max:140.033 - qsampler/share_rho_above_C:0.014 - explore/action_token_share:0.223 - explore/n_action_tokens:73767.000 - explore/action_surprisal_sampler:0.454 - explore/action_surprisal_learner:0.471 - explore/say_surprisal_sampler:1.297 - explore/say_surprisal_learner:1.394 - explore/action_seq_entropy:1.596 - explore/action_seq_distinct:0.008 - qsampler/tis_weight_mean:0.988 - actor/kl_loss:0.003 - actor/kl_coef:0.010 - actor/pg_loss:0.004 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.365 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.183 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.959 - actor/lr:0.000 - val/text/test_score:5.660 - val/text/tool_call_count/mean:0.000 - val/success_rate:0.000 - training/global_step:5.000 - training/epoch:4.000 - critic/score/mean:5.148 - critic/score/max:12.000 - critic/score/min:-1.400 - critic/rewards/mean:5.148 - critic/rewards/max:12.000 - critic/rewards/min:-1.400 - critic/advantages/mean:0.057 - critic/advantages/max:2.298 - critic/advantages/min:-2.247 - critic/returns/mean:0.057 - critic/returns/max:2.298 - critic/returns/min:-2.247 - response_length/mean:9.168 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:361.634 - prompt_length/max:781.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:5.146 - episode/reward/max:12.000 - episode/reward/min:-1.400 - episode/length/mean:149.975 - episode/length/max:150.000 - episode/length/min:148.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:190.449 - timing_s/reward:13.339 - timing_s/old_log_prob:43.513 - timing_s/ref:26.766 - timing_s/adv:0.718 - timing_s/update_actor:113.565 - timing_s/testing:185.828 - timing_s/save_checkpoint:0.185 - timing_s/step:578.667 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.575 - perf/total_num_tokens:13384464.000 - perf/time_per_step:578.667 - perf/throughput:11564.905
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 191 s (the games 90 s = 0.60 s per step, everything else 101 s = 0.68 s per step), 80 games, mean stages 2.64, mean team return 5.07, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_5/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_5/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_5/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_6
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_6/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_6/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_6/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  30%|███       | 6/20 [43:40<1:43:28, 443.46s/it]
+[36m(TaskRunner pid=976)[0m step:6 - global_seqlen/min:6729158.000 - global_seqlen/max:6747072.000 - global_seqlen/minmax_diff:17914.000 - global_seqlen/balanced_min:6738115.000 - global_seqlen/balanced_max:6738115.000 - global_seqlen/mean:6738115.000 - actor/entropy_loss:0.928 - training/rollout_probs_diff_max:0.847 - training/rollout_probs_diff_mean:0.044 - training/rollout_probs_diff_std:0.063 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:338190.000 - qsampler/logrho_mean:-0.083 - qsampler/logrho_std:0.553 - qsampler/logrho_abs_mean:0.211 - qsampler/logrho_abs_p99:2.630 - qsampler/share_shifted_0.05:0.504 - qsampler/kl_sampler_learner_k3:0.083 - qsampler/rho_max:34.967 - qsampler/share_rho_above_C:0.016 - explore/action_token_share:0.217 - explore/n_action_tokens:73443.000 - explore/action_surprisal_sampler:0.511 - explore/action_surprisal_learner:0.529 - explore/say_surprisal_sampler:1.335 - explore/say_surprisal_learner:1.441 - explore/action_seq_entropy:1.709 - explore/action_seq_distinct:0.010 - qsampler/tis_weight_mean:0.987 - actor/kl_loss:0.006 - actor/kl_coef:0.010 - actor/pg_loss:-0.009 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.001 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.369 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.903 - actor/lr:0.000 - training/global_step:6.000 - training/epoch:5.000 - critic/score/mean:5.093 - critic/score/max:12.800 - critic/score/min:-0.800 - critic/rewards/mean:5.093 - critic/rewards/max:12.800 - critic/rewards/min:-0.800 - critic/advantages/mean:0.057 - critic/advantages/max:2.528 - critic/advantages/min:-1.854 - critic/returns/mean:0.057 - critic/returns/max:2.528 - critic/returns/min:-1.854 - response_length/mean:9.470 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:367.889 - prompt_length/max:785.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:5.071 - episode/reward/max:12.800 - episode/reward/min:-0.800 - episode/length/mean:148.550 - episode/length/max:150.000 - episode/length/min:94.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:193.977 - timing_s/reward:12.759 - timing_s/old_log_prob:42.994 - timing_s/ref:26.322 - timing_s/adv:0.666 - timing_s/update_actor:113.103 - timing_s/save_checkpoint:0.169 - timing_s/step:394.091 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.574 - perf/total_num_tokens:13476230.000 - perf/time_per_step:394.091 - perf/throughput:17097.864
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 187 s (the games 86 s = 0.57 s per step, everything else 101 s = 0.68 s per step), 80 games, mean stages 2.95, mean team return 5.57, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_6/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_6/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_6/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_7
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_7/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_7/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_7/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  35%|███▌      | 7/20 [50:10<1:32:20, 426.17s/it]
+[36m(TaskRunner pid=976)[0m step:7 - global_seqlen/min:6600025.000 - global_seqlen/max:6664735.000 - global_seqlen/minmax_diff:64710.000 - global_seqlen/balanced_min:6632380.000 - global_seqlen/balanced_max:6632380.000 - global_seqlen/mean:6632380.000 - actor/entropy_loss:0.961 - training/rollout_probs_diff_max:0.949 - training/rollout_probs_diff_mean:0.044 - training/rollout_probs_diff_std:0.063 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:363505.000 - qsampler/logrho_mean:-0.088 - qsampler/logrho_std:0.572 - qsampler/logrho_abs_mean:0.217 - qsampler/logrho_abs_p99:2.928 - qsampler/share_shifted_0.05:0.510 - qsampler/kl_sampler_learner_k3:0.087 - qsampler/rho_max:41.012 - qsampler/share_rho_above_C:0.016 - explore/action_token_share:0.201 - explore/n_action_tokens:73201.000 - explore/action_surprisal_sampler:0.539 - explore/action_surprisal_learner:0.559 - explore/say_surprisal_sampler:1.353 - explore/say_surprisal_learner:1.462 - explore/action_seq_entropy:1.811 - explore/action_seq_distinct:0.011 - qsampler/tis_weight_mean:0.986 - actor/kl_loss:0.007 - actor/kl_coef:0.010 - actor/pg_loss:-0.020 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.366 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.850 - actor/lr:0.000 - training/global_step:7.000 - training/epoch:6.000 - critic/score/mean:5.640 - critic/score/max:13.600 - critic/score/min:-0.700 - critic/rewards/mean:5.640 - critic/rewards/max:13.600 - critic/rewards/min:-0.700 - critic/advantages/mean:0.036 - critic/advantages/max:2.335 - critic/advantages/min:-1.824 - critic/returns/mean:0.036 - critic/returns/max:2.335 - critic/returns/min:-1.824 - response_length/mean:10.289 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:365.185 - prompt_length/max:769.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:5.572 - episode/reward/max:13.600 - episode/reward/min:-0.700 - episode/length/mean:147.038 - episode/length/max:150.000 - episode/length/min:87.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:190.503 - timing_s/reward:13.769 - timing_s/old_log_prob:42.931 - timing_s/ref:26.070 - timing_s/adv:0.702 - timing_s/update_actor:112.092 - timing_s/save_checkpoint:0.175 - timing_s/step:390.355 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.524 - perf/total_num_tokens:13264760.000 - perf/time_per_step:390.355 - perf/throughput:16990.640
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 201 s (the games 92 s = 0.61 s per step, everything else 109 s = 0.72 s per step), 80 games, mean stages 2.75, mean team return 5.09, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_7/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_7/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_7/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_8
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_8/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_8/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_8/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  40%|████      | 8/20 [56:59<1:24:07, 420.67s/it]
+[36m(TaskRunner pid=976)[0m step:8 - global_seqlen/min:6905760.000 - global_seqlen/max:7249830.000 - global_seqlen/minmax_diff:344070.000 - global_seqlen/balanced_min:7077795.000 - global_seqlen/balanced_max:7077795.000 - global_seqlen/mean:7077795.000 - actor/entropy_loss:1.069 - training/rollout_probs_diff_max:0.874 - training/rollout_probs_diff_mean:0.046 - training/rollout_probs_diff_std:0.065 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:435187.000 - qsampler/logrho_mean:-0.108 - qsampler/logrho_std:0.633 - qsampler/logrho_abs_mean:0.248 - qsampler/logrho_abs_p99:3.392 - qsampler/share_shifted_0.05:0.545 - qsampler/kl_sampler_learner_k3:0.107 - qsampler/rho_max:237.888 - qsampler/share_rho_above_C:0.019 - explore/action_token_share:0.175 - explore/n_action_tokens:76318.000 - explore/action_surprisal_sampler:0.621 - explore/action_surprisal_learner:0.649 - explore/say_surprisal_sampler:1.468 - explore/say_surprisal_learner:1.601 - explore/action_seq_entropy:1.848 - explore/action_seq_distinct:0.016 - qsampler/tis_weight_mean:0.982 - actor/kl_loss:0.008 - actor/kl_coef:0.010 - actor/pg_loss:-0.027 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.366 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.908 - actor/lr:0.000 - training/global_step:8.000 - training/epoch:7.000 - critic/score/mean:5.101 - critic/score/max:13.800 - critic/score/min:0.800 - critic/rewards/mean:5.101 - critic/rewards/max:13.800 - critic/rewards/min:0.800 - critic/advantages/mean:-0.014 - critic/advantages/max:2.310 - critic/advantages/min:-1.826 - critic/returns/mean:-0.014 - critic/returns/max:2.310 - critic/returns/min:-1.826 - response_length/mean:12.142 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:382.824 - prompt_length/max:782.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:5.087 - episode/reward/max:13.800 - episode/reward/min:0.800 - episode/length/mean:149.262 - episode/length/max:150.000 - episode/length/min:100.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:203.913 - timing_s/reward:13.174 - timing_s/old_log_prob:44.049 - timing_s/ref:27.240 - timing_s/adv:0.729 - timing_s/update_actor:115.585 - timing_s/save_checkpoint:0.201 - timing_s/step:408.669 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.469 - perf/total_num_tokens:14155590.000 - perf/time_per_step:408.669 - perf/throughput:17319.143
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 193 s (the games 90 s = 0.60 s per step, everything else 104 s = 0.69 s per step), 80 games, mean stages 2.85, mean team return 5.17, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_8/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_8/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_8/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_9
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_9/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_9/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_9/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  45%|████▌     | 9/20 [1:03:38<1:15:54, 414.03s/it]
+[36m(TaskRunner pid=976)[0m step:9 - global_seqlen/min:6725396.000 - global_seqlen/max:6783967.000 - global_seqlen/minmax_diff:58571.000 - global_seqlen/balanced_min:6754681.000 - global_seqlen/balanced_max:6754682.000 - global_seqlen/mean:6754681.500 - actor/entropy_loss:0.950 - training/rollout_probs_diff_max:0.852 - training/rollout_probs_diff_mean:0.044 - training/rollout_probs_diff_std:0.063 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:349683.000 - qsampler/logrho_mean:-0.090 - qsampler/logrho_std:0.575 - qsampler/logrho_abs_mean:0.218 - qsampler/logrho_abs_p99:2.874 - qsampler/share_shifted_0.05:0.509 - qsampler/kl_sampler_learner_k3:0.088 - qsampler/rho_max:42.431 - qsampler/share_rho_above_C:0.016 - explore/action_token_share:0.210 - explore/n_action_tokens:73413.000 - explore/action_surprisal_sampler:0.491 - explore/action_surprisal_learner:0.507 - explore/say_surprisal_sampler:1.370 - explore/say_surprisal_learner:1.483 - explore/action_seq_entropy:1.687 - explore/action_seq_distinct:0.009 - qsampler/tis_weight_mean:0.985 - actor/kl_loss:0.007 - actor/kl_coef:0.010 - actor/pg_loss:-0.012 - actor/pg_clipfrac:0.002 - actor/ppo_kl:0.002 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.373 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.884 - actor/lr:0.000 - training/global_step:9.000 - training/epoch:8.000 - critic/score/mean:5.181 - critic/score/max:14.800 - critic/score/min:-1.500 - critic/rewards/mean:5.181 - critic/rewards/max:14.800 - critic/rewards/min:-1.500 - critic/advantages/mean:0.040 - critic/advantages/max:2.219 - critic/advantages/min:-2.117 - critic/returns/mean:0.040 - critic/returns/max:2.219 - critic/returns/min:-2.117 - response_length/mean:9.722 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:365.872 - prompt_length/max:765.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:5.172 - episode/reward/max:14.800 - episode/reward/min:-1.500 - episode/length/mean:149.488 - episode/length/max:150.000 - episode/length/min:128.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:196.655 - timing_s/reward:13.281 - timing_s/old_log_prob:43.688 - timing_s/ref:26.558 - timing_s/adv:0.711 - timing_s/update_actor:113.923 - timing_s/save_checkpoint:0.201 - timing_s/step:399.222 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.562 - perf/total_num_tokens:13509363.000 - perf/time_per_step:399.222 - perf/throughput:16919.604
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 200 s (the games 93 s = 0.62 s per step, everything else 107 s = 0.71 s per step), 80 games, mean stages 2.88, mean team return 5.25, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_9/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_9/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_9/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m test_gen_batch meta info: {'eos_token_id': 50256, 'pad_token_id': 50256, 'recompute_log_prob': False, 'do_sample': True, 'validate': True}
+[36m(TaskRunner pid=976)[0m [craftax] val rollout finished after 150 game steps and 178 s (the games 104 s = 0.69 s per step, everything else 74 s = 0.49 s per step), 45 games, mean stages 3.13, mean team return 5.80, diamonds 0
+[36m(TaskRunner pid=976)[0m validation generation end
+[36m(TaskRunner pid=976)[0m [text][prompt] <role> gatherer <task> mine a diamond <step> 8
+[36m(TaskRunner pid=976)[0m <me> pos 6 7 face left front grass table near no hp 9 en 9
+[36m(TaskRunner pid=976)[0m <inv> wood 0 stone 0 coal 0 iron 0 diamond 0 pick 0 sword 0
+[36m(TaskRunner pid=976)[0m <need> next goal wooden pickaxe
+[36m(TaskRunner pid=976)[0m <map>
+[36m(TaskRunner pid=976)[0m  . . . . . . .
+[36m(TaskRunner pid=976)[0m  , T T . T . .
+[36m(TaskRunner pid=976)[0m  S T . . . . .
+[36m(TaskRunner pid=976)[0m  S . . 0 . . .
+[36m(TaskRunner pid=976)[0m  S T . . . . .
+[36m(TaskRunner pid=976)[0m  S . . . . . .
+[36m(TaskRunner pid=976)[0m  S . T . 2 . .
+[36m(TaskRunner pid=976)[0m <near> tree 2 up and 1 left | stone 3 left
+[36m(TaskRunner pid=976)[0m <seen> tree (4,6) 3, (4,8) 3, (5,5) 3, (7,5) 3, (4,5) 4, (9,6) 4 | stone (6,4) 3, (5,4) 4, (7,4) 4, (8,4) 5
+[36m(TaskRunner pid=976)[0m <grid> 16x16, ? unseen, digits are agents
+[36m(TaskRunner pid=976)[0m    0000000000111111
+[36m(TaskRunner pid=976)[0m    0123456789012345
+[36m(TaskRunner pid=976)[0m  0 ????????????????
+[36m(TaskRunner pid=976)[0m  1 ????????????????
+[36m(TaskRunner pid=976)[0m  2 ????????????????
+[36m(TaskRunner pid=976)[0m  3 ????........????
+[36m(TaskRunner pid=976)[0m  4 ????,TT.T...????
+[36m(TaskRunner pid=976)[0m  5 ????ST......????
+[36m(TaskRunner pid=976)[0m  6 ????S..0....????
+[36m(TaskRunner pid=976)[0m  7 ????ST......????
+[36m(TaskRunner pid=976)[0m  8 ????S.......????
+[36m(TaskRunner pid=976)[0m  9 ????S.T.2...????
+[36m(TaskRunner pid=976)[0m 10 ?????TT..T..????
+[36m(TaskRunner pid=976)[0m 11 ?????,......????
+[36m(TaskRunner pid=976)[0m 12 ????????????????
+[36m(TaskRunner pid=976)[0m 13 ????????????????
+[36m(TaskRunner pid=976)[0m 14 ????????????????
+[36m(TaskRunner pid=976)[0m 15 ????????????????
+[36m(TaskRunner pid=976)[0m <ask> agent_2 wants wood (4 steps left)
+[36m(TaskRunner pid=976)[0m <talk> 0 agent_2 to you ask wood I need 5 wood to start crafting. Please bring me wood. | 1 agent_2 to you ask wood I need 2 wood to place a table. Please bring me 3 wood. | 5 you to agent_2 Here is 1 wood. I am gathering more. | 7 agent_1 to you Moving to help you now. while you have wood.
+[36m(TaskRunner pid=976)[0m <last> 3 up, you did not move, the cell above you is TREE, you now face UP | 4 do on TREE, +1 wood, the tree is gone, the cell is now GRASS | 5 give_agent_2, -1 wood | 6 right, you moved to (6,8) | 7 left, you moved to (6,7)
+[36m(TaskRunner pid=976)[0m ### action
+[36m(TaskRunner pid=976)[0m 
+[36m(TaskRunner pid=976)[0m [text][response] act up<|endoftext|>
+[36m(TaskRunner pid=976)[0m [text][score] 6.3
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_10
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_10/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_10/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_10/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  50%|█████     | 10/20 [1:13:34<1:18:19, 469.97s/it]
+[36m(TaskRunner pid=976)[0m step:10 - global_seqlen/min:6831994.000 - global_seqlen/max:7119881.000 - global_seqlen/minmax_diff:287887.000 - global_seqlen/balanced_min:6975937.000 - global_seqlen/balanced_max:6975938.000 - global_seqlen/mean:6975937.500 - actor/entropy_loss:0.938 - training/rollout_probs_diff_max:0.831 - training/rollout_probs_diff_mean:0.047 - training/rollout_probs_diff_std:0.066 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:368346.000 - qsampler/logrho_mean:-0.087 - qsampler/logrho_std:0.563 - qsampler/logrho_abs_mean:0.216 - qsampler/logrho_abs_p99:2.680 - qsampler/share_shifted_0.05:0.520 - qsampler/kl_sampler_learner_k3:0.086 - qsampler/rho_max:63.787 - qsampler/share_rho_above_C:0.017 - explore/action_token_share:0.202 - explore/n_action_tokens:74501.000 - explore/action_surprisal_sampler:0.495 - explore/action_surprisal_learner:0.513 - explore/say_surprisal_sampler:1.302 - explore/say_surprisal_learner:1.409 - explore/action_seq_entropy:1.714 - explore/action_seq_distinct:0.010 - qsampler/tis_weight_mean:0.986 - actor/kl_loss:0.006 - actor/kl_coef:0.010 - actor/pg_loss:-0.018 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.366 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.948 - actor/lr:0.000 - val/text/test_score:5.823 - val/text/tool_call_count/mean:0.000 - val/success_rate:0.000 - training/global_step:10.000 - training/epoch:9.000 - critic/score/mean:5.266 - critic/score/max:12.400 - critic/score/min:0.300 - critic/rewards/mean:5.266 - critic/rewards/max:12.400 - critic/rewards/min:0.300 - critic/advantages/mean:0.021 - critic/advantages/max:2.251 - critic/advantages/min:-1.873 - critic/returns/mean:0.021 - critic/returns/max:2.251 - critic/returns/min:-1.873 - response_length/mean:10.278 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:379.005 - prompt_length/max:764.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:5.246 - episode/reward/max:12.400 - episode/reward/min:0.300 - episode/length/mean:149.238 - episode/length/max:150.000 - episode/length/min:89.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:202.845 - timing_s/reward:13.353 - timing_s/old_log_prob:43.875 - timing_s/ref:26.977 - timing_s/adv:0.716 - timing_s/update_actor:114.263 - timing_s/testing:188.908 - timing_s/save_checkpoint:0.194 - timing_s/step:594.993 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.551 - perf/total_num_tokens:13951875.000 - perf/time_per_step:594.993 - perf/throughput:11724.398
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 191 s (the games 89 s = 0.59 s per step, everything else 102 s = 0.68 s per step), 80 games, mean stages 2.71, mean team return 4.75, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_10/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_10/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_10/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_11
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_11/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_11/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_11/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  55%|█████▌    | 11/20 [1:20:08<1:07:02, 446.96s/it]
+[36m(TaskRunner pid=976)[0m step:11 - global_seqlen/min:6186670.000 - global_seqlen/max:6893146.000 - global_seqlen/minmax_diff:706476.000 - global_seqlen/balanced_min:6539908.000 - global_seqlen/balanced_max:6539908.000 - global_seqlen/mean:6539908.000 - actor/entropy_loss:0.949 - training/rollout_probs_diff_max:0.829 - training/rollout_probs_diff_mean:0.045 - training/rollout_probs_diff_std:0.063 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:341513.000 - qsampler/logrho_mean:-0.085 - qsampler/logrho_std:0.555 - qsampler/logrho_abs_mean:0.212 - qsampler/logrho_abs_p99:2.719 - qsampler/share_shifted_0.05:0.513 - qsampler/kl_sampler_learner_k3:0.084 - qsampler/rho_max:183.080 - qsampler/share_rho_above_C:0.016 - explore/action_token_share:0.212 - explore/n_action_tokens:72539.000 - explore/action_surprisal_sampler:0.545 - explore/action_surprisal_learner:0.565 - explore/say_surprisal_sampler:1.335 - explore/say_surprisal_learner:1.440 - explore/action_seq_entropy:1.788 - explore/action_seq_distinct:0.011 - qsampler/tis_weight_mean:0.986 - actor/kl_loss:0.011 - actor/kl_coef:0.010 - actor/pg_loss:0.005 - actor/pg_clipfrac:0.001 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.362 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.925 - actor/lr:0.000 - training/global_step:11.000 - training/epoch:10.000 - critic/score/mean:4.749 - critic/score/max:12.000 - critic/score/min:-1.000 - critic/rewards/mean:4.749 - critic/rewards/max:12.000 - critic/rewards/min:-1.000 - critic/advantages/mean:0.010 - critic/advantages/max:2.237 - critic/advantages/min:-2.301 - critic/returns/mean:0.010 - critic/returns/max:2.237 - critic/returns/min:-2.301 - response_length/mean:9.563 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:356.695 - prompt_length/max:758.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:4.749 - episode/reward/max:12.000 - episode/reward/min:-1.000 - episode/length/mean:148.275 - episode/length/max:150.000 - episode/length/min:119.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:194.313 - timing_s/reward:13.227 - timing_s/old_log_prob:42.950 - timing_s/ref:26.433 - timing_s/adv:0.699 - timing_s/update_actor:112.562 - timing_s/save_checkpoint:0.169 - timing_s/step:394.548 - timing_per_token_ms/update_actor:0.009 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.569 - perf/total_num_tokens:13079816.000 - perf/time_per_step:394.548 - perf/throughput:16575.691
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 195 s (the games 90 s = 0.60 s per step, everything else 105 s = 0.70 s per step), 80 games, mean stages 2.73, mean team return 4.90, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_11/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_11/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_11/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_12
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_12/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_12/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_12/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  60%|██████    | 12/20 [1:26:51<57:47, 433.43s/it]  
+[36m(TaskRunner pid=976)[0m step:12 - global_seqlen/min:6826541.000 - global_seqlen/max:6886387.000 - global_seqlen/minmax_diff:59846.000 - global_seqlen/balanced_min:6856464.000 - global_seqlen/balanced_max:6856464.000 - global_seqlen/mean:6856464.000 - actor/entropy_loss:0.991 - training/rollout_probs_diff_max:0.800 - training/rollout_probs_diff_mean:0.044 - training/rollout_probs_diff_std:0.063 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:394878.000 - qsampler/logrho_mean:-0.090 - qsampler/logrho_std:0.568 - qsampler/logrho_abs_mean:0.221 - qsampler/logrho_abs_p99:2.840 - qsampler/share_shifted_0.05:0.518 - qsampler/kl_sampler_learner_k3:0.089 - qsampler/rho_max:60.547 - qsampler/share_rho_above_C:0.017 - explore/action_token_share:0.182 - explore/n_action_tokens:71855.000 - explore/action_surprisal_sampler:0.522 - explore/action_surprisal_learner:0.542 - explore/say_surprisal_sampler:1.344 - explore/say_surprisal_learner:1.457 - explore/action_seq_entropy:1.771 - explore/action_seq_distinct:0.010 - qsampler/tis_weight_mean:0.985 - actor/kl_loss:0.013 - actor/kl_coef:0.010 - actor/pg_loss:-0.016 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.001 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.355 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.904 - actor/lr:0.000 - training/global_step:12.000 - training/epoch:11.000 - critic/score/mean:4.902 - critic/score/max:12.000 - critic/score/min:-1.800 - critic/rewards/mean:4.902 - critic/rewards/max:12.000 - critic/rewards/min:-1.800 - critic/advantages/mean:0.014 - critic/advantages/max:2.434 - critic/advantages/min:-1.872 - critic/returns/mean:0.014 - critic/returns/max:2.434 - critic/returns/min:-1.872 - response_length/mean:11.018 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:371.597 - prompt_length/max:778.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:4.897 - episode/reward/max:12.000 - episode/reward/min:-1.800 - episode/length/mean:148.913 - episode/length/max:150.000 - episode/length/min:123.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:198.639 - timing_s/reward:13.712 - timing_s/old_log_prob:43.629 - timing_s/ref:26.602 - timing_s/adv:0.690 - timing_s/update_actor:114.660 - timing_s/save_checkpoint:0.163 - timing_s/step:402.282 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.503 - perf/total_num_tokens:13712928.000 - perf/time_per_step:402.282 - perf/throughput:17043.931
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 187 s (the games 86 s = 0.58 s per step, everything else 100 s = 0.67 s per step), 80 games, mean stages 2.31, mean team return 4.13, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_12/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_12/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_12/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_13
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_13/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_13/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_13/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  65%|██████▌   | 13/20 [1:33:18<48:56, 419.44s/it]
+[36m(TaskRunner pid=976)[0m step:13 - global_seqlen/min:6484883.000 - global_seqlen/max:6516514.000 - global_seqlen/minmax_diff:31631.000 - global_seqlen/balanced_min:6500698.000 - global_seqlen/balanced_max:6500699.000 - global_seqlen/mean:6500698.500 - actor/entropy_loss:0.996 - training/rollout_probs_diff_max:0.884 - training/rollout_probs_diff_mean:0.044 - training/rollout_probs_diff_std:0.063 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:354539.000 - qsampler/logrho_mean:-0.092 - qsampler/logrho_std:0.576 - qsampler/logrho_abs_mean:0.223 - qsampler/logrho_abs_p99:2.920 - qsampler/share_shifted_0.05:0.518 - qsampler/kl_sampler_learner_k3:0.091 - qsampler/rho_max:131.969 - qsampler/share_rho_above_C:0.017 - explore/action_token_share:0.198 - explore/n_action_tokens:70218.000 - explore/action_surprisal_sampler:0.540 - explore/action_surprisal_learner:0.559 - explore/say_surprisal_sampler:1.397 - explore/say_surprisal_learner:1.515 - explore/action_seq_entropy:1.793 - explore/action_seq_distinct:0.011 - qsampler/tis_weight_mean:0.984 - actor/kl_loss:0.011 - actor/kl_coef:0.010 - actor/pg_loss:-0.032 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.001 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.362 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.878 - actor/lr:0.000 - training/global_step:13.000 - training/epoch:12.000 - critic/score/mean:4.175 - critic/score/max:11.800 - critic/score/min:-1.500 - critic/rewards/mean:4.175 - critic/rewards/max:11.800 - critic/rewards/min:-1.500 - critic/advantages/mean:0.047 - critic/advantages/max:2.585 - critic/advantages/min:-1.959 - critic/returns/mean:0.047 - critic/returns/max:2.585 - critic/returns/min:-1.959 - response_length/mean:10.072 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:359.286 - prompt_length/max:743.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:4.129 - episode/reward/max:11.800 - episode/reward/min:-1.500 - episode/length/mean:146.363 - episode/length/max:150.000 - episode/length/min:94.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:189.735 - timing_s/reward:12.697 - timing_s/old_log_prob:42.520 - timing_s/ref:25.834 - timing_s/adv:0.687 - timing_s/update_actor:111.262 - timing_s/save_checkpoint:0.208 - timing_s/step:387.036 - timing_per_token_ms/update_actor:0.009 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.535 - perf/total_num_tokens:13001397.000 - perf/time_per_step:387.036 - perf/throughput:16796.118
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 194 s (the games 89 s = 0.60 s per step, everything else 104 s = 0.70 s per step), 80 games, mean stages 3.05, mean team return 5.19, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_13/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_13/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_13/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_14
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_14/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_14/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_14/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  70%|███████   | 14/20 [1:39:56<41:17, 412.95s/it]
+[36m(TaskRunner pid=976)[0m step:14 - global_seqlen/min:6741717.000 - global_seqlen/max:6749865.000 - global_seqlen/minmax_diff:8148.000 - global_seqlen/balanced_min:6745791.000 - global_seqlen/balanced_max:6745791.000 - global_seqlen/mean:6745791.000 - actor/entropy_loss:0.988 - training/rollout_probs_diff_max:0.839 - training/rollout_probs_diff_mean:0.045 - training/rollout_probs_diff_std:0.064 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:390849.000 - qsampler/logrho_mean:-0.087 - qsampler/logrho_std:0.556 - qsampler/logrho_abs_mean:0.218 - qsampler/logrho_abs_p99:2.665 - qsampler/share_shifted_0.05:0.520 - qsampler/kl_sampler_learner_k3:0.087 - qsampler/rho_max:100.184 - qsampler/share_rho_above_C:0.017 - explore/action_token_share:0.185 - explore/n_action_tokens:72481.000 - explore/action_surprisal_sampler:0.550 - explore/action_surprisal_learner:0.571 - explore/say_surprisal_sampler:1.326 - explore/say_surprisal_learner:1.436 - explore/action_seq_entropy:1.827 - explore/action_seq_distinct:0.012 - qsampler/tis_weight_mean:0.985 - actor/kl_loss:0.013 - actor/kl_coef:0.010 - actor/pg_loss:-0.019 - actor/pg_clipfrac:0.002 - actor/ppo_kl:-0.001 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.373 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.925 - actor/lr:0.000 - training/global_step:14.000 - training/epoch:13.000 - critic/score/mean:5.224 - critic/score/max:11.600 - critic/score/min:-0.400 - critic/rewards/mean:5.224 - critic/rewards/max:11.600 - critic/rewards/min:-0.400 - critic/advantages/mean:0.097 - critic/advantages/max:2.126 - critic/advantages/min:-2.136 - critic/returns/mean:0.097 - critic/returns/max:2.126 - critic/returns/min:-2.136 - response_length/mean:11.023 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:369.493 - prompt_length/max:754.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:5.188 - episode/reward/max:11.600 - episode/reward/min:-0.400 - episode/length/mean:147.525 - episode/length/max:150.000 - episode/length/min:86.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:197.201 - timing_s/reward:13.329 - timing_s/old_log_prob:42.920 - timing_s/ref:26.454 - timing_s/adv:0.687 - timing_s/update_actor:112.763 - timing_s/save_checkpoint:0.172 - timing_s/step:397.745 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.505 - perf/total_num_tokens:13491582.000 - perf/time_per_step:397.745 - perf/throughput:16960.100
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 188 s (the games 88 s = 0.59 s per step, everything else 100 s = 0.67 s per step), 80 games, mean stages 2.79, mean team return 4.62, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_14/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_14/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_14/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m test_gen_batch meta info: {'eos_token_id': 50256, 'pad_token_id': 50256, 'recompute_log_prob': False, 'do_sample': True, 'validate': True}
+[36m(TaskRunner pid=976)[0m [craftax] val rollout finished after 150 game steps and 181 s (the games 105 s = 0.70 s per step, everything else 76 s = 0.51 s per step), 45 games, mean stages 3.33, mean team return 6.30, diamonds 0
+[36m(TaskRunner pid=976)[0m validation generation end
+[36m(TaskRunner pid=976)[0m [text][prompt] <role> gatherer <task> mine a diamond <step> 11
+[36m(TaskRunner pid=976)[0m <me> pos 6 5 face down front grass table near no hp 9 en 9
+[36m(TaskRunner pid=976)[0m <inv> wood 0 stone 0 coal 0 iron 0 diamond 0 pick 0 sword 0
+[36m(TaskRunner pid=976)[0m <need> next goal wooden pickaxe
+[36m(TaskRunner pid=976)[0m <map>
+[36m(TaskRunner pid=976)[0m  ~ , . . . . .
+[36m(TaskRunner pid=976)[0m  S p , T T . T
+[36m(TaskRunner pid=976)[0m  p p S T . . .
+[36m(TaskRunner pid=976)[0m  p p S 0 . . .
+[36m(TaskRunner pid=976)[0m  p p S . . . .
+[36m(TaskRunner pid=976)[0m  p p S . . . .
+[36m(TaskRunner pid=976)[0m  p p S . T . 2
+[36m(TaskRunner pid=976)[0m <near> tree 1 up (next to you) | stone 1 left (next to you)
+[36m(TaskRunner pid=976)[0m <seen> tree (5,5) 1, (4,5) 2, (4,6) 3, (9,6) 4, (10,5) 4, (4,8) 5 | stone (6,4) 1, (5,4) 2, (7,4) 2, (8,4) 3
+[36m(TaskRunner pid=976)[0m <grid> 16x16, ? unseen, digits are agents
+[36m(TaskRunner pid=976)[0m    0000000000111111
+[36m(TaskRunner pid=976)[0m    0123456789012345
+[36m(TaskRunner pid=976)[0m  0 ????????????????
+[36m(TaskRunner pid=976)[0m  1 ????????????????
+[36m(TaskRunner pid=976)[0m  2 ????????????????
+[36m(TaskRunner pid=976)[0m  3 ??~,.......?????
+[36m(TaskRunner pid=976)[0m  4 ??Sp,TT.T..?????
+[36m(TaskRunner pid=976)[0m  5 ??ppST......????
+[36m(TaskRunner pid=976)[0m  6 ??ppS0......????
+[36m(TaskRunner pid=976)[0m  7 ??ppS.......????
+[36m(TaskRunner pid=976)[0m  8 ??ppS.......????
+[36m(TaskRunner pid=976)[0m  9 ??ppS.T.2...????
+[36m(TaskRunner pid=976)[0m 10 ????pTT..T..????
+[36m(TaskRunner pid=976)[0m 11 ????p,......????
+[36m(TaskRunner pid=976)[0m 12 ????????????????
+[36m(TaskRunner pid=976)[0m 13 ????????????????
+[36m(TaskRunner pid=976)[0m 14 ????????????????
+[36m(TaskRunner pid=976)[0m 15 ????????????????
+[36m(TaskRunner pid=976)[0m <ask> agent_1 wants sword (10 steps left), agent_2 wants wood (10 steps left)
+[36m(TaskRunner pid=976)[0m <talk> 4 you to agent_2 Here is 1 wood. I am heading to you. | 6 you to agent_2 Heading to tree at (4,3). | 10 you to agent_2 Here is the wood. | 10 agent_2 to you ask wood I have 1 wood and need 2 more wood. Please bring me 3 more wood so I can place a table and craft the wooden pickaxe.
+[36m(TaskRunner pid=976)[0m <last> 6 left, you moved to (6,5) | 7 left, you did not move, the cell to your left is STONE, you now face LEFT | 8 down, you did not move, the cell below you is TREE, you now face DOWN | 9 do on TREE, +1 wood, the tree is gone, the cell is now GRASS | 10 give_agent_2, -1 wood
+[36m(TaskRunner pid=976)[0m ### action
+[36m(TaskRunner pid=976)[0m 
+[36m(TaskRunner pid=976)[0m [text][response] act right
+[36m(TaskRunner pid=976)[0m say 2 ask none Heading to the next tree at (5,4) to get more wood.<|endoftext|>
+[36m(TaskRunner pid=976)[0m [text][score] 6.7
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_15
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_15/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_15/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_15/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  75%|███████▌  | 15/20 [1:49:37<38:37, 463.57s/it]
+[36m(TaskRunner pid=976)[0m step:15 - global_seqlen/min:6511209.000 - global_seqlen/max:6521382.000 - global_seqlen/minmax_diff:10173.000 - global_seqlen/balanced_min:6516295.000 - global_seqlen/balanced_max:6516296.000 - global_seqlen/mean:6516295.500 - actor/entropy_loss:0.953 - training/rollout_probs_diff_max:0.888 - training/rollout_probs_diff_mean:0.046 - training/rollout_probs_diff_std:0.066 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:338749.000 - qsampler/logrho_mean:-0.086 - qsampler/logrho_std:0.554 - qsampler/logrho_abs_mean:0.215 - qsampler/logrho_abs_p99:2.668 - qsampler/share_shifted_0.05:0.515 - qsampler/kl_sampler_learner_k3:0.086 - qsampler/rho_max:45.864 - qsampler/share_rho_above_C:0.017 - explore/action_token_share:0.209 - explore/n_action_tokens:70720.000 - explore/action_surprisal_sampler:0.507 - explore/action_surprisal_learner:0.523 - explore/say_surprisal_sampler:1.333 - explore/say_surprisal_learner:1.441 - explore/action_seq_entropy:1.766 - explore/action_seq_distinct:0.009 - qsampler/tis_weight_mean:0.985 - actor/kl_loss:0.014 - actor/kl_coef:0.010 - actor/pg_loss:-0.011 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.001 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.369 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.908 - actor/lr:0.000 - val/text/test_score:6.313 - val/text/tool_call_count/mean:0.000 - val/success_rate:0.000 - training/global_step:15.000 - training/epoch:14.000 - critic/score/mean:4.634 - critic/score/max:11.600 - critic/score/min:-1.400 - critic/rewards/mean:4.634 - critic/rewards/max:11.600 - critic/rewards/min:-1.400 - critic/advantages/mean:0.034 - critic/advantages/max:2.121 - critic/advantages/min:-2.417 - critic/returns/mean:0.034 - critic/returns/max:2.121 - critic/returns/min:-2.417 - response_length/mean:9.520 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:356.729 - prompt_length/max:756.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:4.616 - episode/reward/max:11.600 - episode/reward/min:-1.400 - episode/length/mean:147.938 - episode/length/max:150.000 - episode/length/min:105.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:190.937 - timing_s/reward:12.838 - timing_s/old_log_prob:42.892 - timing_s/ref:26.208 - timing_s/adv:0.724 - timing_s/update_actor:111.331 - timing_s/testing:191.492 - timing_s/save_checkpoint:0.167 - timing_s/step:580.671 - timing_per_token_ms/update_actor:0.009 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.564 - perf/total_num_tokens:13032591.000 - perf/time_per_step:580.671 - perf/throughput:11222.002
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 194 s (the games 90 s = 0.60 s per step, everything else 104 s = 0.69 s per step), 80 games, mean stages 2.62, mean team return 4.73, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_15/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_15/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_15/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_16
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_16/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_16/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_16/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  80%|████████  | 16/20 [1:56:15<29:35, 443.84s/it]
+[36m(TaskRunner pid=976)[0m step:16 - global_seqlen/min:6738528.000 - global_seqlen/max:6803019.000 - global_seqlen/minmax_diff:64491.000 - global_seqlen/balanced_min:6770773.000 - global_seqlen/balanced_max:6770774.000 - global_seqlen/mean:6770773.500 - actor/entropy_loss:1.023 - training/rollout_probs_diff_max:0.859 - training/rollout_probs_diff_mean:0.045 - training/rollout_probs_diff_std:0.064 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:399201.000 - qsampler/logrho_mean:-0.095 - qsampler/logrho_std:0.587 - qsampler/logrho_abs_mean:0.230 - qsampler/logrho_abs_p99:3.031 - qsampler/share_shifted_0.05:0.526 - qsampler/kl_sampler_learner_k3:0.095 - qsampler/rho_max:73.258 - qsampler/share_rho_above_C:0.018 - explore/action_token_share:0.178 - explore/n_action_tokens:70862.000 - explore/action_surprisal_sampler:0.545 - explore/action_surprisal_learner:0.566 - explore/say_surprisal_sampler:1.389 - explore/say_surprisal_learner:1.506 - explore/action_seq_entropy:1.831 - explore/action_seq_distinct:0.011 - qsampler/tis_weight_mean:0.984 - actor/kl_loss:0.011 - actor/kl_coef:0.010 - actor/pg_loss:-0.021 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.001 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.363 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.901 - actor/lr:0.000 - training/global_step:16.000 - training/epoch:15.000 - critic/score/mean:4.762 - critic/score/max:11.800 - critic/score/min:-2.700 - critic/rewards/mean:4.762 - critic/rewards/max:11.800 - critic/rewards/min:-2.700 - critic/advantages/mean:0.054 - critic/advantages/max:1.953 - critic/advantages/min:-2.235 - critic/returns/mean:0.054 - critic/returns/max:1.953 - critic/returns/min:-2.235 - response_length/mean:11.138 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:366.695 - prompt_length/max:743.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:4.726 - episode/reward/max:11.800 - episode/reward/min:-2.700 - episode/length/mean:148.850 - episode/length/max:150.000 - episode/length/min:99.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:196.629 - timing_s/reward:12.893 - timing_s/old_log_prob:43.255 - timing_s/ref:26.478 - timing_s/adv:0.672 - timing_s/update_actor:113.578 - timing_s/save_checkpoint:0.182 - timing_s/step:397.794 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.493 - perf/total_num_tokens:13541547.000 - perf/time_per_step:397.794 - perf/throughput:17020.814
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 204 s (the games 91 s = 0.61 s per step, everything else 113 s = 0.75 s per step), 80 games, mean stages 3.48, mean team return 6.29, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_16/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_16/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_16/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_17
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_17/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_17/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_17/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  85%|████████▌ | 17/20 [2:03:09<21:44, 434.81s/it]
+[36m(TaskRunner pid=976)[0m step:17 - global_seqlen/min:7311495.000 - global_seqlen/max:7654257.000 - global_seqlen/minmax_diff:342762.000 - global_seqlen/balanced_min:7482876.000 - global_seqlen/balanced_max:7482876.000 - global_seqlen/mean:7482876.000 - actor/entropy_loss:1.105 - training/rollout_probs_diff_max:0.881 - training/rollout_probs_diff_mean:0.046 - training/rollout_probs_diff_std:0.064 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:494952.000 - qsampler/logrho_mean:-0.101 - qsampler/logrho_std:0.599 - qsampler/logrho_abs_mean:0.241 - qsampler/logrho_abs_p99:3.119 - qsampler/share_shifted_0.05:0.548 - qsampler/kl_sampler_learner_k3:0.102 - qsampler/rho_max:117.956 - qsampler/share_rho_above_C:0.019 - explore/action_token_share:0.152 - explore/n_action_tokens:75075.000 - explore/action_surprisal_sampler:0.549 - explore/action_surprisal_learner:0.570 - explore/say_surprisal_sampler:1.431 - explore/say_surprisal_learner:1.551 - explore/action_seq_entropy:1.831 - explore/action_seq_distinct:0.012 - qsampler/tis_weight_mean:0.983 - actor/kl_loss:0.021 - actor/kl_coef:0.010 - actor/pg_loss:-0.024 - actor/pg_clipfrac:0.001 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.344 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:22.806 - actor/lr:0.000 - training/global_step:17.000 - training/epoch:16.000 - critic/score/mean:6.287 - critic/score/max:13.400 - critic/score/min:1.300 - critic/rewards/mean:6.287 - critic/rewards/max:13.400 - critic/rewards/min:1.300 - critic/advantages/mean:0.006 - critic/advantages/max:1.748 - critic/advantages/min:-2.248 - critic/returns/mean:0.006 - critic/returns/max:1.748 - critic/returns/min:-2.248 - response_length/mean:13.860 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:405.208 - prompt_length/max:783.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:6.291 - episode/reward/max:13.400 - episode/reward/min:1.300 - episode/length/mean:148.800 - episode/length/max:150.000 - episode/length/min:121.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:207.319 - timing_s/reward:13.603 - timing_s/old_log_prob:44.384 - timing_s/ref:27.695 - timing_s/adv:0.685 - timing_s/update_actor:116.579 - timing_s/save_checkpoint:0.170 - timing_s/step:413.615 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.419 - perf/total_num_tokens:14965752.000 - perf/time_per_step:413.615 - perf/throughput:18091.413
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 196 s (the games 89 s = 0.59 s per step, everything else 107 s = 0.71 s per step), 80 games, mean stages 2.65, mean team return 4.61, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_17/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_17/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_17/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_18
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_18/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_18/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_18/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  90%|█████████ | 18/20 [2:09:52<14:10, 425.17s/it]
+[36m(TaskRunner pid=976)[0m step:18 - global_seqlen/min:7037217.000 - global_seqlen/max:7037868.000 - global_seqlen/minmax_diff:651.000 - global_seqlen/balanced_min:7037542.000 - global_seqlen/balanced_max:7037543.000 - global_seqlen/mean:7037542.500 - actor/entropy_loss:1.164 - training/rollout_probs_diff_max:0.962 - training/rollout_probs_diff_mean:0.045 - training/rollout_probs_diff_std:0.063 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:476894.000 - qsampler/logrho_mean:-0.108 - qsampler/logrho_std:0.626 - qsampler/logrho_abs_mean:0.252 - qsampler/logrho_abs_p99:3.358 - qsampler/share_shifted_0.05:0.553 - qsampler/kl_sampler_learner_k3:0.108 - qsampler/rho_max:134.087 - qsampler/share_rho_above_C:0.019 - explore/action_token_share:0.152 - explore/n_action_tokens:72398.000 - explore/action_surprisal_sampler:0.597 - explore/action_surprisal_learner:0.622 - explore/say_surprisal_sampler:1.522 - explore/say_surprisal_learner:1.651 - explore/action_seq_entropy:1.870 - explore/action_seq_distinct:0.013 - qsampler/tis_weight_mean:0.981 - actor/kl_loss:0.018 - actor/kl_coef:0.010 - actor/pg_loss:-0.039 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.333 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.901 - actor/lr:0.000 - training/global_step:18.000 - training/epoch:17.000 - critic/score/mean:4.691 - critic/score/max:10.600 - critic/score/min:-2.700 - critic/rewards/mean:4.691 - critic/rewards/max:10.600 - critic/rewards/min:-2.700 - critic/advantages/mean:0.076 - critic/advantages/max:2.275 - critic/advantages/min:-2.210 - critic/returns/mean:0.076 - critic/returns/max:2.275 - critic/returns/min:-2.210 - response_length/mean:13.548 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:386.312 - prompt_length/max:761.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:4.615 - episode/reward/max:10.600 - episode/reward/min:-2.700 - episode/length/mean:146.350 - episode/length/max:150.000 - episode/length/min:91.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:199.491 - timing_s/reward:13.867 - timing_s/old_log_prob:43.444 - timing_s/ref:27.204 - timing_s/adv:0.684 - timing_s/update_actor:113.534 - timing_s/save_checkpoint:0.169 - timing_s/step:402.581 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.418 - perf/total_num_tokens:14075085.000 - perf/time_per_step:402.581 - perf/throughput:17481.058
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 195 s (the games 90 s = 0.60 s per step, everything else 105 s = 0.70 s per step), 80 games, mean stages 2.77, mean team return 4.80, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_18/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_18/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_18/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  95%|█████████▌| 19/20 [2:16:34<06:58, 418.22s/it]
+[36m(TaskRunner pid=976)[0m step:19 - global_seqlen/min:6715337.000 - global_seqlen/max:6882781.000 - global_seqlen/minmax_diff:167444.000 - global_seqlen/balanced_min:6799059.000 - global_seqlen/balanced_max:6799059.000 - global_seqlen/mean:6799059.000 - actor/entropy_loss:1.118 - training/rollout_probs_diff_max:0.880 - training/rollout_probs_diff_mean:0.045 - training/rollout_probs_diff_std:0.064 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:386475.000 - qsampler/logrho_mean:-0.105 - qsampler/logrho_std:0.617 - qsampler/logrho_abs_mean:0.245 - qsampler/logrho_abs_p99:3.306 - qsampler/share_shifted_0.05:0.546 - qsampler/kl_sampler_learner_k3:0.105 - qsampler/rho_max:269.144 - qsampler/share_rho_above_C:0.018 - explore/action_token_share:0.185 - explore/n_action_tokens:71339.000 - explore/action_surprisal_sampler:0.591 - explore/action_surprisal_learner:0.612 - explore/say_surprisal_sampler:1.523 - explore/say_surprisal_learner:1.650 - explore/action_seq_entropy:1.868 - explore/action_seq_distinct:0.011 - qsampler/tis_weight_mean:0.981 - actor/kl_loss:0.021 - actor/kl_coef:0.010 - actor/pg_loss:0.004 - actor/pg_clipfrac:0.002 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.381 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.890 - actor/lr:0.000 - training/global_step:19.000 - training/epoch:18.000 - critic/score/mean:4.835 - critic/score/max:10.000 - critic/score/min:-0.700 - critic/rewards/mean:4.835 - critic/rewards/max:10.000 - critic/rewards/min:-0.700 - critic/advantages/mean:-0.004 - critic/advantages/max:1.854 - critic/advantages/min:-1.970 - critic/returns/mean:-0.004 - critic/returns/max:1.854 - critic/returns/min:-1.970 - response_length/mean:10.861 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:371.280 - prompt_length/max:772.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:4.803 - episode/reward/max:10.000 - episode/reward/min:-0.700 - episode/length/mean:148.087 - episode/length/max:150.000 - episode/length/min:88.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:198.387 - timing_s/reward:13.869 - timing_s/old_log_prob:43.523 - timing_s/ref:26.724 - timing_s/adv:0.779 - timing_s/update_actor:114.032 - timing_s/save_checkpoint:0.178 - timing_s/step:401.777 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.513 - perf/total_num_tokens:13598118.000 - perf/time_per_step:401.777 - perf/throughput:16922.466
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 197 s (the games 90 s = 0.60 s per step, everything else 106 s = 0.71 s per step), 80 games, mean stages 2.74, mean team return 5.23, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m test_gen_batch meta info: {'eos_token_id': 50256, 'pad_token_id': 50256, 'recompute_log_prob': False, 'do_sample': True, 'validate': True}
+[36m(TaskRunner pid=976)[0m [craftax] val rollout finished after 150 game steps and 174 s (the games 101 s = 0.67 s per step, everything else 73 s = 0.49 s per step), 45 games, mean stages 3.24, mean team return 5.90, diamonds 0
+[36m(TaskRunner pid=976)[0m validation generation end
+[36m(TaskRunner pid=976)[0m [text][prompt] <role> gatherer <task> mine a diamond <step> 4
+[36m(TaskRunner pid=976)[0m <me> pos 8 6 face left front grass table near no hp 9 en 9
+[36m(TaskRunner pid=976)[0m <inv> wood 0 stone 0 coal 0 iron 0 diamond 0 pick 0 sword 0
+[36m(TaskRunner pid=976)[0m <need> next goal wooden pickaxe
+[36m(TaskRunner pid=976)[0m <map>
+[36m(TaskRunner pid=976)[0m  p S T . T . .
+[36m(TaskRunner pid=976)[0m  p S . . . . .
+[36m(TaskRunner pid=976)[0m  p S T . . . .
+[36m(TaskRunner pid=976)[0m  p S . 0 . . .
+[36m(TaskRunner pid=976)[0m  p S . T . 2 .
+[36m(TaskRunner pid=976)[0m  p p T T . . T
+[36m(TaskRunner pid=976)[0m  p p , . . . .
+[36m(TaskRunner pid=976)[0m <near> tree 1 down (next to you) | stone 2 left
+[36m(TaskRunner pid=976)[0m <seen> tree (9,6) 1, (7,5) 2, (10,6) 2, (10,5) 3, (5,5) 4, (5,7) 4 | stone (8,4) 2, (7,4) 3, (9,4) 3, (6,4) 4
+[36m(TaskRunner pid=976)[0m <grid> 16x16, ? unseen, digits are agents
+[36m(TaskRunner pid=976)[0m    0000000000111111
+[36m(TaskRunner pid=976)[0m    0123456789012345
+[36m(TaskRunner pid=976)[0m  0 ????????????????
+[36m(TaskRunner pid=976)[0m  1 ????????????????
+[36m(TaskRunner pid=976)[0m  2 ????????????????
+[36m(TaskRunner pid=976)[0m  3 ????????????????
+[36m(TaskRunner pid=976)[0m  4 ????????????????
+[36m(TaskRunner pid=976)[0m  5 ???pST.T....????
+[36m(TaskRunner pid=976)[0m  6 ???pS.......????
+[36m(TaskRunner pid=976)[0m  7 ???pST......????
+[36m(TaskRunner pid=976)[0m  8 ???pS.0.....????
+[36m(TaskRunner pid=976)[0m  9 ???pS.T.2...????
+[36m(TaskRunner pid=976)[0m 10 ???ppTT..T..????
+[36m(TaskRunner pid=976)[0m 11 ???pp,......????
+[36m(TaskRunner pid=976)[0m 12 ????????????????
+[36m(TaskRunner pid=976)[0m 13 ????????????????
+[36m(TaskRunner pid=976)[0m 14 ????????????????
+[36m(TaskRunner pid=976)[0m 15 ????????????????
+[36m(TaskRunner pid=976)[0m <ask> agent_1 wants sword (7 steps left), agent_2 wants wood (8 steps left)
+[36m(TaskRunner pid=976)[0m <talk> 0 you to agent_2 I need to gather wood for for you. | 0 agent_2 to you ask wood I need 5 wood to start crafting the table. Please gather wood so I can. | 1 agent_2 to you ask wood I have 3 wood now, He more wood. Please give me 2 more wood so I can make and make the table and craft the wooden pickaxe and craft and
+[36m(TaskRunner pid=976)[0m <last> 0 left, you moved to (8,7) | 1 left, you moved to (8,6) | 2 right, you moved to (8,7) | 3 left, you moved to (8,6)
+[36m(TaskRunner pid=976)[0m ### action
+[36m(TaskRunner pid=976)[0m 
+[36m(TaskRunner pid=976)[0m [text][response] act up<|endoftext|>
+[36m(TaskRunner pid=976)[0m [text][score] 10.8
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress: 100%|██████████| 20/20 [2:26:23<00:00, 469.59s/it]
+Training Progress: 100%|██████████| 20/20 [2:26:23<00:00, 439.17s/it]
+[36m(TaskRunner pid=976)[0m step:20 - global_seqlen/min:7000857.000 - global_seqlen/max:7130707.000 - global_seqlen/minmax_diff:129850.000 - global_seqlen/balanced_min:7065782.000 - global_seqlen/balanced_max:7065782.000 - global_seqlen/mean:7065782.000 - actor/entropy_loss:1.057 - training/rollout_probs_diff_max:0.852 - training/rollout_probs_diff_mean:0.046 - training/rollout_probs_diff_std:0.064 - qsampler/n_nonfinite_tokens:0.000 - qsampler/n_tokens:388513.000 - qsampler/logrho_mean:-0.099 - qsampler/logrho_std:0.598 - qsampler/logrho_abs_mean:0.236 - qsampler/logrho_abs_p99:3.133 - qsampler/share_shifted_0.05:0.539 - qsampler/kl_sampler_learner_k3:0.099 - qsampler/rho_max:163.081 - qsampler/share_rho_above_C:0.018 - explore/action_token_share:0.190 - explore/n_action_tokens:73853.000 - explore/action_surprisal_sampler:0.573 - explore/action_surprisal_learner:0.594 - explore/say_surprisal_sampler:1.455 - explore/say_surprisal_learner:1.574 - explore/action_seq_entropy:1.851 - explore/action_seq_distinct:0.010 - qsampler/tis_weight_mean:0.983 - actor/kl_loss:0.020 - actor/kl_coef:0.010 - actor/pg_loss:0.005 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.369 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:14.190 - perf/max_memory_reserved_gb:15.691 - perf/cpu_memory_used_gb:23.955 - actor/lr:0.000 - val/text/test_score:6.000 - val/text/tool_call_count/mean:0.000 - val/success_rate:0.000 - training/global_step:20.000 - training/epoch:19.000 - critic/score/mean:5.226 - critic/score/max:12.000 - critic/score/min:-0.400 - critic/rewards/mean:5.226 - critic/rewards/max:12.000 - critic/rewards/min:-0.400 - critic/advantages/mean:-0.009 - critic/advantages/max:1.940 - critic/advantages/min:-2.128 - critic/returns/mean:-0.009 - critic/returns/max:1.940 - critic/returns/min:-2.128 - response_length/mean:10.802 - response_length/max:72.000 - response_length/min:1.000 - response_length/clip_ratio:0.000 - prompt_length/mean:382.091 - prompt_length/max:779.000 - prompt_length/min:4.000 - prompt_length/clip_ratio:0.000 - episode/reward/mean:5.226 - episode/reward/max:12.000 - episode/reward/min:-0.400 - episode/length/mean:149.375 - episode/length/max:150.000 - episode/length/min:120.000 - episode/tool_call_count/mean:0.000 - episode/success_rate:0.000 - timing_s/gen:200.116 - timing_s/reward:13.348 - timing_s/old_log_prob:44.021 - timing_s/ref:27.077 - timing_s/adv:0.668 - timing_s/update_actor:115.505 - timing_s/testing:184.358 - timing_s/save_checkpoint:0.178 - timing_s/step:589.086 - timing_per_token_ms/update_actor:0.008 - timing_per_token_ms/ref:0.002 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.515 - perf/total_num_tokens:14131564.000 - perf/time_per_step:589.086 - perf/throughput:11994.476
+[36m(TaskRunner pid=976)[0m ("Final validation metrics: {'val/text/test_score': "
+[36m(TaskRunner pid=976)[0m  "np.float64(6.000167482022156), 'val/text/tool_call_count/mean': "
+[36m(TaskRunner pid=976)[0m  "np.float64(0.0), 'val/success_rate': np.float64(0.0)}")
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20/actor/extra_state_world_size_2_rank_1.pt

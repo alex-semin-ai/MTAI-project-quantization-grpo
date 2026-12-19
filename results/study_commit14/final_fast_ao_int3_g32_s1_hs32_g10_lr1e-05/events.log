@@ -1,0 +1,4 @@
+20:21:08 pid 35415 train manager created, 80 games, 240 players
+20:21:08 pid 35415 val manager created, 135 games, 405 players
+20:22:00 pid 35415 val rollout 1 starts (training rollouts finished so far 0, validation rollouts 0)
+20:30:51 pid 35415 val rollout 1 ends after 150 game steps and 531 s, mean stages 3.23, mean team return 6.37, the games 340 s, everything else 190 s

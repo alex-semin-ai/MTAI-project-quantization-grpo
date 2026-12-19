@@ -1,0 +1,4 @@
+05:36:45 pid 25777 train manager created, 80 games, 240 players
+05:36:45 pid 25777 val manager created, 135 games, 405 players
+05:37:37 pid 25777 val rollout 1 starts (training rollouts finished so far 0, validation rollouts 0)
+05:46:53 pid 25777 val rollout 1 ends after 150 game steps and 555 s, mean stages 3.15, mean team return 6.15, the games 370 s, everything else 185 s

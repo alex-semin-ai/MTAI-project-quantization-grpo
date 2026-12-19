@@ -1,0 +1,53 @@
+{
+ "run": "fast_temp_ao_int2_g32_attn_s0_hs32_g10_lr1e-05",
+ "settings": {
+  "RUN_NAME": "fast_temp_ao_int2_g32_attn_s0_hs32_g10_lr1e-05",
+  "MODE": "real",
+  "MODEL_KEY": "hs32",
+  "GROUP": 10,
+  "MAPS": 8,
+  "MAX_STEPS": 150,
+  "LR": 1e-05,
+  "KL_COEF": 0.01,
+  "MICRO_BATCH": 64,
+  "MINI_BATCH": 512,
+  "VAL_REPEATS": 3,
+  "SAVE_EVERY": 1,
+  "TEST_EVERY": 5
+ },
+ "models": [
+  {
+   "update": 10,
+   "folder": "/kaggle/working/export/fast_temp_ao_int2_g32_attn_s0_hs32_g10_lr1e-05/hf_best1_update10",
+   "score": [
+    3.3555555555555556,
+    6.197777775426705
+   ],
+   "merge_exit": 1,
+   "error": "Got device mesh tensor([0, 1], dtype=torch.int32), mesh_dim_names ('fsdp',)\nProcessing model shards with 2 (2,) in total\n/tmp/verl-agent/scripts/model_merger.py:171: SyntaxWarning: invalid escape sequence '\\d'\n  raise FileNotFoundError(f\"Could not determine world size. No file matching 'model_world_size_(\\d+)_rank_0.pt' found in {self.config.local_dir}\")\n\nLoading 2 FSDP shards:   0%|          | 0/2 [00:00<?, ?it/s]\nLoading 2 FSDP shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:00<00:00, 40.07it/s]\nTraceback (most recent call last):\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 623, in <module>\n    main()\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 619, in main\n    merger.merge_and_save()\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 299, in merge_and_save\n    self.save_hf_model_and_tokenizer(merged_state_dict)\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 132, in save_hf_model_and_tokenizer\n    auto_model_class = self.get_transformers_auto_model_class()\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 115, in get_transformers_auto_model_class\n    raise NotImplementedError(f\"Unknown architecture {self.model_config.architectures}\")\nNotImplementedError: Unknown architecture ['GPT2LMHeadModel']\n",
+   "ok": false
+  },
+  {
+   "update": 5,
+   "folder": "/kaggle/working/export/fast_temp_ao_int2_g32_attn_s0_hs32_g10_lr1e-05/hf_best2_update5",
+   "score": [
+    3.066666666666667,
+    5.695555548038747
+   ],
+   "merge_exit": 1,
+   "error": "Got device mesh tensor([0, 1], dtype=torch.int32), mesh_dim_names ('fsdp',)\nProcessing model shards with 2 (2,) in total\n/tmp/verl-agent/scripts/model_merger.py:171: SyntaxWarning: invalid escape sequence '\\d'\n  raise FileNotFoundError(f\"Could not determine world size. No file matching 'model_world_size_(\\d+)_rank_0.pt' found in {self.config.local_dir}\")\n\nLoading 2 FSDP shards:   0%|          | 0/2 [00:00<?, ?it/s]\nLoading 2 FSDP shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:00<00:00, 30.28it/s]\nTraceback (most recent call last):\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 623, in <module>\n    main()\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 619, in main\n    merger.merge_and_save()\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 299, in merge_and_save\n    self.save_hf_model_and_tokenizer(merged_state_dict)\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 132, in save_hf_model_and_tokenizer\n    auto_model_class = self.get_transformers_auto_model_class()\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 115, in get_transformers_auto_model_class\n    raise NotImplementedError(f\"Unknown architecture {self.model_config.architectures}\")\nNotImplementedError: Unknown architecture ['GPT2LMHeadModel']\n",
+   "ok": false
+  },
+  {
+   "update": 20,
+   "folder": "/kaggle/working/export/fast_temp_ao_int2_g32_attn_s0_hs32_g10_lr1e-05/hf_best3_update20",
+   "score": [
+    3.0,
+    5.491111101210118
+   ],
+   "merge_exit": 1,
+   "error": "Got device mesh tensor([0, 1], dtype=torch.int32), mesh_dim_names ('fsdp',)\nProcessing model shards with 2 (2,) in total\n/tmp/verl-agent/scripts/model_merger.py:171: SyntaxWarning: invalid escape sequence '\\d'\n  raise FileNotFoundError(f\"Could not determine world size. No file matching 'model_world_size_(\\d+)_rank_0.pt' found in {self.config.local_dir}\")\n\nLoading 2 FSDP shards:   0%|          | 0/2 [00:00<?, ?it/s]\nLoading 2 FSDP shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:00<00:00, 41.08it/s]\nTraceback (most recent call last):\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 623, in <module>\n    main()\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 619, in main\n    merger.merge_and_save()\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 299, in merge_and_save\n    self.save_hf_model_and_tokenizer(merged_state_dict)\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 132, in save_hf_model_and_tokenizer\n    auto_model_class = self.get_transformers_auto_model_class()\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/verl-agent/scripts/model_merger.py\", line 115, in get_transformers_auto_model_class\n    raise NotImplementedError(f\"Unknown architecture {self.model_config.architectures}\")\nNotImplementedError: Unknown architecture ['GPT2LMHeadModel']\n",
+   "ok": false
+  }
+ ]
+}

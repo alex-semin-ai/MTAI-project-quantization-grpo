@@ -1,0 +1,318 @@
+{
+ "criteria_sha256": "b041f49b9512cef13a64312f6e0fe1f84f42ab2f53b5b3fe56e90299aa3a0301",
+ "criteria_file": "<home>\\Desktop\\proposals\\experiment_results\\grpo_fast\\study_criteria.json",
+ "baseline_stages": 2.7333333333333334,
+ "table": [
+  {
+   "mode": "control",
+   "bits": 16,
+   "seeds_final": [
+    0
+   ],
+   "final_stages": 3.162962962962963,
+   "ci_low": 2.837037037037037,
+   "ci_high": 3.5185185185185186,
+   "diff": null,
+   "diff_low": null,
+   "diff_high": null,
+   "verdict": "reference",
+   "entropy_mean": 0.9152000000000001,
+   "entropy_rel_to_control": 0.0,
+   "explores_more": false
+  },
+  {
+   "mode": "q8",
+   "bits": 8,
+   "seeds_final": [
+    0
+   ],
+   "final_stages": 3.096296296296296,
+   "ci_low": 2.740740740740741,
+   "ci_high": 3.4518518518518513,
+   "diff": -0.06666666666666657,
+   "diff_low": -0.28148148148148144,
+   "diff_high": 0.13333333333333344,
+   "verdict": "no_clear_effect",
+   "diff_seeds": [
+    0
+   ],
+   "entropy_mean": 0.8605,
+   "entropy_rel_to_control": -0.059768356643356724,
+   "explores_more": false
+  },
+  {
+   "mode": "q4",
+   "bits": 4,
+   "seeds_final": [
+    0
+   ],
+   "final_stages": 3.237037037037036,
+   "ci_low": 3.007222222222223,
+   "ci_high": 3.4518518518518517,
+   "diff": 0.07407407407407414,
+   "diff_low": -0.21481481481481474,
+   "diff_high": 0.3703703703703703,
+   "verdict": "no_clear_effect",
+   "diff_seeds": [
+    0
+   ],
+   "entropy_mean": 0.89245,
+   "entropy_rel_to_control": -0.024857954545454714,
+   "explores_more": false
+  },
+  {
+   "mode": "ao_int2_g32_attn",
+   "bits": 2,
+   "seeds_final": [
+    0
+   ],
+   "final_stages": 2.7555555555555555,
+   "ci_low": 2.4888888888888885,
+   "ci_high": 3.051851851851852,
+   "diff": -0.4074074074074074,
+   "diff_low": -0.6296296296296297,
+   "diff_high": -0.19259259259259257,
+   "verdict": "breaks",
+   "diff_seeds": [
+    0
+   ],
+   "entropy_mean": 1.4465499999999998,
+   "entropy_rel_to_control": 0.5805834790209786,
+   "explores_more": true
+  },
+  {
+   "mode": "gauss_ao_int2_g32_attn",
+   "bits": "",
+   "seeds_final": [
+    0
+   ],
+   "final_stages": 3.148148148148148,
+   "ci_low": 2.7925925925925927,
+   "ci_high": 3.4816666666666647,
+   "diff": -0.014814814814814732,
+   "diff_low": -0.362962962962963,
+   "diff_high": 0.3112962962962938,
+   "verdict": "no_clear_effect",
+   "diff_seeds": [
+    0
+   ],
+   "entropy_mean": 1.05675,
+   "entropy_rel_to_control": 0.1546656468531468,
+   "explores_more": true
+  },
+  {
+   "mode": "temp_ao_int2_g32_attn",
+   "bits": "",
+   "seeds_final": [
+    0
+   ],
+   "final_stages": 2.940740740740741,
+   "ci_low": 2.577777777777778,
+   "ci_high": 3.2962962962962963,
+   "diff": -0.22222222222222207,
+   "diff_low": -0.4666666666666667,
+   "diff_high": 0.029629629629629704,
+   "verdict": "no_clear_effect",
+   "diff_seeds": [
+    0
+   ],
+   "entropy_mean": 1.0323,
+   "entropy_rel_to_control": 0.12795017482517468,
+   "explores_more": true
+  }
+ ],
+ "val_points": {
+  "control": {
+   "0": 2.6,
+   "5": 3.1777777777777776,
+   "10": 3.111111111111111,
+   "15": 3.2666666666666666,
+   "20": 3.533333333333333
+  },
+  "q8": {
+   "0": 2.6,
+   "5": 2.7555555555555555,
+   "10": 3.1555555555555554,
+   "15": 3.022222222222222,
+   "20": 3.533333333333333
+  },
+  "q4": {
+   "0": 2.6,
+   "5": 2.9555555555555557,
+   "10": 2.977777777777778,
+   "15": 2.8666666666666667,
+   "20": 3.1555555555555554
+  },
+  "ao_int2_g32_attn": {
+   "0": 2.7333333333333334,
+   "5": 2.888888888888889,
+   "10": 2.8,
+   "15": 2.7555555555555555,
+   "20": 2.6444444444444444
+  },
+  "gauss_ao_int2_g32_attn": {
+   "0": 2.6,
+   "5": 3.066666666666667,
+   "10": 2.9555555555555557,
+   "15": 2.9555555555555557,
+   "20": 2.9555555555555557
+  },
+  "temp_ao_int2_g32_attn": {
+   "0": 2.6,
+   "5": 3.066666666666667,
+   "10": 3.3555555555555556,
+   "15": 2.7555555555555555,
+   "20": 3.0
+  }
+ },
+ "run_stats": {
+  "ao_int2_g32_attn_s0": {
+   "entropy_mean": 1.4465499999999998,
+   "kl_mean": 0.0209,
+   "clipfrac_mean": 0.0018000000000000002,
+   "updates_logged": 21,
+   "val": {
+    "0": 2.7333333333333334,
+    "5": 2.888888888888889,
+    "10": 2.8,
+    "15": 2.7555555555555555,
+    "20": 2.6444444444444444
+   },
+   "qsampler/logrho_std": 0.6157,
+   "qsampler/kl_sampler_learner_k3": 0.15314999999999998,
+   "qsampler/share_rho_above_C": 0.03570000000000001,
+   "qsampler/n_nonfinite_tokens": 0.0,
+   "response_length/mean": 27.8079,
+   "group_return_std": 1.4706619724036667,
+   "share_zero_variance_groups": 0.0,
+   "n_groups": 160
+  },
+  "control_s0": {
+   "entropy_mean": 0.9152000000000001,
+   "kl_mean": 0.007049999999999999,
+   "clipfrac_mean": 0.0004,
+   "updates_logged": 21,
+   "val": {
+    "0": 2.6,
+    "5": 3.1777777777777776,
+    "10": 3.111111111111111,
+    "15": 3.2666666666666666,
+    "20": 3.533333333333333
+   },
+   "qsampler/logrho_std": 0.0020000000000000005,
+   "qsampler/kl_sampler_learner_k3": 0.0,
+   "qsampler/share_rho_above_C": 0.0,
+   "qsampler/n_nonfinite_tokens": 0.0,
+   "response_length/mean": 11.498300000000002
+  },
+  "gauss_ao_int2_g32_attn_s0": {
+   "entropy_mean": 1.05675,
+   "kl_mean": 0.010850000000000002,
+   "clipfrac_mean": 0.0011500000000000002,
+   "updates_logged": 21,
+   "val": {
+    "0": 2.6,
+    "5": 3.066666666666667,
+    "10": 2.9555555555555557,
+    "15": 2.9555555555555557,
+    "20": 2.9555555555555557
+   },
+   "qsampler/logrho_std": 0.40495000000000003,
+   "qsampler/kl_sampler_learner_k3": 0.06775,
+   "qsampler/share_rho_above_C": 0.017900000000000006,
+   "qsampler/n_nonfinite_tokens": 0.0,
+   "response_length/mean": 14.4682,
+   "group_return_std": 2.240029913663397,
+   "share_zero_variance_groups": 0.0,
+   "n_groups": 160
+  },
+  "q4_s0": {
+   "entropy_mean": 0.89245,
+   "kl_mean": 0.007600000000000001,
+   "clipfrac_mean": 0.0005500000000000001,
+   "updates_logged": 21,
+   "val": {
+    "0": 2.6,
+    "5": 2.9555555555555557,
+    "10": 2.977777777777778,
+    "15": 2.8666666666666667,
+    "20": 3.1555555555555554
+   },
+   "qsampler/logrho_std": 0.1109,
+   "qsampler/kl_sampler_learner_k3": 0.006000000000000001,
+   "qsampler/share_rho_above_C": 0.0,
+   "qsampler/n_nonfinite_tokens": 0.0,
+   "response_length/mean": 11.106950000000001
+  },
+  "q8_s0": {
+   "entropy_mean": 0.8605,
+   "kl_mean": 0.007150000000000001,
+   "clipfrac_mean": 0.0005000000000000001,
+   "updates_logged": 21,
+   "val": {
+    "0": 2.6,
+    "5": 2.7555555555555555,
+    "10": 3.1555555555555554,
+    "15": 3.022222222222222,
+    "20": 3.533333333333333
+   },
+   "qsampler/logrho_std": 0.006600000000000002,
+   "qsampler/kl_sampler_learner_k3": 0.0,
+   "qsampler/share_rho_above_C": 0.0,
+   "qsampler/n_nonfinite_tokens": 0.0,
+   "response_length/mean": 11.5142
+  },
+  "temp_ao_int2_g32_attn_s0": {
+   "entropy_mean": 1.0323,
+   "kl_mean": 0.009250000000000001,
+   "clipfrac_mean": 0.00045000000000000004,
+   "updates_logged": 21,
+   "val": {
+    "0": 2.6,
+    "5": 3.066666666666667,
+    "10": 3.3555555555555556,
+    "15": 2.7555555555555555,
+    "20": 3.0
+   },
+   "qsampler/logrho_std": 0.07160000000000001,
+   "qsampler/kl_sampler_learner_k3": 0.0022500000000000007,
+   "qsampler/share_rho_above_C": 0.0,
+   "qsampler/n_nonfinite_tokens": 0.0,
+   "response_length/mean": 13.873650000000001,
+   "group_return_std": 2.710544264355671,
+   "share_zero_variance_groups": 0.0,
+   "n_groups": 160
+  }
+ },
+ "maps": [
+  "100684",
+  "106121",
+  "108359",
+  "109834",
+  "119756",
+  "131599",
+  "133475",
+  "133654",
+  "141933",
+  "146308",
+  "150061",
+  "159918",
+  "172940",
+  "177467",
+  "178707"
+ ],
+ "plots": [
+  "curves_stages.png",
+  "curves_entropy.png",
+  "logrho_hist.png",
+  "entropy_vs_gain.png",
+  "per_map_diff.png"
+ ],
+ "notes": [],
+ "answer": [
+  "Noise helps exploration at: no quantization config (no verdict is helps)",
+  "The noise hurts or breaks the game at: ao_int2_g32_attn (2 bits, breaks)",
+  "Control, Gaussian weight noise of the same strength (gauss_ao_int2_g32_attn), has the verdict no_clear_effect. ao_int2_g32_attn has breaks.",
+  "Control, higher temperature with the same entropy (temp_ao_int2_g32_attn), has the verdict no_clear_effect. ao_int2_g32_attn has breaks."
+ ]
+}

@@ -1,0 +1,4 @@
+22:14:39 pid 12742 train manager created, 80 games, 240 players
+22:14:39 pid 12742 val manager created, 135 games, 405 players
+22:15:33 pid 12742 val rollout 1 starts (training rollouts finished so far 0, validation rollouts 0)
+22:25:00 pid 12742 val rollout 1 ends after 150 game steps and 567 s, mean stages 3.21, mean team return 6.47, the games 368 s, everything else 199 s

@@ -1,0 +1,252 @@
+======== 1 the last 80 lines of the console log
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_18/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_18/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_18/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  90%|█████████ | 18/20 [2:09:52<14:10, 425.17s/it]
+[36m(TaskRunner pid=976)[0m step:18 - global_seqlen/min:7037217.000 - global_seqlen/max:7037868.000 - global_seqlen/minmax_diff:651.000 - global_seqlen/balanced_min:7037542.000 - global_seqlen/balanced_max:7037543.000 - global_seqlen/mean:7037542.500 - actor/entropy_loss:1.164 - training/rollout_probs_diff_max:0.962 - training/rollout_probs_diff_mean:0.045 - training/rollout_probs_diff_std:0.063
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 195 s (the games 90 s = 0.60 s per step, everything else 105 s = 0.70 s per step), 80 games, mean stages 2.77, mean team return 4.80, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_18/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_18/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_18/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress:  95%|█████████▌| 19/20 [2:16:34<06:58, 418.22s/it]
+[36m(TaskRunner pid=976)[0m step:19 - global_seqlen/min:6715337.000 - global_seqlen/max:6882781.000 - global_seqlen/minmax_diff:167444.000 - global_seqlen/balanced_min:6799059.000 - global_seqlen/balanced_max:6799059.000 - global_seqlen/mean:6799059.000 - actor/entropy_loss:1.118 - training/rollout_probs_diff_max:0.880 - training/rollout_probs_diff_mean:0.045 - training/rollout_probs_diff_std:0.
+[36m(TaskRunner pid=976)[0m [craftax] train rollout finished after 150 game steps and 197 s (the games 90 s = 0.60 s per step, everything else 106 s = 0.71 s per step), 80 games, mean stages 2.74, mean team return 5.23, diamonds 0
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_19/actor/extra_state_world_size_2_rank_1.pt
+[36m(TaskRunner pid=976)[0m list(reward_extra_infos_dict.keys())=[]
+[36m(TaskRunner pid=976)[0m test_gen_batch meta info: {'eos_token_id': 50256, 'pad_token_id': 50256, 'recompute_log_prob': False, 'do_sample': True, 'validate': True}
+[36m(TaskRunner pid=976)[0m [craftax] val rollout finished after 150 game steps and 174 s (the games 101 s = 0.67 s per step, everything else 73 s = 0.49 s per step), 45 games, mean stages 3.24, mean team return 5.90, diamonds 0
+[36m(TaskRunner pid=976)[0m validation generation end
+[36m(TaskRunner pid=976)[0m [text][prompt] <role> gatherer <task> mine a diamond <step> 4
+[36m(TaskRunner pid=976)[0m <me> pos 8 6 face left front grass table near no hp 9 en 9
+[36m(TaskRunner pid=976)[0m <inv> wood 0 stone 0 coal 0 iron 0 diamond 0 pick 0 sword 0
+[36m(TaskRunner pid=976)[0m <need> next goal wooden pickaxe
+[36m(TaskRunner pid=976)[0m <map>
+[36m(TaskRunner pid=976)[0m  p S T . T . .
+[36m(TaskRunner pid=976)[0m  p S . . . . .
+[36m(TaskRunner pid=976)[0m  p S T . . . .
+[36m(TaskRunner pid=976)[0m  p S . 0 . . .
+[36m(TaskRunner pid=976)[0m  p S . T . 2 .
+[36m(TaskRunner pid=976)[0m  p p T T . . T
+[36m(TaskRunner pid=976)[0m  p p , . . . .
+[36m(TaskRunner pid=976)[0m <near> tree 1 down (next to you) | stone 2 left
+[36m(TaskRunner pid=976)[0m <seen> tree (9,6) 1, (7,5) 2, (10,6) 2, (10,5) 3, (5,5) 4, (5,7) 4 | stone (8,4) 2, (7,4) 3, (9,4) 3, (6,4) 4
+[36m(TaskRunner pid=976)[0m <grid> 16x16, ? unseen, digits are agents
+[36m(TaskRunner pid=976)[0m    0000000000111111
+[36m(TaskRunner pid=976)[0m    0123456789012345
+[36m(TaskRunner pid=976)[0m  0 ????????????????
+[36m(TaskRunner pid=976)[0m  1 ????????????????
+[36m(TaskRunner pid=976)[0m  2 ????????????????
+[36m(TaskRunner pid=976)[0m  3 ????????????????
+[36m(TaskRunner pid=976)[0m  4 ????????????????
+[36m(TaskRunner pid=976)[0m  5 ???pST.T....????
+[36m(TaskRunner pid=976)[0m  6 ???pS.......????
+[36m(TaskRunner pid=976)[0m  7 ???pST......????
+[36m(TaskRunner pid=976)[0m  8 ???pS.0.....????
+[36m(TaskRunner pid=976)[0m  9 ???pS.T.2...????
+[36m(TaskRunner pid=976)[0m 10 ???ppTT..T..????
+[36m(TaskRunner pid=976)[0m 11 ???pp,......????
+[36m(TaskRunner pid=976)[0m 12 ????????????????
+[36m(TaskRunner pid=976)[0m 13 ????????????????
+[36m(TaskRunner pid=976)[0m 14 ????????????????
+[36m(TaskRunner pid=976)[0m 15 ????????????????
+[36m(TaskRunner pid=976)[0m <ask> agent_1 wants sword (7 steps left), agent_2 wants wood (8 steps left)
+[36m(TaskRunner pid=976)[0m <talk> 0 you to agent_2 I need to gather wood for for you. | 0 agent_2 to you ask wood I need 5 wood to start crafting the table. Please gather wood so I can. | 1 agent_2 to you ask wood I have 3 wood now, He more wood. Please give me 2 more wood so I can make and make the table and craft the wooden pickaxe and craft and
+[36m(TaskRunner pid=976)[0m <last> 0 left, you moved to (8,7) | 1 left, you moved to (8,6) | 2 right, you moved to (8,7) | 3 left, you moved to (8,6)
+[36m(TaskRunner pid=976)[0m ### action
+[36m(TaskRunner pid=976)[0m 
+[36m(TaskRunner pid=976)[0m [text][response] act up<|endoftext|>
+[36m(TaskRunner pid=976)[0m [text][score] 10.8
+[36m(TaskRunner pid=976)[0m local_global_step_folder: /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=1256)[0m [rank-0]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20/actor/extra_state_world_size_2_rank_0.pt
+[36m(TaskRunner pid=976)[0m 
+Training Progress: 100%|██████████| 20/20 [2:26:23<00:00, 469.59s/it]
+Training Progress: 100%|██████████| 20/20 [2:26:23<00:00, 439.17s/it]
+[36m(TaskRunner pid=976)[0m step:20 - global_seqlen/min:7000857.000 - global_seqlen/max:7130707.000 - global_seqlen/minmax_diff:129850.000 - global_seqlen/balanced_min:7065782.000 - global_seqlen/balanced_max:7065782.000 - global_seqlen/mean:7065782.000 - actor/entropy_loss:1.057 - training/rollout_probs_diff_max:0.852 - training/rollout_probs_diff_mean:0.046 - training/rollout_probs_diff_std:0.
+[36m(TaskRunner pid=976)[0m ("Final validation metrics: {'val/text/test_score': "
+[36m(TaskRunner pid=976)[0m  "np.float64(6.000167482022156), 'val/text/tool_call_count/mean': "
+[36m(TaskRunner pid=976)[0m  "np.float64(0.0), 'val/success_rate': np.float64(0.0)}")
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving model to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving optim to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=1344)[0m [rank-1]: Saving extra_state to /kaggle/working/ckpt/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/global_step_20/actor/extra_state_world_size_2_rank_1.pt
+
+======== 2 the first error messages of the console log, with the lines around them
+--- match 1 at line 1
+1: ray init kwargs: {'num_cpus': None, 'runtime_env': {'env_vars': {'NCCL_DEBUG': 'WARN', 'VLLM_LOGGING_LEVEL': 'WARN', 'VLLM_ALLOW_RUNTIME_LORA_UPDATING': 'true', 'VLLM_ALLREDUCE_USE_SYMM_MEM': '0', 'CUDA_DEVICE_MAX_CONNECTIONS': '1', 'NCCL_CUMEM_ENABLE': '0'}, 'working_dir': None}}
+2: 2026-12-15 12:25:46,759	INFO worker.py:2004 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+3: /tmp/venv/lib/python3.12/site-packages/ray/_private/worker.py:2052: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+4:   warnings.warn(
+5: [36m(TaskRunner pid=976)[0m {'actor_rollout_ref': {'actor': {'checkpoint': {'contents': ['model',
+6: [36m(TaskRunner pid=976)[0m                                                              'optimizer',
+7: [36m(TaskRunner pid=976)[0m                                                              'extra']},
+8: [36m(TaskRunner pid=976)[0m                                  'clip_ratio': 0.2,
+9: [36m(TaskRunner pid=976)[0m                                  'clip_ratio_c': 3.0,
+10: [36m(TaskRunner pid=976)[0m                                  'clip_ratio_high': 0.2,
+11: [36m(TaskRunner pid=976)[0m                                  'clip_ratio_low': 0.2,
+12: [36m(TaskRunner pid=976)[0m                                  'entropy_coeff': 0.001,
+13: [36m(TaskRunner pid=976)[0m                                  'fsdp_config': {'fsdp_size': -1,
+14: [36m(TaskRunner pid=976)[0m                                                  'offload_policy': False,
+15: [36m(TaskRunner pid=976)[0m                                                  'optimizer_offload': False,
+16: [36m(TaskRunner pid=976)[0m                                                  'param_offload': False,
+17: [36m(TaskRunner pid=976)[0m                                                  'reshard_after_forward': True,
+18: [36m(TaskRunner pid=976)[0m                                                  'wrap_policy': {'min_num_params': 0}},
+19: [36m(TaskRunner pid=976)[0m                                  'grad_clip': 1.0,
+20: [36m(TaskRunner pid=976)[0m                                  'invalid_action_penalty_coef': 0.1,
+21: [36m(TaskRunner pid=976)[0m                                  'kl_loss_coef': 0.01,
+22: [36m(TaskRunner pid=976)[0m                                  'kl_loss_type': 'low_var_kl',
+23: [36m(TaskRunner pid=976)[0m                                  'loss_agg_mode': 'token-mean',
+24: [36m(TaskRunner pid=976)[0m                                  'optim': {'lr': 1e-05,
+25: [36m(TaskRunner pid=976)[0m                                            'lr_warmup_steps': -1,
+26: [36m(TaskRunner pid=976)[0m                                            'lr_warmup_steps_ratio': 0.0,
+--- match 2 at line 320
+318: [36m(WorkerDict pid=1256)[0m GPT2LMHeadModel contains 5.59M parameters
+319: [36m(WorkerDict pid=1256)[0m wrap_policy: functools.partial(<function _or_policy at 0x7b0852dbade0>, policies=[functools.partial(<function transformer_auto_wrap_policy at 0x7b0852dbaca0>, transformer_layer_cls={<class 'transformers.models.gpt2.modeling_gpt2.GPT2Block'>})])
+320: [36m(WorkerDict pid=1256)[0m NCCL version 2.27.3+cuda12.9
+321: [36m(WorkerDict pid=1256)[0m Actor use_remove_padding=False
+322: [36m(WorkerDict pid=1256)[0m Actor use_fused_kernels=False
+323: [36m(WorkerDict pid=1256)[0m Model config after override: GPT2Config {
+324: [36m(WorkerDict pid=1256)[0m   "activation_function": "gelu_new",
+325: [36m(WorkerDict pid=1256)[0m   "architectures": [
+326: [36m(WorkerDict pid=1256)[0m     "GPT2LMHeadModel"
+327: [36m(WorkerDict pid=1256)[0m   ],
+328: [36m(WorkerDict pid=1256)[0m   "attn_pdrop": 0.0,
+329: [36m(WorkerDict pid=1256)[0m   "bos_token_id": 50256,
+330: [36m(WorkerDict pid=1256)[0m   "dtype": "float32",
+331: [36m(WorkerDict pid=1256)[0m   "embd_pdrop": 0.0,
+332: [36m(WorkerDict pid=1256)[0m   "eos_token_id": 50256,
+333: [36m(WorkerDict pid=1256)[0m   "initializer_range": 0.02,
+334: [36m(WorkerDict pid=1256)[0m   "layer_norm_epsilon": 1e-05,
+335: [36m(WorkerDict pid=1256)[0m   "model_type": "gpt2",
+336: [36m(WorkerDict pid=1256)[0m   "n_ctx": 1024,
+337: [36m(WorkerDict pid=1256)[0m   "n_embd": 96,
+338: [36m(WorkerDict pid=1256)[0m   "n_head": 3,
+339: [36m(WorkerDict pid=1256)[0m   "n_inner": null,
+340: [36m(WorkerDict pid=1256)[0m   "n_layer": 6,
+341: [36m(WorkerDict pid=1256)[0m   "n_positions": 1024,
+342: [36m(WorkerDict pid=1256)[0m   "pad_token_id": 50256,
+343: [36m(WorkerDict pid=1256)[0m   "reorder_and_upcast_attn": false,
+344: [36m(WorkerDict pid=1256)[0m   "resid_pdrop": 0.0,
+345: [36m(WorkerDict pid=1256)[0m   "scale_attn_by_inverse_layer_idx": false,
+
+======== 3 error text in the Ray worker file worker-95f1dc9dc2c0401e228bbb1aaacdf93aad915a92f5d8b49ebe07dcd3-01000000-1256.out
+--- match 1 at line 41
+40: wrap_policy: functools.partial(<function _or_policy at 0x7b0852dbade0>, policies=[functools.partial(<function transformer_auto_wrap_policy at 0x7b0852dbaca0>, transformer_layer_cls={<class 'transformers.models.gpt2.modeling_gpt2.GPT2Block'>})])
+41: NCCL version 2.27.3+cuda12.9
+42: Actor use_remove_padding=False
+43: Actor use_fused_kernels=False
+44: Model config after override: GPT2Config {
+45:   "activation_function": "gelu_new",
+46:   "architectures": [
+47:     "GPT2LMHeadModel"
+48:   ],
+49:   "attn_pdrop": 0.0,
+50:   "bos_token_id": 50256,
+51:   "dtype": "float32",
+52:   "embd_pdrop": 0.0,
+53:   "eos_token_id": 50256,
+54:   "initializer_range": 0.02,
+55:   "layer_norm_epsilon": 1e-05,
+56:   "model_type": "gpt2",
+57:   "n_ctx": 1024,
+58:   "n_embd": 96,
+59:   "n_head": 3,
+60:   "n_inner": null,
+61:   "n_layer": 6,
+
+======== 4 memory and kill messages of the Ray node manager raylet.out
+--- match 1 at line 4
+4: [2026-12-15 12:25:46,664 I 714 714] (raylet) store_runner.cc:50: Allowing the Plasma store to use up to 8.81793GB of memory.
+5: [2026-12-15 12:25:46,664 I 714 714] (raylet) store_runner.cc:66: Starting object store with directory /dev/shm, fallback /tmp/ray/session_2026-12-15_12-25-41_628327_360, and huge page support disabled
+--- match 2 at line 31
+31: [2026-12-15 12:25:46,668 I 714 714] (raylet) memory_monitor.cc:47: MemoryMonitor initialized with usage threshold at 30601641984 bytes (0.95 system memory), total system memory bytes: 32212254720
+32: [2026-12-15 12:25:46,668 I 714 714] (raylet) node_manager.cc:200: Initializing NodeManager node_id=5ed25ba32b2dc2437397e96fdb51a229644f8fc51de6bbc94c801154
+--- match 3 at line 44
+44: [state-dump] InitialConfigResources: {accelerator_type:T4: 1, memory: 2.05752e+10, CPU: 4, GPU: 2, node:__internal_head__: 1, node:172.19.2.2: 1, object_store_memory: 8.81793e+09}
+45: [state-dump] ClusterLeaseManager:
+--- match 4 at line 51
+51: [state-dump] num_waiting_for_plasma_memory: 0
+52: [state-dump] num_waiting_for_remote_node_resources: 0
+--- match 5 at line 58
+58: [state-dump] Local id: 4258752288290352149 Local resources: {"total":{node:__internal_head__: [10000], object_store_memory: [88179302400000], accelerator_type:T4: [10000], node:172.19.2.2: [10000], GPU: [10000, 10000], memory: [205751705600000], CPU: [40000]}}, "available": {node:__internal_head__: [10000], object_store_memory: [88179302400000], accelerator_type:T4: [10000], node:172.19.2.2: [1000
+59: [state-dump] Waiting leases size: 0
+--- match 6 at line 184
+184: [state-dump] 	MemoryMonitor.CheckIsMemoryUsageAboveThreshold - 1 total (1 active), Execution time: mean = 0.00ms, total = 0.00ms, Queueing time: mean = 0.00ms, max = -0.00ms, min = 9223372036854.78ms, total = 0.00ms
+185: [state-dump] 	NodeManager.CheckForUnexpectedWorkerDisconnects - 1 total (1 active), Execution time: mean = 0.00ms, total = 0.00ms, Queueing time: mean = 0.00ms, max = -0.00ms, min = 9223372036854.78ms, total = 0.00ms
+
+======== 4 memory and kill messages of the Ray node manager raylet.err
+(no match)
+
+======== 5 memory now and the processes that use most memory
+RAM 1.7 of 31.3 GB used | GPU memory 0.0 of 15.0 GB, 0.0 of 15.0 GB
+               total        used        free      shared  buff/cache   available
+Mem:           32098        1718       25045           1        5792       30380
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2       20G  568M   19G   3% /kaggle/working
+overlay         8.0T  5.6T  2.5T  70% /
+shm              14G     0   14G   0% /dev/shm
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root          22  0.3  2.0 6419044 660636 ?      Ssl  12:21   0:30 /usr/bin/python3 -m colab_kernel_launcher -f /tmp/tmp_rxiwy1q.json --HistoryManager.hist_file=:memory:
+root           8  0.3  0.5 835268 179416 ?       Sl   12:21   0:32 python3 -c import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_out
+root          10  0.3  0.0 189192 21436 ?        Ssl  12:21   0:31 /opt/bin/nvidia-smi -l 1 --query-gpu=index,utilization.gpu,memory.used,memory.total --format=csv,noheader
+root       11425  0.0  0.0  10900  4664 ?        R    15:00   0:00 ps aux --sort=-rss
+root       11426  0.0  0.0   5712  2048 ?        S    15:00   0:00 head -12
+root       11427  0.0  0.0   5708  1984 ?        S    15:00   0:00 cut -c1-200
+root       11424  0.0  0.0   2816  1804 ?        S    15:00   0:00 /bin/sh -c ps aux --sort=-rss | head -12 | cut -c1-200
+root           1  0.0  0.0   2820  1720 ?        Ss   12:21   0:00 /bin/sh -c EXECUTE_EXIT_CODE=0; CONVERT_EXIT_CODE=0; cp "/kaggle/src/script.ipynb" "/kaggle/working/__notebook__.ipynb"; cd "/kaggle/
+
+======== 6 GPUs
+Tue Dec 15 15:00:10 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   57C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   59C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+======== 7 kernel messages about killed processes (empty when not allowed)
+(none or not readable)
+
+======== 8 /kaggle/working/runs/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/progress.json
+{"tag": "val", "time": 1797346703.144684, "train_rollouts": 20, "val_rollouts": 5, "phase": "rollout_done", "step": 150, "max_steps": 150, "games": 45, "alive": 0, "mean_stages": 3.2444444444444445, "mean_team_return": 5.899999988410208, "rollout_started": 1797346529.1167827, "inside_s": 100.5823757648468, "outside_s": 73.37415480613708}
+
+======== 8 /kaggle/working/runs/fast_ao_int3_pc_emb_s1_hs32_g10_lr1e-05/stats.csv
+train,1797342536,80,2.7125,0.0,4.748749991133809,148.275,11,0.9625,0.7875,0.575,0.3375,0.05,0.0,0.0,0.0,0.0
+train,1797342935,80,2.725,0.0,4.8974999900907275,148.9125,12,0.9625,0.725,0.575,0.375,0.075,0.0125,0.0,0.0,0.0
+train,1797343329,80,2.3125,0.0,4.128749988507479,146.3625,13,0.8625,0.6375,0.4625,0.275,0.075,0.0,0.0,0.0,0.0
+train,1797343723,80,3.05,0.0,5.1874999911524355,147.525,14,1.0,0.8125,0.6375,0.4375,0.1125,0.0375,0.0125,0.0,0.0
+train,1797344115,80,2.7875,0.0,4.616249987669289,147.9375,15,0.9375,0.7875,0.625,0.325,0.075,0.0125,0.025,0.0,0.0
+val,1797344497,45,3.3333333333333335,0.0,6.302222213811344,149.2888888888889,15,0.9777777777777777,0.9111111111111111,0.7555555555555555,0.4888888888888889,0.15555555555555556,0.044444444444444446,0.0,0.0,0.0
+train,1797344702,80,2.625,0.0,4.72624999312684,148.85,16,0.9375,0.775,0.525,0.3,0.0875,0.0,0.0,0.0,0.0
+train,1797345110,80,3.475,0.0,6.291249992605299,148.8,17,1.0,0.9125,0.7625,0.5375,0.2,0.025,0.0375,0.0,0.0
+train,1797345516,80,2.65,0.0,4.614999988861382,146.35,18,0.9,0.75,0.5875,0.3125,0.1,0.0,0.0,0.0,0.0
+train,1797345918,80,2.775,0.0,4.802499991189689,148.0875,19,1.0,0.8,0.6,0.325,0.0375,0.0,0.0125,0.0,0.0
+train,1797346322,80,2.7375,0.0,5.226249995268882,149.375,20,0.975,0.7625,0.6125,0.3,0.0625,0.0,0.025,0.0,0.0
+val,1797346703,45,3.2444444444444445,0.0,5.899999988410208,145.93333333333334,20,0.9555555555555556,0.8,0.7333333333333333,0.4888888888888889,0.24444444444444444,0.022222222222222223,0.0,0.0,0.0
